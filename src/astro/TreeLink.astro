@@ -1,0 +1,9 @@
+---
+import TreeIcon from "./TreeIcon.astro";
+const { href, label, active = false, icon = "document" } = Astro.props;
+---
+
+<a href={href} draggable="false" aria-current={active ? "page" : undefined}>
+  <TreeIcon name={icon} />
+  <span>{label}</span>
+</a>

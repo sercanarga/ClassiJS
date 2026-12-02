@@ -1,0 +1,31 @@
+---
+import Panel from "@classijs/astro/Panel.astro";
+import FileTree from "@docs/components/FileTree.astro";
+import Tree from "@classijs/astro/Tree.astro";
+import projectTree from "@docs/data/project-tree.json";
+
+const { page } = Astro.props;
+---
+
+{page === "basic-trees" && (
+  <div class="tree-examples">
+    <Panel title="Tree" class="tree-example-panel tree-options-target">
+      <FileTree label="Project files" variant="lines" />
+    </Panel>
+    <Panel title="Tree with No Lines" class="tree-example-panel">
+      <FileTree label="Project files without lines" variant="no-lines" />
+    </Panel>
+    <Panel title="Tree with Arrows" class="tree-example-panel">
+      <FileTree label="Project files with arrows" variant="arrows" />
+    </Panel>
+  </div>
+)}
+{page === "json-tree" && (
+  <Panel title="Files" class="json-tree-example tree-options-target">
+    <Tree
+      label="Project files loaded from JSON"
+      variant="arrows"
+      nodes={projectTree}
+    />
+  </Panel>
+)}

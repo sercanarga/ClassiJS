@@ -1,0 +1,11 @@
+---
+const { label, class: className, ...attributes } = Astro.props;
+---
+
+<nav
+  class:list={["cj-thumbnail-view", className]}
+  aria-label={label}
+  {...attributes}
+>
+  <slot />
+</nav>

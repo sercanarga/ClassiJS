@@ -1,0 +1,17 @@
+{
+  "name": "ClassiJS Documentation",
+  "short_name": "ClassiJS",
+  "description": "Open-source UI components for modern application interfaces.",
+  "start_url": "./docs/overview/",
+  "display": "standalone",
+  "background_color": "#dfe8f6",
+  "theme_color": "#dbe9f9",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

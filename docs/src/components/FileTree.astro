@@ -1,0 +1,33 @@
+---
+import Tree from "@classijs/astro/Tree.astro";
+import TreeNode from "@classijs/astro/TreeNode.astro";
+
+interface Props {
+  variant?: "lines" | "no-lines" | "arrows";
+  label: string;
+}
+
+const { variant = "lines", label } = Astro.props;
+---
+
+<Tree label={label} variant={variant}>
+  <TreeNode id={`${variant}-src`} label="src" expanded>
+    <TreeNode id={`${variant}-components`} label="components" expanded>
+      <TreeNode id={`${variant}-button`} label="Button.astro" />
+      <TreeNode id={`${variant}-tabs`} label="Tabs.astro" />
+      <TreeNode id={`${variant}-tree`} label="Tree.astro" />
+    </TreeNode>
+    <TreeNode id={`${variant}-fields`} label="fields">
+      <TreeNode id={`${variant}-text-field`} label="TextField.astro" />
+      <TreeNode id={`${variant}-select-field`} label="SelectField.astro" />
+    </TreeNode>
+    <TreeNode id={`${variant}-styles`} label="styles">
+      <TreeNode id={`${variant}-scss`} label="classijs.scss" />
+    </TreeNode>
+    <TreeNode id={`${variant}-index`} label="index.ts" />
+  </TreeNode>
+  <TreeNode id={`${variant}-public`} label="public">
+    <TreeNode id={`${variant}-favicon`} label="favicon.svg" />
+  </TreeNode>
+  <TreeNode id={`${variant}-package`} label="package.json" />
+</Tree>

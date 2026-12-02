@@ -1,0 +1,15 @@
+---
+import ThumbnailItem from "@classijs/astro/ThumbnailItem.astro";
+import ThumbnailView from "@classijs/astro/ThumbnailView.astro";
+import {
+  faCalendarDays,
+  faFont,
+  faPalette,
+} from "@fortawesome/free-solid-svg-icons";
+---
+
+<ThumbnailView label="Form field examples" class="thumbnail-options-target">
+  <ThumbnailItem href="#text" label="Text Field" icon={faFont} />
+  <ThumbnailItem href="#date" label="Date Picker" icon={faCalendarDays} />
+  <ThumbnailItem href="#color" label="Color Field" icon={faPalette} />
+</ThumbnailView>

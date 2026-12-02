@@ -1,0 +1,114 @@
+---
+import Panel from "@classijs/astro/Panel.astro";
+import PanelTool from "@classijs/astro/PanelTool.astro";
+import Icon from "@classijs/astro/Icon.astro";
+import {
+  faWrench,
+  faReply,
+  faReplyAll,
+  faRocket,
+} from "@fortawesome/free-solid-svg-icons";
+import userIcon from "@classijs/styles/panel-user-glyph.svg?url";
+const { page } = Astro.props;
+const mediumText =
+  "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+const longText = `${mediumText} Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`;
+const framed = page === "framed-panels";
+---
+
+{page === "panel-header-position" ? (
+  <div class="panel-position-example">
+    <div class="panel-position-panels">
+      <Panel title="Panel" padded class="positioned-panel panel-options-target">
+        <img slot="icon" src={userIcon} alt="" />
+        {longText}
+      </Panel>
+      <Panel title="Framed Panel" padded framed class="positioned-panel">
+        <img slot="icon" src={userIcon} alt="" />
+        {longText}
+      </Panel>
+    </div>
+  </div>
+) : (
+  <div class:list={["panel-examples", framed && "panel-examples--framed"]}>
+    <Panel padded framed={framed} class="panel-example-card">
+      {mediumText}
+    </Panel>
+    <Panel
+      title="Title"
+      padded
+      framed={framed}
+      class="panel-example-card panel-options-target"
+    >
+      {mediumText}
+    </Panel>
+    <Panel
+      title="Collapsible"
+      padded
+      collapsible
+      framed={framed}
+      class="panel-example-card"
+    >
+      {mediumText}
+    </Panel>
+    <Panel
+      title="Built in Tools"
+      padded
+      collapsed
+      framed={framed}
+      class="panel-tools-example"
+    >
+      <Fragment slot="tools">
+        <PanelTool type="pin" />
+        <PanelTool type="refresh" />
+        <PanelTool type="search" />
+        <PanelTool type="save" />
+      </Fragment>
+      {mediumText}
+    </Panel>
+    <Panel
+      title="Custom Tools using icons"
+      collapsed
+      framed={framed}
+      class="panel-tools-example"
+    >
+      <Fragment slot="tools">
+        <PanelTool label="Settings">
+          <Icon icon={faWrench} />
+        </PanelTool>
+        <PanelTool label="Reply">
+          <Icon icon={faReply} />
+        </PanelTool>
+        <PanelTool label="Reply all">
+          <Icon icon={faReplyAll} />
+        </PanelTool>
+        <PanelTool label="Launch">
+          <Icon icon={faRocket} />
+        </PanelTool>
+      </Fragment>
+      {mediumText}
+    </Panel>
+    <Panel
+      title="Custom Tools using glyphs"
+      collapsed
+      framed={framed}
+      class="panel-tools-example"
+    >
+      <Fragment slot="tools">
+        <PanelTool label="Settings">
+          <Icon icon={faWrench} />
+        </PanelTool>
+        <PanelTool label="Reply">
+          <Icon icon={faReply} />
+        </PanelTool>
+        <PanelTool label="Reply all">
+          <Icon icon={faReplyAll} />
+        </PanelTool>
+        <PanelTool label="Launch">
+          <Icon icon={faRocket} />
+        </PanelTool>
+      </Fragment>
+      {mediumText}
+    </Panel>
+  </div>
+)}

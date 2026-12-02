@@ -1,0 +1,117 @@
+---
+const parseTime = (value: string, fallback: number) => {
+  const match = value.match(/^(\d{2}):(\d{2})$/);
+  if (!match) return fallback;
+  const minutes = Number(match[1]) * 60 + Number(match[2]);
+  return Number(match[1]) < 24 && Number(match[2]) < 60 ? minutes : fallback;
+};
+const timeValue = (minutes: number) =>
+  `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+const timeLabel = (minutes: number) => {
+  const hours = Math.floor(minutes / 60);
+  return `${hours % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
+};
+const {
+  label,
+  class: className = "",
+  id = `cj-time-${crypto.randomUUID()}`,
+  value = "",
+  min = "",
+  max = "",
+  step = "60",
+  increment = 15,
+  pickerMaxHeight = 300,
+  disabled = false,
+  ...attributes
+} = Astro.props;
+const popupId = `${id}-popup`;
+const minimum = parseTime(min, 0);
+const maximum = parseTime(max, 24 * 60 - 1);
+const interval = Math.max(1, Number(increment) || 15);
+const times = Array.from(
+  { length: Math.ceil((24 * 60) / interval) },
+  (_, index) => index * interval,
+).filter((minutes) => minutes >= minimum && minutes <= maximum);
+---
+
+<div
+  class:list={[
+    "cj-field",
+    "cj-temporal-field",
+    "cj-time-field",
+    value && "cj-temporal-field--valued",
+    className,
+  ]}
+  data-temporal-field
+  data-temporal-kind="time"
+  data-time-increment={interval}
+  data-picker-max-height={pickerMaxHeight}
+>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <span class="cj-trigger-field">
+    <input
+      id={id}
+      class="cj-field__input cj-time-field__input"
+      type="time"
+      value={value}
+      min={min}
+      max={max}
+      step={step}
+      disabled={disabled}
+      data-temporal-input
+      {...attributes}
+    />
+    <button
+      type="button"
+      class="cj-field-trigger cj-time-field__trigger"
+      aria-label="Choose time"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+      aria-controls={popupId}
+      data-temporal-trigger
+      disabled={disabled}
+    ></button>
+  </span>
+  <div
+    id={popupId}
+    class="cj-temporal-popup cj-time-picker"
+    role="listbox"
+    aria-label={label ? `${label} choices` : "Choose a time"}
+    data-temporal-popup
+    data-time-picker
+    style={`--cj-time-picker-max-height: ${pickerMaxHeight}px`}
+    hidden
+  >
+    {times.map((minutes, index) => {
+      const optionValue = timeValue(minutes);
+      return (
+        <button
+          id={`${popupId}-option-${index}`}
+          type="button"
+          class="cj-time-picker__option"
+          role="option"
+          aria-selected={optionValue === value ? "true" : "false"}
+          data-time={optionValue}
+          tabindex="-1"
+        >
+          {timeLabel(minutes)}
+        </button>
+      );
+    })}
+  </div>
+</div>
+<script>
+  import { initTemporalFields } from "../index.js";
+  let cleanup: (() => void) | undefined = initTemporalFields();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initTemporalFields();
+  });
+</script>

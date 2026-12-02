@@ -1,0 +1,16 @@
+---
+import Panel from "@classijs/astro/Panel.astro";
+import TabsExample from "@docs/components/TabsExample.astro";
+import IconTabsDemo from "@docs/components/IconTabsDemo.astro";
+const { page } = Astro.props;
+---
+
+{page === "icon-tabs" ? (
+  <IconTabsDemo />
+) : page === "header-tabs" ? (
+  <Panel title="Tab Panel" class="tabs-header-example">
+    <TabsExample page={page} />
+  </Panel>
+) : (
+  <TabsExample page={page} />
+)}

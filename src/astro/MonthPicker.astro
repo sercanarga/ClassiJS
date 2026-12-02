@@ -1,0 +1,141 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  value?: string;
+  name?: string;
+  showButtons?: boolean;
+  disabled?: boolean;
+  label?: string;
+  class?: string;
+  id?: string;
+  locale?: string;
+}
+
+const {
+  value = "",
+  name,
+  showButtons = true,
+  disabled = false,
+  label = "Choose a month",
+  class: className = "",
+  id = `cj-month-picker-${crypto.randomUUID()}`,
+  locale = "en-US",
+} = Astro.props;
+const now = new Date();
+const valueMatch = value.match(/^(\d{4})-(\d{2})$/);
+const selectedYear = valueMatch ? Number(valueMatch[1]) : now.getFullYear();
+const selectedMonth = valueMatch ? Number(valueMatch[2]) - 1 : now.getMonth();
+const firstYear = selectedYear - 4;
+const monthNames = Array.from({ length: 12 }, (_, month) =>
+  new Intl.DateTimeFormat(locale, { month: "short" }).format(
+    new Date(2020, month, 1),
+  ),
+);
+const months = Array.from({ length: 6 }, (_, index) => [
+  { label: monthNames[index], value: index },
+  { label: monthNames[index + 6], value: index + 6 },
+]).flat();
+const years = Array.from({ length: 5 }, (_, index) => [
+  firstYear + index,
+  firstYear + index + 5,
+]).flat();
+---
+
+<div
+  id={id}
+  class:list={["cj-month-picker", className]}
+  role="group"
+  aria-label={label}
+  aria-disabled={disabled ? "true" : undefined}
+  data-month-picker
+  data-value={value}
+  data-selected-month={selectedMonth}
+  data-selected-year={selectedYear}
+  data-first-year={firstYear}
+  data-locale={locale}
+  data-show-buttons={showButtons ? "true" : "false"}
+>
+  <input type="hidden" name={name} value={value} data-picker-input />
+  <div class="cj-month-picker__body">
+    <div class="cj-month-picker__months" role="grid" aria-label="Months">
+      {months.map((month) => (
+        <button
+          type="button"
+          class:list={[
+            "cj-month-picker__item",
+            value &&
+              month.value === selectedMonth &&
+              "cj-month-picker__item--selected",
+          ]}
+          role="gridcell"
+          aria-selected={
+            value && month.value === selectedMonth ? "true" : "false"
+          }
+          data-month={month.value}
+          tabindex={disabled ? "-1" : undefined}
+        >
+          {month.label}
+        </button>
+      ))}
+    </div>
+    <div class="cj-month-picker__years" role="grid" aria-label="Years">
+      <div class="cj-month-picker__year-nav">
+        <button
+          type="button"
+          class="cj-month-picker__year-button cj-month-picker__year-button--previous"
+          aria-label="Previous years"
+          data-year-page="previous"
+          tabindex={disabled ? "-1" : undefined}
+        ></button>
+        <button
+          type="button"
+          class="cj-month-picker__year-button cj-month-picker__year-button--next"
+          aria-label="Next years"
+          data-year-page="next"
+          tabindex={disabled ? "-1" : undefined}
+        ></button>
+      </div>
+      <div class="cj-month-picker__year-grid">
+        {years.map((year) => (
+          <button
+            type="button"
+            class:list={[
+              "cj-month-picker__item",
+              value &&
+                year === selectedYear &&
+                "cj-month-picker__item--selected",
+            ]}
+            role="gridcell"
+            aria-selected={value && year === selectedYear ? "true" : "false"}
+            data-year={year}
+            tabindex={disabled ? "-1" : undefined}
+          >
+            {year}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+  {showButtons && (
+    <div class="cj-month-picker__footer">
+      <Button data-month-confirm tabindex={disabled ? -1 : undefined}>
+        OK
+      </Button>
+      <Button data-month-cancel tabindex={disabled ? -1 : undefined}>
+        Cancel
+      </Button>
+    </div>
+  )}
+</div>
+<script>
+  import { initPickers } from "../index.js";
+  let cleanup: (() => void) | undefined = initPickers();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initPickers();
+  });
+</script>

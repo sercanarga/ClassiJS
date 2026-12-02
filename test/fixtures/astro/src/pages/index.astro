@@ -1,0 +1,145 @@
+---
+import "classijs/styles.css";
+import {
+  Button,
+  SegmentedButton,
+  Tabs,
+  Tab,
+  TabPanel,
+  CodeBlock,
+  Panel,
+  PanelTool,
+  Radio,
+  Checkbox,
+  ColorPicker,
+  ColorSelector,
+  DateField,
+  DatePicker,
+  DisplayField,
+  FileField,
+  Icon,
+  NumberField,
+  MonthPicker,
+  TimeField,
+  ThumbnailItem,
+  ThumbnailView,
+  Tree,
+  TreeNode,
+} from "classijs";
+const fixtureIcon = {
+  icon: [16, 16, [], "fixture", "M2 2h12v12H2z"],
+};
+---
+
+<html lang="en">
+  <head>
+    <title>ClassiJS fixture</title>
+  </head>
+  <body>
+    <Button>Save</Button>
+    <Icon
+      id="fixture-decorative-icon"
+      icon={fixtureIcon}
+      size={20}
+      class="fixture-icon"
+      style="color: rgb(1, 2, 3)"
+      data-fixture-icon
+    />
+    <Icon id="fixture-labelled-icon" icon={fixtureIcon} label="Fixture icon" />
+    <Button toggle pressed>
+      Preview
+    </Button>
+    <SegmentedButton label="View">
+      <Button>List</Button>
+      <Button toggle pressed>
+        Cards
+      </Button>
+    </SegmentedButton>
+    <Button id="fixture-disabled-link" href="#fixture-form" disabled>
+      Unavailable
+    </Button>
+    <ThumbnailView label="Fixture destinations">
+      <ThumbnailItem href="#fixture-form" label="Form">
+        <svg slot="icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 2h12v12H2z" fill="currentColor"></path>
+        </svg>
+      </ThumbnailItem>
+    </ThumbnailView>
+    <Tree label="Fixture tree" variant="arrows">
+      <TreeNode id="fixture-src" label="src" expanded>
+        <TreeNode id="fixture-tree" label="Tree.astro" selected />
+      </TreeNode>
+    </Tree>
+    <Tree
+      label="JSON fixture tree"
+      variant="no-lines"
+      nodes={[
+        {
+          id: "fixture-json-src",
+          label: "src",
+          expanded: true,
+          children: [{ id: "fixture-json-tree", label: "Tree.astro" }],
+        },
+      ]}
+    />
+    <form id="fixture-form">
+      <Radio name="delivery" value="standard">
+        Standard
+      </Radio>
+      <Radio name="delivery" value="express" checked>
+        Express
+      </Radio>
+      <Checkbox name="terms" checked>
+        Agree
+      </Checkbox>
+      <NumberField label="Quantity" name="quantity" value="2" min="1" max="5" />
+      <FileField label="Attachment" name="attachment" />
+      <DateField label="Start date" name="start" />
+      <TimeField label="Start time" name="time" />
+      <DisplayField label="Status" value="Ready" />
+      <ColorPicker name="accent" value="#3366FF" />
+      <ColorSelector value="#3366FF" />
+    </form>
+    <DatePicker
+      id="fixture-date-picker"
+      name="picked-date"
+      value="2026-12-02"
+      today="2026-12-02"
+    />
+    <MonthPicker
+      id="fixture-month-picker"
+      name="picked-month"
+      value="2026-12"
+    />
+    <CodeBlock
+      code={"const value = 1;\nconsole.log(value);"}
+      lang="js"
+      title="example.js"
+      lineNumbers
+    />
+    <CodeBlock code="a { color: red; }" lang="css" wrap />
+    <CodeBlock code="const answer = 42;" lang="js" editable />
+    <Panel id="fixture-panel" title="Summary" padded collapsible collapsed>
+      Details
+    </Panel>
+    <Panel id="fixture-tools-panel" title="Actions" collapsed>
+      <Fragment slot="tools">
+        <PanelTool type="refresh" />
+        <PanelTool type="save" label="Save panel" />
+      </Fragment>
+      Details
+    </Panel>
+    <Tabs id="fixture" label="Sections" reorderable addable>
+      <Fragment slot="tabs">
+        <Tab id="fixture-first" selected>
+          First
+        </Tab>
+        <Tab id="fixture-second">Second</Tab>
+      </Fragment>
+      <TabPanel for="fixture-first" selected>
+        <strong>First panel</strong>
+      </TabPanel>
+      <TabPanel for="fixture-second">Second panel</TabPanel>
+    </Tabs>
+  </body>
+</html>

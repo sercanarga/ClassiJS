@@ -1,0 +1,42 @@
+---
+import Tabs from "@classijs/astro/Tabs.astro";
+import Tab from "@classijs/astro/Tab.astro";
+import TabPanel from "@classijs/astro/TabPanel.astro";
+import { tabExample } from "@docs/data/tab-examples.js";
+const { page } = Astro.props;
+const { variant, items } = tabExample(page);
+---
+
+<Tabs
+  id="demo-tabs"
+  label="Example sections"
+  variant={variant}
+  reorderable={page === "reorderable-tabs"}
+  addable={page === "reorderable-tabs"}
+>
+  <Fragment slot="tabs">
+    {items.map((item, i) => (
+      <Tab
+        id={`demo-tab-${i}`}
+        selected={i === 0}
+        disabled={item.disabled}
+        closable={item.closable}
+        closeLabel={`Close ${item.label}`}
+        reorderable={!item.fixed}
+      >
+        {item.label}
+      </Tab>
+    ))}
+  </Fragment>
+  {items.map((item, i) => (
+    <TabPanel
+      for={`demo-tab-${i}`}
+      selected={i === 0}
+      lazy={item.lazy}
+      src={item.src}
+      minLoadingTime={page === "ajax-tabs" && item.src ? 1200 : 0}
+    >
+      {item.content}
+    </TabPanel>
+  ))}
+</Tabs>

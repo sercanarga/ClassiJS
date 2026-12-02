@@ -1,0 +1,93 @@
+---
+import DatePicker from "./DatePicker.astro";
+
+const pad = (value: number) => String(value).padStart(2, "0");
+const iso = (date: Date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const {
+  label,
+  class: className = "",
+  id = `cj-date-${crypto.randomUUID()}`,
+  value = "",
+  min = "",
+  max = "",
+  disabled = false,
+  showToday = true,
+  locale = "en-US",
+  today: todayValue = iso(new Date()),
+  ...attributes
+} = Astro.props;
+const popupId = `${id}-popup`;
+---
+
+<div
+  class:list={[
+    "cj-field",
+    "cj-temporal-field",
+    "cj-date-field",
+    value && "cj-temporal-field--valued",
+    className,
+  ]}
+  data-temporal-field
+  data-temporal-kind="date"
+  data-today={todayValue}
+  data-locale={locale}
+  data-show-today={showToday ? "true" : "false"}
+>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <span class="cj-trigger-field">
+    <input
+      id={id}
+      class="cj-field__input cj-date-field__input"
+      type="text"
+      value={value}
+      min={min}
+      max={max}
+      inputmode="numeric"
+      pattern="\d{4}-\d{2}-\d{2}"
+      autocomplete="off"
+      disabled={disabled}
+      data-temporal-input
+      {...attributes}
+    />
+    <button
+      type="button"
+      class="cj-field-trigger cj-date-field__trigger"
+      aria-label="Choose date"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls={popupId}
+      data-temporal-trigger
+      disabled={disabled}
+    ></button>
+  </span>
+  <DatePicker
+    id={popupId}
+    class="cj-temporal-popup cj-date-field__popup"
+    data-temporal-popup
+    hidden
+    value={value || todayValue}
+    today={todayValue}
+    min={min}
+    max={max}
+    showToday={showToday}
+    disabled={disabled}
+    locale={locale}
+    label={label ? `${label} calendar` : "Choose a date"}
+  />
+</div>
+<script>
+  import { initTemporalFields } from "../index.js";
+  let cleanup: (() => void) | undefined = initTemporalFields();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initTemporalFields();
+  });
+</script>

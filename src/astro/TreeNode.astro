@@ -1,0 +1,84 @@
+---
+import Checkbox from "./Checkbox.astro";
+
+interface Props {
+  id: string;
+  label: string;
+  expanded?: boolean;
+  selected?: boolean;
+  disabled?: boolean;
+  leaf?: boolean;
+  checked?: boolean | "mixed";
+}
+
+const {
+  id,
+  label,
+  expanded = false,
+  selected = false,
+  disabled = false,
+  leaf,
+  checked,
+} = Astro.props;
+if (!id || !label) throw new TypeError("TreeNode requires id and label");
+const hasChildren = Astro.slots.has("default") || leaf === false;
+const isLeaf = leaf ?? !hasChildren;
+const checkable = checked !== undefined;
+---
+
+<div
+  class="cj-tree-view__node"
+  data-cj-tree-node
+  data-cj-tree-id={id}
+  data-cj-leaf={isLeaf ? "" : undefined}
+  data-cj-expanded={!isLeaf && expanded ? "" : undefined}
+>
+  <div
+    class="cj-tree-view__row"
+    role="treeitem"
+    tabindex={selected && !disabled ? "0" : "-1"}
+    aria-selected={selected ? "true" : "false"}
+    aria-expanded={!isLeaf ? (expanded ? "true" : "false") : undefined}
+    aria-disabled={disabled ? "true" : undefined}
+    data-cj-tree-item
+  >
+    <button
+      class="cj-tree-view__expander"
+      type="button"
+      tabindex="-1"
+      aria-label={`${expanded ? "Collapse" : "Expand"} ${label}`}
+      disabled={disabled}
+      hidden={isLeaf}
+      data-cj-tree-node-expander
+    ></button>
+    <span
+      class="cj-tree-view__expander-placeholder"
+      aria-hidden="true"
+      hidden={!isLeaf}
+    ></span>
+    {checkable && (
+      <span class="cj-tree-view__checkbox">
+        <Checkbox
+          checked={checked === true}
+          disabled={disabled}
+          aria-label={label}
+          data-cj-tree-check
+          data-cj-indeterminate={checked === "mixed" ? "" : undefined}
+        />
+      </span>
+    )}
+    <span
+      class:list={[
+        "cj-tree-view__icon",
+        isLeaf ? "cj-tree-view__icon--leaf" : "cj-tree-view__icon--folder",
+      ]}
+      aria-hidden="true"
+    ></span>
+    <span class="cj-tree-view__label">{label}</span>
+  </div>
+  {!isLeaf && (
+    <div class="cj-tree-view__children" role="group">
+      <slot />
+    </div>
+  )}
+</div>

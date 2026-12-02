@@ -1,0 +1,80 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const documentTitle = title === "Overview" ? "ClassiJS" : `${title} | ClassiJS`;
+const configuredSite = import.meta.env.PUBLIC_SITE_URL?.trim();
+const siteURL = configuredSite
+  ? new URL(
+      configuredSite.endsWith("/") ? configuredSite : `${configuredSite}/`,
+    )
+  : undefined;
+const basePath = import.meta.env.BASE_URL.replace(/^\/+|\/+$/g, "");
+const routePath = Astro.url.pathname
+  .replace(new RegExp(`^/${basePath}(?:/|$)`), "")
+  .replace(/^\//, "");
+const canonicalURL = siteURL ? new URL(routePath, siteURL).href : undefined;
+const assetURL = (path: string) =>
+  siteURL
+    ? new URL(path, siteURL).href
+    : `${import.meta.env.BASE_URL}${path}`.replace(/\/+/g, "/");
+const socialImageURL = siteURL
+  ? new URL("social-card.png", siteURL).href
+  : "https://raw.githubusercontent.com/sercanarga/ClassiJS/main/public/social-card.png";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: "ClassiJS",
+  description: "Open-source UI components for modern application interfaces.",
+  url: canonicalURL ?? "https://github.com/sercanarga/ClassiJS",
+  image: socialImageURL,
+  codeRepository: "https://github.com/sercanarga/ClassiJS",
+  license: "https://opensource.org/license/mit",
+  programmingLanguage: ["JavaScript", "TypeScript", "Astro"],
+  runtimePlatform: "Modern web browsers",
+  isAccessibleForFree: true,
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} />
+<meta name="application-name" content="ClassiJS" />
+<meta name="author" content="ClassiJS contributors" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#dbe9f9" />
+<meta name="color-scheme" content="light" />
+<meta name="apple-mobile-web-app-title" content="ClassiJS" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<title>{documentTitle}</title>
+{canonicalURL && <link rel="canonical" href={canonicalURL} />}
+<link rel="icon" href={assetURL("favicon.svg")} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={assetURL("apple-touch-icon.png")} />
+<link rel="mask-icon" href={assetURL("favicon.svg")} color="#15428b" />
+<link rel="manifest" href={assetURL("site.webmanifest")} />
+<link rel="preconnect" href="https://api.github.com" crossorigin="anonymous" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ClassiJS" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={documentTitle} />
+<meta property="og:description" content={description} />
+{canonicalURL && <meta property="og:url" content={canonicalURL} />}
+<meta property="og:image" content={socialImageURL} />
+<meta property="og:image:secure_url" content={socialImageURL} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ClassiJS. You already know it." />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={documentTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImageURL} />
+<meta name="twitter:image:alt" content="ClassiJS. You already know it." />
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

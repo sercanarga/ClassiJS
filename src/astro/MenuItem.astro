@@ -1,0 +1,19 @@
+---
+interface Props {
+  href?: string;
+  disabled?: boolean;
+}
+const { href, disabled = false, ...attributes } = Astro.props;
+const Tag = href && !disabled ? "a" : "button";
+---
+
+<Tag
+  class="cj-menu-item"
+  href={href && !disabled ? href : undefined}
+  type={Tag === "button" ? "button" : undefined}
+  disabled={Tag === "button" ? disabled : undefined}
+  data-menu-item
+  {...attributes}
+>
+  <slot />
+</Tag>

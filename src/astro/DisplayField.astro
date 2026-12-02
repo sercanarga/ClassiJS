@@ -1,0 +1,10 @@
+---
+const { label, class: className = "", value = "", ...attributes } = Astro.props;
+---
+
+<div class:list={["cj-field", "cj-display-field", className]} {...attributes}>
+  {label && <span class="cj-field__label">{label}</span>}
+  <output class="cj-display-field__value">
+    <slot>{value}</slot>
+  </output>
+</div>

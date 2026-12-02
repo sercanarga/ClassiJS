@@ -1,0 +1,113 @@
+---
+import TextField from "@classijs/astro/TextField.astro";
+import TextAreaField from "@classijs/astro/TextAreaField.astro";
+import SelectField from "@classijs/astro/SelectField.astro";
+import ColorField from "@classijs/astro/ColorField.astro";
+import DateField from "@classijs/astro/DateField.astro";
+import DisplayField from "@classijs/astro/DisplayField.astro";
+import FieldRow from "@classijs/astro/FieldRow.astro";
+import FileField from "@classijs/astro/FileField.astro";
+import NumberField from "@classijs/astro/NumberField.astro";
+import TimeField from "@classijs/astro/TimeField.astro";
+import Checkbox from "@classijs/astro/Checkbox.astro";
+import Radio from "@classijs/astro/Radio.astro";
+import Panel from "@classijs/astro/Panel.astro";
+const { page } = Astro.props;
+---
+
+{page === "field-types" ? (
+  <Panel title="Form Fields" framed padded class="field-types-panel">
+    <form class="field-types-form">
+      <TextField
+        class="field-types-text-target"
+        label="Text field"
+        name="text"
+        value="Text field value"
+      />
+      <input type="hidden" name="hidden" value="Hidden field value" />
+      <TextField label="Password field" name="password" type="password" />
+      <FileField
+        class="field-types-file-target"
+        label="File upload"
+        buttonLabel="Browse..."
+        name="file"
+      />
+      <TextAreaField label="TextArea" name="textarea" value="Textarea value" />
+      <DisplayField class="field-types-display-target" label="Display field">
+        Display field <span class="field-types-display-value">value</span>
+      </DisplayField>
+      <NumberField
+        class="field-types-number-target"
+        label="Number field"
+        name="number"
+        value="5"
+        min="0"
+        max="50"
+      />
+      <FieldRow label="Checkbox">
+        <Checkbox name="checkbox">box label</Checkbox>
+      </FieldRow>
+      <FieldRow label="Radio buttons">
+        <Radio name="radio" value="one">
+          radio 1
+        </Radio>
+      </FieldRow>
+      <FieldRow label="">
+        <Radio name="radio" value="two">
+          radio 2
+        </Radio>
+      </FieldRow>
+      <DateField
+        class="field-types-date-target"
+        label="Date Field"
+        name="date"
+        today="2026-12-02"
+      />
+      <TimeField
+        class="field-types-time-target"
+        label="Time Field"
+        name="time"
+        min="01:30"
+        max="21:15"
+      />
+    </form>
+  </Panel>
+) : page === "number-field" ? (
+  <Panel
+    title="Number fields with spinner"
+    framed
+    padded
+    class="number-fields-panel"
+  >
+    <form class="number-fields-form">
+      <NumberField
+        class="number-options-target"
+        label="Default"
+        name="basic"
+        value="1"
+        min="1"
+        max="125"
+      />
+      <NumberField
+        label="With a step of 0.4"
+        name="step"
+        min="-100"
+        max="100"
+        step="0.4"
+      />
+      <NumberField label="Without spinner" name="plain" hideSpinner />
+    </form>
+  </Panel>
+) : page === "color-field" ? (
+  <ColorField label="Accent color" value="#3366FF" name="accent" />
+) : page === "text-area-field" ? (
+  <TextAreaField label="Notes" placeholder="Enter notes" />
+) : page === "text-field" ? (
+  <TextField label="Name" placeholder="Enter a name" />
+) : (
+  <SelectField label="Priority">
+    <option value="normal">Normal</option>
+    <option value="high">High</option>
+    <option value="low">Low</option>
+  </SelectField>
+)}

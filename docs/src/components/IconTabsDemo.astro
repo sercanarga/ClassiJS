@@ -1,0 +1,49 @@
+---
+import Tabs from "@classijs/astro/Tabs.astro";
+import Tab from "@classijs/astro/Tab.astro";
+import TabPanel from "@classijs/astro/TabPanel.astro";
+import Icon from "@classijs/astro/Icon.astro";
+import { faHouse, faComment, faGear } from "@fortawesome/free-solid-svg-icons";
+---
+
+<div class="icon-tabs-examples">
+  <Tabs id="demo-tabs" label="Icon-only tabs">
+    <Fragment slot="tabs">
+      <Tab id="icon-home" label="Home" selected>
+        <Icon slot="icon" icon={faHouse} />
+      </Tab>
+      <Tab id="icon-messages" label="Messages">
+        <Icon slot="icon" icon={faComment} />
+      </Tab>
+      <Tab id="icon-settings" label="Settings" disabled>
+        <Icon slot="icon" icon={faGear} />
+      </Tab>
+    </Fragment>
+    <TabPanel for="icon-home" selected>
+      Home content.
+    </TabPanel>
+    <TabPanel for="icon-messages">Messages content.</TabPanel>
+    <TabPanel for="icon-settings">Settings content.</TabPanel>
+  </Tabs>
+  <Tabs id="labeled-icon-tabs" label="Tabs with icons" variant="plain">
+    <Fragment slot="tabs">
+      <Tab id="labeled-home" selected>
+        <Icon slot="icon" icon={faHouse} />
+        Active Tab
+      </Tab>
+      <Tab id="labeled-messages">
+        <Icon slot="icon" icon={faComment} />
+        Inactive Tab
+      </Tab>
+      <Tab id="labeled-settings" disabled>
+        <Icon slot="icon" icon={faGear} />
+        Disabled Tab
+      </Tab>
+    </Fragment>
+    <TabPanel for="labeled-home" selected>
+      Home content.
+    </TabPanel>
+    <TabPanel for="labeled-messages">Messages content.</TabPanel>
+    <TabPanel for="labeled-settings">Settings content.</TabPanel>
+  </Tabs>
+</div>

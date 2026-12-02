@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"svg">, "size"> {
+  icon: {
+    icon: [number, number, (string | number)[], string, string | string[]];
+  };
+  size?: number;
+  label?: string;
+}
+const {
+  icon,
+  size = 16,
+  label,
+  class: className,
+  style: customStyle,
+  "aria-label": ariaLabel,
+  ...attributes
+} = Astro.props;
+const [width, height, , , paths] = icon.icon;
+const accessibleLabel = label || ariaLabel;
+const serializedStyle =
+  typeof customStyle === "string"
+    ? customStyle
+    : Object.entries(customStyle || {})
+        .map(([property, value]) => {
+          const name = property.startsWith("--")
+            ? property
+            : property.replace(
+                /[A-Z]/g,
+                (letter) => `-${letter.toLowerCase()}`,
+              );
+          return `${name}: ${value}`;
+        })
+        .join("; ");
+const iconStyle = `--cj-icon-size: ${size}px${serializedStyle ? `; ${serializedStyle}` : ""}`;
+---
+
+<svg
+  {...attributes}
+  class:list={["cj-icon", className]}
+  viewBox={`0 0 ${width} ${height}`}
+  width={size}
+  height={size}
+  style={iconStyle}
+  fill="currentColor"
+  preserveAspectRatio="xMidYMid meet"
+  focusable="false"
+  role={accessibleLabel ? "img" : undefined}
+  aria-label={accessibleLabel}
+  aria-hidden={accessibleLabel ? undefined : "true"}
+>
+  {(Array.isArray(paths) ? paths : [paths]).map((path) => (
+    <path d={path} />
+  ))}
+</svg>

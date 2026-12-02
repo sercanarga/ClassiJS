@@ -1,0 +1,21 @@
+---
+import CodeBlock from "@classijs/astro/CodeBlock.astro";
+const { page } = Astro.props;
+const numbered = page === "code-block-numbered";
+const wrapped = page === "code-block-wrapped";
+const editable = page === "code-block-editable";
+const source = wrapped
+  ? "const message = 'Long lines can wrap within the code block instead of requiring horizontal scrolling, keeping the entire example visible on smaller screens.';"
+  : `const message = 'Hello, ClassiJS!';\nconsole.log(message);`;
+---
+
+<div class="code-demo">
+  <CodeBlock
+    code={source}
+    lang="js"
+    title={numbered ? "example.js" : undefined}
+    lineNumbers={numbered}
+    wrap={wrapped}
+    editable={editable}
+  />
+</div>

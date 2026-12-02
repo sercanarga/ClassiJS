@@ -1,0 +1,71 @@
+---
+interface Props {
+  title?: string;
+  class?: string;
+  id?: string;
+  padded?: boolean;
+  collapsible?: boolean;
+  collapsed?: boolean;
+  framed?: boolean;
+  headerPosition?: "top" | "right" | "bottom" | "left";
+}
+const {
+  title,
+  class: className = "",
+  id,
+  padded = false,
+  collapsible = false,
+  collapsed = false,
+  framed = false,
+  headerPosition = "top",
+} = Astro.props;
+const Root = collapsible ? "details" : "section";
+const Header = collapsible ? "summary" : "header";
+const heading = title || (collapsible ? "Panel" : undefined);
+const hasIcon = Astro.slots.has("icon");
+const hasTools = Astro.slots.has("tools");
+---
+
+<Root
+  class:list={[
+    "cj-panel",
+    collapsible && "cj-panel--collapsible",
+    framed && "cj-panel--framed",
+    !collapsible && collapsed && "cj-panel--body-collapsed",
+    `cj-panel--header-${headerPosition}`,
+    className,
+  ]}
+  id={id}
+  open={collapsible && !collapsed ? true : undefined}
+>
+  {heading && (
+    <Header class="cj-panel__header">
+      <h2 class="cj-panel__heading">
+        {hasIcon && (
+          <span class="cj-panel__icon">
+            <slot name="icon" />
+          </span>
+        )}
+        <span class="cj-panel__title">{heading}</span>
+        {hasTools && (
+          <span class="cj-panel__tools">
+            <slot name="tools" />
+          </span>
+        )}
+        {collapsible && (
+          <span class="cj-panel__toggle" aria-hidden="true"></span>
+        )}
+      </h2>
+    </Header>
+  )}
+  {padded || collapsible || collapsed ? (
+    <div
+      class:list={["cj-panel__body", padded && "cj-panel__body--padded"]}
+      hidden={!collapsible && collapsed}
+    >
+      <slot />
+    </div>
+  ) : (
+    <slot />
+  )}
+</Root>

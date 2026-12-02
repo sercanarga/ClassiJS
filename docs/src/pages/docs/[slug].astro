@@ -1,0 +1,145 @@
+---
+import DocsLayout from "@docs/layouts/DocsLayout.astro";
+import GuideContent from "@docs/components/GuideContent.astro";
+import ExamplePanel from "@docs/components/ExamplePanel.astro";
+import ComponentCode from "@docs/components/ComponentCode.astro";
+import ButtonDemo from "@docs/components/ButtonDemo.astro";
+import TabsDemo from "@docs/components/TabsDemo.astro";
+import CodeBlockDemo from "@docs/components/CodeBlockDemo.astro";
+import CheckboxDemo from "@docs/components/CheckboxDemo.astro";
+import RadioDemo from "@docs/components/RadioDemo.astro";
+import FieldDemo from "@docs/components/FieldDemo.astro";
+import PickerDemo from "@docs/components/PickerDemo.astro";
+import PanelDemo from "@docs/components/PanelDemo.astro";
+import CategoryPage from "@docs/components/CategoryPage.astro";
+import ThumbnailViewDemo from "@docs/components/ThumbnailViewDemo.astro";
+import TreeDemo from "@docs/components/TreeDemo.astro";
+import OptionsEditor from "@docs/components/OptionsEditor.astro";
+import StyleEditor from "@docs/components/StyleEditor.astro";
+import { codeBlockExample } from "@docs/data/code-example.js";
+import { allPages } from "@docs/data/navigation.js";
+import {
+  buttonExampleCode,
+  checkboxExampleCode,
+  radioExampleCode,
+  fieldExampleCode,
+  panelExampleCode,
+  thumbnailExampleCode,
+  treeExampleCode,
+} from "@docs/data/snippets.js";
+import { tabExampleCode } from "@docs/data/tab-examples.js";
+
+export function getStaticPaths() {
+  return allPages.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const isGuide = page.kind === "guide";
+const isCategory = page.kind === "category";
+const isThumbnail = page.kind === "thumbnail";
+const isTab = page.kind === "tabs";
+const isCode = page.kind === "code";
+const isPanel = page.kind === "panel";
+const isTree = page.kind === "tree";
+const isCheckbox = page.id === "checkbox";
+const isRadio = page.id === "radio";
+const isPicker = page.id === "date-month-picker";
+const isField = [
+  "number-field",
+  "field-types",
+  "date-month-picker",
+  "text-field",
+  "text-area-field",
+  "select-field",
+  "color-field",
+].includes(page.id);
+const category = page.category;
+const guideDescriptions = {
+  overview:
+    "Explore ClassiJS components for modern application interfaces and the current Astro adapter.",
+  installation:
+    "Install ClassiJS and add its shared styles to an Astro application.",
+  "getting-started":
+    "Build forms, tabs and interactive application interfaces with ClassiJS and Astro.",
+};
+const description =
+  page.description ||
+  guideDescriptions[page.id as keyof typeof guideDescriptions] ||
+  `${page.label} documentation and examples for ClassiJS.`;
+const code = isTab
+  ? tabExampleCode(page.id)
+  : isPanel
+    ? panelExampleCode(page.id)
+    : isTree
+      ? treeExampleCode(page.id)
+      : isCode
+        ? codeBlockExample(page.id)
+        : isCheckbox
+          ? checkboxExampleCode
+          : isRadio
+            ? radioExampleCode
+            : isField
+              ? fieldExampleCode(page.id)
+              : isThumbnail
+                ? thumbnailExampleCode
+                : buttonExampleCode(page.id);
+---
+
+<DocsLayout
+  current={page.id}
+  title={page.label}
+  description={description}
+  category={category}
+  panelTitle={
+    isGuide ? category : isCategory ? page.label : `${category} - ${page.label}`
+  }
+  contentClass={isCategory ? "gallery-content--category" : undefined}
+>
+  {isGuide ? (
+    <GuideContent page={page.id} />
+  ) : isCategory ? (
+    <CategoryPage page={page} />
+  ) : (
+    <div class="component-page">
+      <h1 class="visually-hidden">
+        {category} - {page.label}
+      </h1>
+      <ExamplePanel
+        id={page.id}
+        title={page.label}
+        description={page.description}
+      >
+        <Fragment slot="options">
+          <OptionsEditor page={page} />
+        </Fragment>
+        <Fragment slot="styles">
+          <StyleEditor page={page} />
+        </Fragment>
+        {isTab ? (
+          <TabsDemo page={page.id} />
+        ) : isPanel ? (
+          <PanelDemo page={page.id} />
+        ) : isTree ? (
+          <TreeDemo page={page.id} />
+        ) : isCode ? (
+          <CodeBlockDemo page={page.id} />
+        ) : isCheckbox ? (
+          <CheckboxDemo />
+        ) : isRadio ? (
+          <RadioDemo />
+        ) : isPicker ? (
+          <PickerDemo />
+        ) : isField ? (
+          <FieldDemo page={page.id} />
+        ) : isThumbnail ? (
+          <ThumbnailViewDemo />
+        ) : (
+          <ButtonDemo page={page.id} />
+        )}
+      </ExamplePanel>
+      <ComponentCode id={page.id} code={code} />
+    </div>
+  )}
+</DocsLayout>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  label: string;
+  orientation?: "horizontal" | "vertical";
+  allowToggle?: boolean;
+  allowMultiple?: boolean;
+  allowDepress?: boolean;
+  disabled?: boolean;
+  class?: string;
+}
+const {
+  label,
+  orientation = "horizontal",
+  allowToggle = true,
+  allowMultiple = false,
+  allowDepress = false,
+  disabled = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+if (!label) throw new TypeError("SegmentedButton requires a label");
+---
+
+<div
+  role="group"
+  aria-label={label}
+  aria-orientation={orientation}
+  aria-disabled={disabled ? "true" : undefined}
+  class:list={[
+    "cj-segmented-button",
+    `cj-segmented-button--${orientation}`,
+    disabled && "cj-segmented-button--disabled",
+    className,
+  ]}
+  data-cj-segmented
+  data-cj-allow-toggle={allowToggle ? undefined : "false"}
+  data-cj-allow-multiple={allowMultiple ? "" : undefined}
+  data-cj-allow-depress={allowDepress ? "" : undefined}
+  {...attributes}
+>
+  <slot />
+</div>

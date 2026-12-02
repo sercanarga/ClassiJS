@@ -1,0 +1,36 @@
+---
+interface Props {
+  for: string;
+  selected?: boolean;
+  lazy?: boolean;
+  src?: string;
+  minLoadingTime?: number;
+}
+const {
+  for: tabId,
+  selected = false,
+  lazy = false,
+  src,
+  minLoadingTime = 0,
+} = Astro.props;
+if (!tabId) throw new TypeError("TabPanel requires a tab id in the for prop");
+---
+
+<div
+  class="cj-tabs__panel"
+  role="tabpanel"
+  id={`${tabId}-panel`}
+  aria-labelledby={tabId}
+  tabindex="0"
+  hidden={!selected}
+  data-cj-src={src}
+  data-cj-min-loading-time={minLoadingTime || undefined}
+>
+  {lazy && !selected ? (
+    <template data-cj-lazy>
+      <slot />
+    </template>
+  ) : (
+    <slot />
+  )}
+</div>

@@ -1,0 +1,32 @@
+{
+  "name": "classijs-light",
+  "type": "light",
+  "colors": { "editor.background": "#ffffff", "editor.foreground": "#000000" },
+  "tokenColors": [
+    { "scope": ["comment"], "settings": { "foreground": "#880000" } },
+    {
+      "scope": ["keyword", "storage", "storage.type"],
+      "settings": { "foreground": "#000088" }
+    },
+    {
+      "scope": ["string", "string.quoted"],
+      "settings": { "foreground": "#008800" }
+    },
+    {
+      "scope": ["entity.name.type", "support.class", "entity.name.tag"],
+      "settings": { "foreground": "#660066" }
+    },
+    {
+      "scope": ["constant.numeric", "constant.language", "constant.character"],
+      "settings": { "foreground": "#006666" }
+    },
+    {
+      "scope": ["punctuation", "keyword.operator"],
+      "settings": { "foreground": "#666600" }
+    },
+    {
+      "scope": ["entity.other.attribute-name"],
+      "settings": { "foreground": "#660066" }
+    }
+  ]
+}

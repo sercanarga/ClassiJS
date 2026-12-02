@@ -1,0 +1,24 @@
+---
+import Icon from "./Icon.astro";
+const {
+  href,
+  label,
+  icon,
+  current = false,
+  class: className,
+  ...attributes
+} = Astro.props;
+---
+
+<a
+  class:list={["cj-thumbnail-item", className]}
+  href={href}
+  aria-current={current ? "page" : undefined}
+  draggable="false"
+  {...attributes}
+>
+  <span class="cj-thumbnail-item__icon" aria-hidden="true">
+    {icon ? <Icon icon={icon} size={48} /> : <slot name="icon" />}
+  </span>
+  <span class="cj-thumbnail-item__label">{label}</span>
+</a>

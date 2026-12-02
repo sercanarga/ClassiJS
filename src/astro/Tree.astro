@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import TreeNodes, { type TreeNodeData } from "./TreeNodes.astro";
+
+interface Props extends Omit<HTMLAttributes<"div">, "role"> {
+  label: string;
+  variant?: "lines" | "no-lines" | "arrows";
+  singleExpand?: boolean;
+  checkPropagation?: "none" | "up" | "down" | "both";
+  nodes?: TreeNodeData[];
+  class?: string;
+}
+
+const {
+  label,
+  variant = "lines",
+  singleExpand = false,
+  checkPropagation = "none",
+  nodes,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+if (!label) throw new TypeError("Tree requires an accessible label");
+---
+
+<div
+  class:list={["cj-tree-view", `cj-tree-view--${variant}`, className]}
+  role="tree"
+  aria-label={label}
+  data-cj-tree-view
+  data-cj-single-expand={singleExpand ? "" : undefined}
+  data-cj-check-propagation={checkPropagation}
+  {...attributes}
+>
+  {nodes && <TreeNodes nodes={nodes} />}
+  <slot />
+</div>
+
+<script>
+  import { initTrees } from "../index.js";
+
+  let cleanup: (() => void) | undefined = initTrees();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initTrees();
+  });
+</script>

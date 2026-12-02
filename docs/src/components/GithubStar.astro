@@ -1,0 +1,38 @@
+---
+import Button from "@classijs/astro/Button.astro";
+import ButtonBadge from "@classijs/astro/ButtonBadge.astro";
+import Icon from "@classijs/astro/Icon.astro";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
+---
+
+<Button
+  href="https://github.com/sercanarga/ClassiJS"
+  size="small"
+  class="gallery-github"
+  aria-label="Star ClassiJS on GitHub"
+>
+  <Icon icon={faGithub} size={14} />
+  Star on GitHub
+  <ButtonBadge data-github-stars hidden />
+</Button>
+
+<script>
+  const count = document.querySelector<HTMLElement>("[data-github-stars]");
+  if (count) {
+    fetch("https://api.github.com/repos/sercanarga/ClassiJS", {
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("GitHub request failed");
+        return response.json();
+      })
+      .then((repository: { stargazers_count?: unknown }) => {
+        if (typeof repository.stargazers_count !== "number") return;
+        count.textContent = new Intl.NumberFormat().format(
+          repository.stargazers_count,
+        );
+        count.hidden = false;
+      })
+      .catch(() => {});
+  }
+</script>

@@ -1,0 +1,36 @@
+---
+const { label = "Search", placeholder = "Search" } = Astro.props;
+---
+
+<div class="cj-search">
+  <input
+    class="cj-search__input"
+    type="search"
+    placeholder={placeholder}
+    aria-label={label}
+    data-cj-tree-search
+  />
+  <button
+    type="button"
+    class="cj-search__clear"
+    aria-label="Clear search"
+    data-cj-tree-clear
+    hidden
+  >
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 4l8 8M12 4l-8 8" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="cj-search__icon"
+    aria-label={label}
+    title={label}
+    data-cj-tree-submit
+  >
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="m10.5 10.5 3.5 3.5" />
+    </svg>
+  </button>
+</div>

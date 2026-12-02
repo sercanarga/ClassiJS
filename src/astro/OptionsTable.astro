@@ -1,0 +1,122 @@
+---
+import Checkbox from "./Checkbox.astro";
+import SelectField from "./SelectField.astro";
+import TextField from "./TextField.astro";
+import TextAreaField from "./TextAreaField.astro";
+interface Control {
+  kind: "boolean" | "text" | "select" | "textarea" | "number";
+  auto?: boolean;
+  value: string | boolean;
+  choices?: string[][];
+}
+interface Props {
+  title: string;
+  note?: string;
+  options: string[][];
+  controls?: Record<string, Control>;
+  live?: boolean;
+  compact?: boolean;
+}
+const {
+  title,
+  note,
+  options,
+  controls = {},
+  live = false,
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={["cj-options", compact && "cj-options--compact"]}>
+  {!compact && <h3 class="cj-options__title">{title}</h3>}
+  {!compact && note && <p class="cj-options__note">{note}</p>}
+  <div class="cj-options__scroll">
+    <table
+      class="cj-options__table"
+      aria-label={compact ? `${title} options` : undefined}
+    >
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          {live && <th scope="col">Value</th>}
+          <th scope="col">Type</th>
+          <th scope="col">Default</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {options.map(([name, type, defaultValue, description]) => {
+          const control = controls[name];
+          const accessibleLabel = `${title} ${name}`;
+          return (
+            <tr>
+              <th scope="row">
+                <code>{name}</code>
+              </th>
+              {live && (
+                <td class="cj-options__value">
+                  {control?.kind === "boolean" ? (
+                    <Checkbox
+                      aria-label={accessibleLabel}
+                      checked={control.value === true}
+                      data-auto={control.auto ? "" : undefined}
+                      data-option={name}
+                      data-component={title}
+                    />
+                  ) : control?.kind === "textarea" ? (
+                    <TextAreaField
+                      aria-label={accessibleLabel}
+                      value={String(control.value)}
+                      data-option={name}
+                      data-component={title}
+                      data-auto={control.auto ? "" : undefined}
+                    />
+                  ) : control?.kind === "text" || control?.kind === "number" ? (
+                    <TextField
+                      aria-label={accessibleLabel}
+                      value={String(control.value)}
+                      type={control.kind === "number" ? "number" : undefined}
+                      data-auto={control.auto ? "" : undefined}
+                      data-option={name}
+                      data-component={title}
+                    />
+                  ) : control?.kind === "select" ? (
+                    <SelectField
+                      aria-label={accessibleLabel}
+                      data-auto={control.auto ? "" : undefined}
+                      data-option={name}
+                      data-component={title}
+                    >
+                      {control.choices?.map(([value, label]) => (
+                        <option
+                          value={value}
+                          selected={value === control.value}
+                        >
+                          {label}
+                        </option>
+                      ))}
+                    </SelectField>
+                  ) : (
+                    <span
+                      class="cj-options__static"
+                      title="Set this property in component source"
+                    >
+                      None
+                    </span>
+                  )}
+                </td>
+              )}
+              <td class="cj-options__type">
+                <code>{type}</code>
+              </td>
+              <td class="cj-options__default">
+                <code>{defaultValue}</code>
+              </td>
+              <td>{description}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>

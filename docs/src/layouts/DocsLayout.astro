@@ -1,0 +1,64 @@
+---
+import "@classijs/styles/classijs.scss";
+import "@docs/styles/docs.css";
+import Sidebar from "@docs/components/Sidebar.astro";
+import Splitter from "@classijs/astro/Splitter.astro";
+import Panel from "@classijs/astro/Panel.astro";
+import Toolbar from "@classijs/astro/Toolbar.astro";
+import GithubStar from "@docs/components/GithubStar.astro";
+import Button from "@classijs/astro/Button.astro";
+import DocumentHead from "@docs/components/DocumentHead.astro";
+import { sitePath } from "@docs/lib/site-path.js";
+const {
+  current = "overview",
+  title = "Overview",
+  description = "ClassiJS documentation and component examples.",
+  category = "Documentation",
+  panelTitle = category,
+  contentClass,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <DocumentHead title={title} description={description} />
+  </head>
+  <body>
+    <Toolbar class="gallery-header" label="ClassiJS">
+      <Button
+        class="gallery-nav-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navigation"
+        data-gallery-nav-toggle
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" />
+        </svg>
+      </Button>
+      <a
+        class="gallery-brand"
+        href={sitePath("/docs/overview/")}
+        draggable="false"
+      >
+        <span class="gallery-brand__wordmark">ClassiJS</span>
+      </a>
+      <span class="gallery-header__divider"></span>
+      <span class="gallery-header__tagline">You already know it.</span>
+      <GithubStar />
+    </Toolbar>
+    <div class="gallery-layout">
+      <Sidebar current={current} />
+      <Splitter />
+      <Panel title={panelTitle} class="gallery-main">
+        <main class:list={["gallery-content", contentClass]} id="main-content">
+          <slot />
+        </main>
+      </Panel>
+    </div>
+    <script>
+      import "@docs/scripts/app.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+---
+import Panel from "@classijs/astro/Panel.astro";
+import Search from "@classijs/astro/Search.astro";
+import TreeGroup from "@classijs/astro/TreeGroup.astro";
+import TreeLink from "@classijs/astro/TreeLink.astro";
+import { componentIndex, guides, groups } from "@docs/data/navigation.js";
+const { current } = Astro.props;
+---
+
+<Panel title="Examples" class="gallery-sidebar" id="navigation">
+  <div
+    class="gallery-sidebar__body"
+    data-cj-tree
+    data-cj-tree-state-key="classijs-gallery-tree"
+  >
+    <Search label="Search documentation" />
+    <div class="cj-tree" data-cj-tree-content>
+      <TreeGroup id="getting-started" label="Getting Started">
+        <nav>
+          {guides.map((item) => (
+            <TreeLink {...item} active={item.id === current} />
+          ))}
+        </nav>
+      </TreeGroup>
+      <TreeGroup
+        label="Components"
+        id={componentIndex.id}
+        icon="components"
+        href={componentIndex.href}
+        active={componentIndex.id === current}
+      >
+        {groups.map((group) => (
+          <TreeGroup
+            label={group.label}
+            id={group.id}
+            icon={group.icon}
+            href={group.href}
+            active={group.id === current}
+          >
+            <nav>
+              {group.items.map((item) => (
+                <TreeLink
+                  {...item}
+                  icon={group.icon}
+                  active={item.id === current}
+                />
+              ))}
+            </nav>
+          </TreeGroup>
+        ))}
+      </TreeGroup>
+    </div>
+    <p class="cj-tree__empty" data-cj-tree-empty hidden>
+      No results found.
+    </p>
+  </div>
+</Panel>

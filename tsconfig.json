@@ -1,0 +1,25 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [
+    ".astro/types.d.ts",
+    "docs/src/**/*.astro",
+    "src/astro/**/*.astro"
+  ],
+  "exclude": [
+    "dist",
+    "dist-lib",
+    "reference",
+    "references",
+    "node_modules"
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@docs/*": [
+        "./docs/src/*"
+      ],
+      "@classijs/*": [
+        "./src/*"
+      ]
+    }
+  }
+}

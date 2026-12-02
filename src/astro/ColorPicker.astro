@@ -1,0 +1,136 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  value?: string;
+  name?: string;
+  disabled?: boolean;
+  label?: string;
+  columns?: number;
+  allowReselect?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const colors = [
+  "000000",
+  "993300",
+  "333300",
+  "003300",
+  "003366",
+  "000080",
+  "333399",
+  "333333",
+  "800000",
+  "FF6600",
+  "808000",
+  "008000",
+  "008080",
+  "0000FF",
+  "666699",
+  "808080",
+  "FF0000",
+  "FF9900",
+  "99CC00",
+  "339966",
+  "33CCCC",
+  "3366FF",
+  "800080",
+  "969696",
+  "FF00FF",
+  "FFCC00",
+  "FFFF00",
+  "00FF00",
+  "00FFFF",
+  "00CCFF",
+  "993366",
+  "C0C0C0",
+  "FF99CC",
+  "FFCC99",
+  "FFFF99",
+  "CCFFCC",
+  "CCFFFF",
+  "99CCFF",
+  "CC99FF",
+  "FFFFFF",
+];
+const normalize = (color: string) => color.replace(/^#/, "").toUpperCase();
+const {
+  value: valueProp = "",
+  name,
+  disabled = false,
+  label = "Choose a color",
+  columns = 8,
+  allowReselect = false,
+  class: className = "",
+  id = `cj-color-picker-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+const value = normalize(valueProp);
+const selectedIndex = colors.indexOf(value);
+const columnCount = Math.max(1, Math.floor(Number(columns) || 8));
+---
+
+<div
+  id={id}
+  class:list={["cj-color-picker", className]}
+  role="grid"
+  aria-label={label}
+  aria-disabled={disabled ? "true" : undefined}
+  aria-colcount={columnCount}
+  aria-rowcount={Math.ceil(colors.length / columnCount)}
+  data-color-picker
+  data-value={value}
+  data-columns={columnCount}
+  data-allow-reselect={allowReselect ? "" : undefined}
+  style={`--cj-color-picker-columns:${columnCount}`}
+  {...attributes}
+>
+  <input
+    type="hidden"
+    name={name}
+    value={value ? `#${value}` : ""}
+    data-color-input
+  />
+  {colors.map((color, index) => {
+    const selected = color === value;
+    return (
+      <button
+        type="button"
+        class:list={[
+          "cj-color-picker__item",
+          selected && "cj-color-picker__item--selected",
+        ]}
+        role="gridcell"
+        aria-label={`#${color}`}
+        aria-selected={selected}
+        data-color={color}
+        tabindex={
+          disabled
+            ? "-1"
+            : selected || (selectedIndex < 0 && index === 0)
+              ? "0"
+              : "-1"
+        }
+      >
+        <span
+          class="cj-color-picker__swatch"
+          style={`background-color:#${color}`}
+          aria-hidden="true"
+        ></span>
+      </button>
+    );
+  })}
+</div>
+
+<script>
+  import { initColorPickers } from "../index.js";
+  let cleanup: (() => void) | undefined = initColorPickers();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initColorPickers();
+  });
+</script>

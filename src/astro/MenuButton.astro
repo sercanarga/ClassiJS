@@ -1,0 +1,33 @@
+---
+import MenuPopup from "./MenuPopup.astro";
+interface Props {
+  label: string;
+  size?: "small" | "medium" | "large";
+  disabled?: boolean;
+  arrowPosition?: "right" | "bottom";
+  iconPosition?: "left" | "top" | "right" | "bottom";
+  textAlign?: "left" | "center" | "right";
+}
+const {
+  label,
+  size = "small",
+  disabled = false,
+  arrowPosition = "right",
+  iconPosition = "left",
+  textAlign = "center",
+} = Astro.props;
+---
+
+<MenuPopup
+  label={label}
+  size={size}
+  disabled={disabled}
+  arrowPosition={arrowPosition}
+  iconPosition={iconPosition}
+  textAlign={textAlign}
+>
+  <Fragment slot="label">
+    <slot name="label">{label}</slot>
+  </Fragment>
+  <slot />
+</MenuPopup>

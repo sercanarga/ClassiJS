@@ -1,0 +1,20 @@
+---
+import DatePicker from "@classijs/astro/DatePicker.astro";
+import MonthPicker from "@classijs/astro/MonthPicker.astro";
+import Panel from "@classijs/astro/Panel.astro";
+---
+
+<div class="picker-examples">
+  <Panel title="Date Picker" class="picker-example-panel date-picker-target">
+    <DatePicker value="2026-12-02" today="2026-12-02" />
+  </Panel>
+  <Panel title="Month Picker" class="picker-example-panel month-picker-target">
+    <MonthPicker />
+  </Panel>
+  <Panel title="Date Picker (no today)" class="picker-example-panel">
+    <DatePicker value="2026-12-02" today="2026-12-02" showToday={false} />
+  </Panel>
+  <Panel title="Month Picker (no buttons)" class="picker-example-panel">
+    <MonthPicker showButtons={false} />
+  </Panel>
+</div>

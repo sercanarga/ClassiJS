@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="guide-link" href={href}>
+  <span>
+    <slot />
+  </span>
+  <span class="guide-link__arrow" aria-hidden="true">
+    »
+  </span>
+</a>

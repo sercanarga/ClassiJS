@@ -1,0 +1,366 @@
+const toggle = (value = false) => ({ kind: "boolean", value });
+const text = (value = "") => ({ kind: "text", value });
+const select = (value, choices) => ({ kind: "select", value, choices });
+const size = () =>
+  select("", [
+    ["", "Original"],
+    ["small", "Small"],
+    ["medium", "Medium"],
+    ["large", "Large"],
+  ]);
+/** @returns {Record<string, {kind: 'boolean' | 'text' | 'select', value: string | boolean, choices?: string[][]}>} */
+function configuredOptions(page, component) {
+  if (component === "Tree")
+    return {
+      label: text(
+        page.id === "json-tree"
+          ? "Project files loaded from JSON"
+          : "Project files",
+      ),
+      variant: select(page.id === "json-tree" ? "arrows" : "lines", [
+        ["lines", "Lines"],
+        ["no-lines", "No lines"],
+        ["arrows", "Arrows"],
+      ]),
+      singleExpand: toggle(),
+      checkPropagation: select("none", [
+        ["none", "None"],
+        ["up", "Up"],
+        ["down", "Down"],
+        ["both", "Both"],
+      ]),
+      class: text(),
+    };
+  if (component === "TreeNode")
+    return {
+      id: text(page.id === "json-tree" ? "json-src" : "lines-src"),
+      label: text("src"),
+      expanded: toggle(true),
+      selected: toggle(),
+      disabled: toggle(),
+      leaf: toggle(),
+      checked: select("none", [
+        ["none", "Not checkable"],
+        ["false", "Unchecked"],
+        ["true", "Checked"],
+        ["mixed", "Mixed"],
+      ]),
+    };
+  if (component === "ThumbnailView")
+    return { label: text("Form field examples") };
+  if (component === "ThumbnailItem")
+    return {
+      href: text("#text"),
+      label: text("Text Field"),
+      icon: select("font", [
+        ["font", "Text"],
+        ["calendar", "Calendar"],
+        ["palette", "Palette"],
+      ]),
+      current: toggle(),
+    };
+  if (component === "Button")
+    return {
+      size: size(),
+      disabled: toggle(),
+      toggle: toggle(page.id === "toggle-buttons"),
+      pressed: toggle(),
+      iconPosition: select("left", [
+        ["left", "Left"],
+        ["top", "Top"],
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+      ]),
+      textAlign: select(
+        page.id === "left-text-buttons"
+          ? "left"
+          : page.id === "right-text-buttons"
+            ? "right"
+            : "center",
+        [
+          ["left", "Left"],
+          ["center", "Center"],
+          ["right", "Right"],
+        ],
+      ),
+      ...(["button-links", "button-count"].includes(page.id)
+        ? {}
+        : {
+            type: select("button", [
+              ["button", "Button"],
+              ["submit", "Submit"],
+              ["reset", "Reset"],
+            ]),
+          }),
+    };
+  if (component === "MenuButton" || component === "SplitButton")
+    return {
+      label: text(component === "MenuButton" ? "Options" : "Save"),
+      size: size(),
+      disabled: toggle(),
+      arrowPosition: select(page.id.includes("bottom") ? "bottom" : "right", [
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+      ]),
+      iconPosition: select("left", [
+        ["left", "Left"],
+        ["top", "Top"],
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+      ]),
+      textAlign: select("center", [
+        ["left", "Left"],
+        ["center", "Center"],
+        ["right", "Right"],
+      ]),
+      ...(component === "SplitButton"
+        ? { toggle: toggle(), pressed: toggle() }
+        : {}),
+    };
+  if (component === "SegmentedButton")
+    return {
+      label: text("Example group"),
+      orientation: select(
+        page.id === "vertical-segmented-buttons" ? "vertical" : "horizontal",
+        [
+          ["horizontal", "Horizontal"],
+          ["vertical", "Vertical"],
+        ],
+      ),
+      allowToggle: toggle(true),
+      allowMultiple: toggle(),
+      allowDepress: toggle(),
+      disabled: toggle(),
+    };
+  if (component === "Tabs")
+    return {
+      addable: toggle(page.id === "reorderable-tabs"),
+      label: text(
+        page.id === "icon-tabs" ? "Icon-only tabs" : "Example sections",
+      ),
+      position: select("top", [
+        ["top", "Top"],
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+        ["left", "Left"],
+      ]),
+      variant: select(
+        page.id === "plain-tabs"
+          ? "plain"
+          : page.id === "framed-tabs"
+            ? "framed"
+            : "",
+        [
+          ["", "Default"],
+          ["plain", "Plain"],
+          ["framed", "Framed"],
+        ],
+      ),
+    };
+  if (component === "Tab")
+    return {
+      selected: toggle(true),
+      disabled: toggle(),
+      closable: toggle(),
+      closeLabel: text("Close tab"),
+      label: text(page.id === "icon-tabs" ? "Home" : ""),
+    };
+  if (component === "TabPanel") return { selected: toggle(true) };
+  if (component === "Panel")
+    return {
+      title: text(page.id === "panel-header-position" ? "Panel" : "Title"),
+      padded: toggle(true),
+      collapsible: toggle(),
+      collapsed: toggle(),
+      framed: toggle(page.id === "framed-panels"),
+      headerPosition: select("top", [
+        ["top", "Top"],
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+        ["left", "Left"],
+      ]),
+    };
+  if (component === "PanelTool")
+    return {
+      type: select("pin", [
+        ["pin", "Pin"],
+        ["refresh", "Refresh"],
+        ["search", "Search"],
+        ["save", "Save"],
+      ]),
+      label: text("Pin"),
+      disabled: toggle(),
+    };
+  if (component === "Checkbox" || component === "Radio")
+    return {
+      checked: toggle(),
+      disabled: toggle(),
+      name: text(component === "Radio" ? "delivery" : ""),
+      value: text(component === "Radio" ? "standard" : "on"),
+      required: toggle(),
+    };
+  if (component === "NumberField")
+    return {
+      label: text(page.id === "number-field" ? "Default" : "Number field"),
+      name: text(page.id === "number-field" ? "basic" : "number"),
+      value: text(page.id === "number-field" ? "1" : "5"),
+      min: text(page.id === "number-field" ? "1" : "0"),
+      max: text(page.id === "number-field" ? "125" : "50"),
+      step: text("1"),
+      hideSpinner: toggle(),
+      disabled: toggle(),
+      required: toggle(),
+    };
+  if (component === "DatePicker")
+    return {
+      value: text("2026-12-02"),
+      viewDate: text("2026-12-02"),
+      today: text("2026-12-02"),
+      min: text(),
+      max: text(),
+      name: text("date"),
+      showToday: toggle(true),
+      disabled: toggle(),
+      label: text("Choose a date"),
+      locale: text("en-US"),
+    };
+  if (component === "MonthPicker")
+    return {
+      value: text(),
+      name: text("month"),
+      showButtons: toggle(true),
+      disabled: toggle(),
+      label: text("Choose a month"),
+      locale: text("en-US"),
+    };
+  if (component === "ColorPicker")
+    return {
+      value: text("#3366FF"),
+      name: text("accent"),
+      disabled: toggle(),
+      label: text("Choose a color"),
+      columns: { kind: "number", value: "8" },
+      allowReselect: toggle(),
+    };
+  if (component === "ColorSelector")
+    return {
+      value: text("#3366FF"),
+      disabled: toggle(),
+      label: text("Accent color details"),
+    };
+  if (component === "FileField")
+    return {
+      label: text("File upload"),
+      buttonLabel: text(page.id === "field-types" ? "Browse..." : "Browse"),
+      emptyText: text(),
+      name: text("file"),
+      accept: text(),
+      multiple: toggle(),
+      disabled: toggle(),
+    };
+  if (component === "DisplayField")
+    return { label: text("Display field"), value: text("Display field value") };
+  if (component === "DateField" || component === "TimeField")
+    return {
+      label: text(component === "DateField" ? "Date Field" : "Time Field"),
+      name: text(component === "DateField" ? "date" : "time"),
+      value: text(),
+      min: text(component === "DateField" ? "" : "01:30"),
+      max: text(component === "DateField" ? "" : "21:15"),
+      ...(component === "DateField"
+        ? {
+            today: text("2026-12-02"),
+            showToday: toggle(true),
+            locale: text("en-US"),
+          }
+        : {
+            step: text("60"),
+            increment: { kind: "number", value: "15" },
+            pickerMaxHeight: { kind: "number", value: "300" },
+          }),
+      disabled: toggle(),
+    };
+  if (
+    component === "TextField" ||
+    component === "TextAreaField" ||
+    component === "SelectField" ||
+    component === "ColorField"
+  )
+    return {
+      label: text(
+        component === "TextField"
+          ? page.id === "field-types"
+            ? "Text field"
+            : "Name"
+          : component === "TextAreaField"
+            ? "Notes"
+            : component === "SelectField"
+              ? "Priority"
+              : "Accent color",
+      ),
+      name: text(),
+      value: text(
+        component === "SelectField"
+          ? "normal"
+          : component === "ColorField"
+            ? "#3366FF"
+            : "",
+      ),
+      disabled: toggle(),
+      ...(component !== "ColorField" ? { required: toggle() } : {}),
+      ...(component === "TextField" || component === "TextAreaField"
+        ? {
+            placeholder: text(
+              component === "TextAreaField" ? "Enter notes" : "Enter a name",
+            ),
+          }
+        : {}),
+    };
+  if (component === "CodeBlock")
+    return {
+      ...(page.id !== "code-block-editable"
+        ? { lineNumbers: toggle(page.id === "code-block-numbered") }
+        : {}),
+      wrap: toggle(page.id === "code-block-wrapped"),
+      copy: toggle(true),
+      ...(page.id === "code-block-editable"
+        ? { label: text("Code editor") }
+        : {}),
+    };
+  return {};
+}
+
+/** @returns {Record<string, {kind: 'boolean' | 'text' | 'select' | 'textarea' | 'number', value: string | boolean, choices?: string[][], auto?: boolean}>} */
+export function liveOptions(page, component, rows) {
+  const configured = configuredOptions(page, component);
+  for (const [name, type, defaultValue] of rows) {
+    if (configured[name]) continue;
+    let kind =
+      type === "boolean" ? "boolean" : type === "number" ? "number" : "text";
+    let value =
+      kind === "boolean"
+        ? defaultValue === "true"
+        : defaultValue === "None" || defaultValue === "required"
+          ? ""
+          : defaultValue.replace(/^"|"$/g, "");
+    let choices;
+    if (type.includes("|") && type.includes('"')) {
+      const values = [...type.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+      if (values.length) {
+        kind = "select";
+        choices = values.map((entry) => [entry, entry]);
+        if (!values.includes(value)) value = values[0];
+      }
+    }
+    if (component === "CodeBlock" && name === "code") {
+      kind = "textarea";
+      value = "";
+    }
+    if (component === "Icon" && name === "icon") {
+      kind = "textarea";
+      value = "";
+    }
+    configured[name] = { kind, value, choices, auto: true };
+  }
+  return configured;
+}

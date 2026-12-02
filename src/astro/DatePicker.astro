@@ -1,0 +1,191 @@
+---
+import Button from "./Button.astro";
+import MonthPicker from "./MonthPicker.astro";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  value?: string;
+  viewDate?: string;
+  today?: string;
+  min?: string;
+  max?: string;
+  name?: string;
+  showToday?: boolean;
+  disabled?: boolean;
+  label?: string;
+  class?: string;
+  id?: string;
+  locale?: string;
+}
+
+const pad = (value: number) => String(value).padStart(2, "0");
+const iso = (date: Date) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const parse = (value: string | undefined, fallback: Date) => {
+  const match = value?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return match
+    ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+    : fallback;
+};
+const {
+  value = "",
+  viewDate,
+  today: todayValue,
+  min = "",
+  max = "",
+  name,
+  showToday = true,
+  disabled = false,
+  label = "Choose a date",
+  class: className = "",
+  id = `cj-date-picker-${crypto.randomUUID()}`,
+  locale = "en-US",
+  ...attributes
+} = Astro.props;
+const actualToday = new Date();
+const today = parse(todayValue, actualToday);
+const selected = value ? parse(value, today) : undefined;
+const view = parse(viewDate || value, today);
+const first = new Date(view.getFullYear(), view.getMonth(), 1);
+first.setDate(first.getDate() - first.getDay());
+const days = Array.from({ length: 42 }, (_, index) => {
+  const date = new Date(first);
+  date.setDate(first.getDate() + index);
+  const dateValue = iso(date);
+  return {
+    date: dateValue,
+    day: date.getDate(),
+    outside: date.getMonth() !== view.getMonth(),
+    selected: selected ? iso(selected) === dateValue : false,
+    today: iso(today) === dateValue,
+    disabled: (min && dateValue < min) || (max && dateValue > max),
+    label: new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(date),
+  };
+});
+const monthLabel = new Intl.DateTimeFormat(locale, {
+  month: "long",
+  year: "numeric",
+}).format(view);
+const weekdayLabels = Array.from({ length: 7 }, (_, day) => {
+  const date = new Date(2023, 0, 1 + day);
+  return {
+    short: new Intl.DateTimeFormat(locale, { weekday: "narrow" }).format(date),
+    long: new Intl.DateTimeFormat(locale, { weekday: "long" }).format(date),
+  };
+});
+---
+
+<div
+  id={id}
+  class:list={["cj-date-picker", className]}
+  role="group"
+  aria-label={label}
+  aria-disabled={disabled ? "true" : undefined}
+  data-date-picker
+  data-value={value}
+  data-view={`${view.getFullYear()}-${pad(view.getMonth() + 1)}-01`}
+  data-today={iso(today)}
+  data-min={min}
+  data-max={max}
+  data-locale={locale}
+  {...attributes}
+>
+  <input type="hidden" name={name} value={value} data-picker-input />
+  <div class="cj-date-picker__header">
+    <button
+      type="button"
+      class="cj-date-picker__arrow cj-date-picker__arrow--previous"
+      aria-label="Previous month"
+      data-date-page="previous"
+      tabindex={disabled ? "-1" : undefined}
+    ></button>
+    <button
+      type="button"
+      class="cj-date-picker__month"
+      aria-label="Choose month and year"
+      aria-expanded="false"
+      data-month-toggle
+      tabindex={disabled ? "-1" : undefined}
+    >
+      <span data-month-label>{monthLabel}</span>
+      <span class="cj-date-picker__month-arrow" aria-hidden="true"></span>
+    </button>
+    <button
+      type="button"
+      class="cj-date-picker__arrow cj-date-picker__arrow--next"
+      aria-label="Next month"
+      data-date-page="next"
+      tabindex={disabled ? "-1" : undefined}
+    ></button>
+  </div>
+  <table class="cj-date-picker__calendar" role="grid" aria-label={monthLabel}>
+    <thead>
+      <tr>
+        {weekdayLabels.map((weekday) => (
+          <th scope="col" title={weekday.long}>
+            {weekday.short}
+          </th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {Array.from({ length: 6 }, (_, row) => (
+        <tr>
+          {days.slice(row * 7, row * 7 + 7).map((day) => (
+            <td
+              class:list={[
+                day.outside && "cj-date-picker__cell--outside",
+                day.selected && "cj-date-picker__cell--selected",
+                day.today && "cj-date-picker__cell--today",
+                day.disabled && "cj-date-picker__cell--disabled",
+              ]}
+              role="gridcell"
+              aria-selected={day.selected ? "true" : "false"}
+            >
+              <button
+                type="button"
+                tabindex={
+                  !disabled && (day.selected || (!selected && day.today))
+                    ? "0"
+                    : "-1"
+                }
+                aria-label={day.label}
+                data-date={day.date}
+                disabled={day.disabled}
+              >
+                {day.day}
+              </button>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {showToday && (
+    <div class="cj-date-picker__footer">
+      <Button data-date-today disabled={disabled}>
+        Today
+      </Button>
+    </div>
+  )}
+  <div class="cj-date-picker__month-overlay" hidden data-month-overlay>
+    <MonthPicker
+      value={`${view.getFullYear()}-${pad(view.getMonth() + 1)}`}
+      showButtons
+      class="cj-month-picker--embedded"
+      disabled={disabled}
+      label="Choose month and year"
+    />
+  </div>
+</div>
+<script>
+  import { initPickers } from "../index.js";
+  let cleanup: (() => void) | undefined = initPickers();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initPickers();
+  });
+</script>

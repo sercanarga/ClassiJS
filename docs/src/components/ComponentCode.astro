@@ -1,0 +1,22 @@
+---
+import CodeExamples from "@docs/components/CodeExamples.astro";
+
+interface Props {
+  id: string;
+  code: string;
+}
+
+const { id, code } = Astro.props;
+---
+
+<section
+  class="example-code"
+  id={`${id}-code`}
+  aria-labelledby={`${id}-code-heading`}
+>
+  <h2 id={`${id}-code-heading`}>Code</h2>
+  <CodeExamples
+    id={`${id}-code-tabs`}
+    examples={[{ id: "astro", label: "Astro", code, lang: "astro" }]}
+  />
+</section>

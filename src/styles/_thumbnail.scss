@@ -1,0 +1,68 @@
+.cj-thumbnail-view {
+  --cj-thumbnail-background: #275287;
+  --cj-thumbnail-color: #fff;
+  --cj-thumbnail-text-color: #333;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  min-inline-size: 0;
+}
+
+.cj-thumbnail-item {
+  box-sizing: border-box;
+  inline-size: 116px;
+  block-size: 156px;
+  flex: 0 0 116px;
+  margin-inline-end: 20px;
+  color: var(--cj-thumbnail-text-color);
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cj-thumbnail-item__icon {
+  box-sizing: border-box;
+  display: grid;
+  inline-size: 96px;
+  block-size: 96px;
+  place-items: center;
+  margin: 0 auto 8px;
+  border-radius: 12px;
+  background: var(--cj-thumbnail-background);
+  color: var(--cj-thumbnail-color);
+}
+
+.cj-thumbnail-item__icon .cj-icon {
+  display: block;
+}
+
+.cj-thumbnail-item__label {
+  display: block;
+  line-height: 15px;
+}
+
+.cj-thumbnail-item:focus {
+  outline: 1px dashed #c0d4ed;
+  outline-offset: -1px;
+}
+
+.cj-thumbnail-item:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+.cj-thumbnail-item:focus-visible {
+  outline: 1px dashed #c0d4ed;
+  outline-offset: -1px;
+}
+
+@media (max-width: 420px) {
+  .cj-thumbnail-view {
+    justify-content: space-around;
+  }
+
+  .cj-thumbnail-item {
+    margin-inline-end: 0;
+  }
+}

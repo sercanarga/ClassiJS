@@ -1,0 +1,32 @@
+---
+const {
+  label,
+  class: className = "",
+  id = `cj-field-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+---
+
+<div class:list={["cj-field", className]}>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <div class="cj-select">
+    <select id={id} class="cj-field__input cj-field__select" {...attributes}>
+      <slot />
+    </select>
+  </div>
+</div>
+<script>
+  import { initSelectFields } from "../index.js";
+  let cleanup: (() => void) | undefined = initSelectFields();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initSelectFields();
+  });
+</script>

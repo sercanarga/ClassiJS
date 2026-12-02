@@ -1,0 +1,122 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Button from "./Button.astro";
+import ColorPicker from "./ColorPicker.astro";
+import ColorSelector from "./ColorSelector.astro";
+
+interface Props extends HTMLAttributes<"input"> {
+  label?: string;
+  value?: string;
+  disabled?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const normalize = (color: string) => {
+  const value = color.trim().replace(/^#/, "").toUpperCase();
+  return /^(?:[0-9A-F]{6}|[0-9A-F]{8})$/.test(value) ? `#${value}` : "#000000";
+};
+const {
+  label = "Color",
+  value: valueProp = "#000000",
+  disabled = false,
+  class: className = "",
+  id = `cj-color-field-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+const value = normalize(valueProp);
+const popupId = `${id}-popup`;
+---
+
+<div
+  class:list={["cj-color-field", className]}
+  data-color-field
+  data-label={label}
+  data-value={value}
+>
+  <label class="cj-color-field__label" for={id}>
+    {label}
+  </label>
+  <span class="cj-color-field__control">
+    <input
+      id={id}
+      class="cj-color-field__native"
+      type="text"
+      value={value}
+      disabled={disabled}
+      tabindex="-1"
+      aria-hidden="true"
+      data-color-field-input
+      {...attributes}
+    />
+    <button
+      type="button"
+      class="cj-color-field__input cj-color-field__trigger"
+      aria-label={`${label}: ${value}`}
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls={popupId}
+      disabled={disabled}
+      data-color-field-trigger
+    >
+      <span
+        class="cj-color-field__swatch"
+        style={`background-color:${value}`}
+        aria-hidden="true"
+        data-color-field-swatch
+      ></span>
+    </button>
+  </span>
+  <div
+    id={popupId}
+    class="cj-color-field__popup"
+    role="dialog"
+    aria-label={`${label} color picker`}
+    data-color-field-popup
+    hidden
+  >
+    <div class="cj-color-field__popup-body">
+      <div data-color-field-palette-view>
+        <ColorPicker
+          value={value}
+          label={`${label} palette`}
+          disabled={disabled}
+          data-color-field-picker
+        />
+      </div>
+      <div data-color-field-details-view hidden>
+        <ColorSelector
+          value={value}
+          label={`${label} details`}
+          disabled={disabled}
+          data-color-field-selector
+        />
+      </div>
+    </div>
+    <div class="cj-color-field__popup-footer">
+      <Button
+        class="cj-color-field__details"
+        aria-expanded="false"
+        data-color-field-details
+      >
+        Details »
+      </Button>
+      <span class="cj-color-field__actions" data-color-field-actions hidden>
+        <Button data-color-field-cancel>Cancel</Button>
+        <Button data-color-field-apply>Apply</Button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initColorFields } from "../index.js";
+  let cleanup: (() => void) | undefined = initColorFields();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initColorFields();
+  });
+</script>

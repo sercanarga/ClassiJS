@@ -1,0 +1,254 @@
+import assert from "node:assert/strict";
+import { access, readFile } from "node:fs/promises";
+import { JSDOM } from "jsdom";
+
+const html = await readFile("dist/docs/getting-started/index.html", "utf8");
+const document = new JSDOM(html).window.document;
+assert.equal(
+  document.querySelector("h1")?.textContent.trim(),
+  "Getting Started",
+);
+assert.match(
+  document.querySelector("#getting-started-tabs-code pre code")?.textContent ??
+    "",
+  /import\s*\{[^}]*\bTabs\b[^}]*\}\s*from\s*['"]classijs['"]/,
+);
+assert.equal(
+  document
+    .querySelector("#getting-started-page-code [role=tab]")
+    ?.textContent.trim(),
+  "Astro",
+);
+assert.doesNotMatch(document.body.textContent, /createTabs|initTabs/);
+const overview = new JSDOM(
+  await readFile("dist/docs/overview/index.html", "utf8"),
+).window.document;
+assert.equal(overview.title, "ClassiJS");
+assert.equal(
+  overview.querySelector('meta[name="description"]')?.getAttribute("content"),
+  "Explore ClassiJS components for modern application interfaces and the current Astro adapter.",
+);
+assert.equal(
+  overview.querySelector('meta[property="og:title"]')?.getAttribute("content"),
+  "ClassiJS",
+);
+assert.equal(
+  overview.querySelector('meta[name="twitter:card"]')?.getAttribute("content"),
+  "summary_large_image",
+);
+assert.equal(
+  overview.querySelector('meta[property="og:image"]')?.getAttribute("content"),
+  "https://raw.githubusercontent.com/sercanarga/ClassiJS/main/public/social-card.png",
+);
+assert.equal(overview.querySelector('link[rel="canonical"]'), null);
+assert.equal(
+  overview.querySelector('link[rel="icon"]')?.getAttribute("href"),
+  "/favicon.svg",
+);
+assert.equal(
+  overview.querySelector('link[rel="manifest"]')?.getAttribute("href"),
+  "/site.webmanifest",
+);
+const structuredData = JSON.parse(
+  overview.querySelector('script[type="application/ld+json"]')?.textContent ??
+    "{}",
+);
+assert.equal(structuredData.name, "ClassiJS");
+assert.equal(
+  structuredData.codeRepository,
+  "https://github.com/sercanarga/ClassiJS",
+);
+assert.equal(
+  overview.querySelector(".gallery-header__tagline")?.textContent.trim(),
+  "You already know it.",
+);
+assert.equal(
+  overview.querySelector(".gallery-github")?.getAttribute("href"),
+  "https://github.com/sercanarga/ClassiJS",
+);
+assert.match(overview.body.textContent, /The Astro adapter is available first/);
+assert.equal(
+  overview.querySelector("#overview-start-code [role=tab]")?.textContent.trim(),
+  "Astro",
+);
+const installation = new JSDOM(
+  await readFile("dist/docs/installation/index.html", "utf8"),
+).window.document;
+assert.deepEqual(
+  [...installation.querySelectorAll(".code-examples [role=tab]")].map((tab) =>
+    tab.textContent.trim(),
+  ),
+  ["npm", "Astro", "Astro"],
+);
+assert.equal(document.querySelectorAll(".code-examples [role=tab]").length, 2);
+assert.doesNotMatch(
+  [overview, installation, document]
+    .map((page) => page.body.textContent)
+    .join(" "),
+  /currently in development|after the first release|manual client setup|additional framework adapters/i,
+);
+for (const link of document.querySelectorAll('.cj-tree a[href^="/docs/"]')) {
+  await access(`dist${link.getAttribute("href")}index.html`);
+}
+for (const asset of [
+  "favicon.svg",
+  "apple-touch-icon.png",
+  "social-card.png",
+  "site.webmanifest",
+  "robots.txt",
+  "readme/components.png",
+  "readme/trees.png",
+]) {
+  await access(`dist/${asset}`);
+}
+const example = new JSDOM(
+  await readFile("dist/docs/basic-tabs/index.html", "utf8"),
+).window.document;
+assert.ok(example.querySelector('#demo-tabs [role="tablist"]'));
+for (const id of [
+  "thumbnail-view",
+  "basic-buttons",
+  "toggle-buttons",
+  "button-states",
+  "button-icons",
+  "button-links",
+  "button-count",
+  "menu-buttons",
+  "menu-bottom-buttons",
+  "split-buttons",
+  "split-bottom-buttons",
+  "left-text-buttons",
+  "right-text-buttons",
+  "segmented-buttons",
+  "vertical-segmented-buttons",
+  "basic-trees",
+  "json-tree",
+  "number-field",
+  "date-month-picker",
+  "field-types",
+  "checkbox",
+  "radio",
+  "text-field",
+  "text-area-field",
+  "color-field",
+  "select-field",
+  "basic-tabs",
+  "plain-tabs",
+  "framed-tabs",
+  "icon-tabs",
+  "advanced-tabs",
+  "header-tabs",
+  "ajax-tabs",
+  "lazy-tabs",
+  "reorderable-tabs",
+  "overflow-tabs",
+  "position-tabs",
+  "basic-panels",
+  "framed-panels",
+  "panel-header-position",
+  "code-block",
+  "code-block-numbered",
+  "code-block-wrapped",
+  "code-block-editable",
+]) {
+  const page = new JSDOM(await readFile(`dist/docs/${id}/index.html`, "utf8"))
+    .window.document;
+  const source = page.getElementById(`${id}-code`);
+  assert.equal(source?.querySelector("h2")?.textContent.trim(), "Code");
+  const tab = source.querySelector('[role="tab"]');
+  assert.equal(tab?.textContent.trim(), "Astro");
+  assert.equal(tab?.getAttribute("aria-selected"), "true");
+  const panel = source.querySelector('[role="tabpanel"]');
+  assert.equal(panel?.getAttribute("aria-labelledby"), tab?.id);
+  const block = panel?.querySelector(":scope > cj-code-block");
+  assert.ok(block, `Missing shared code block on ${id}`);
+  assert.ok(
+    block.querySelector("[data-code-copy]"),
+    `Missing source copy on ${id}`,
+  );
+  const code = block.querySelector("pre.astro-code");
+  const component =
+    id === "menu-buttons" || id === "menu-bottom-buttons"
+      ? "MenuButton"
+      : id === "split-buttons" || id === "split-bottom-buttons"
+        ? "SplitButton"
+        : id === "segmented-buttons" || id === "vertical-segmented-buttons"
+          ? "SegmentedButton"
+          : id === "basic-trees" || id === "json-tree"
+            ? "Tree"
+            : id === "number-field"
+              ? "NumberField"
+              : id === "date-month-picker"
+                ? "DatePicker"
+                : id === "field-types"
+                  ? "TextField"
+                  : id === "checkbox"
+                    ? "Checkbox"
+                    : id === "radio"
+                      ? "Radio"
+                      : id === "text-area-field"
+                        ? "TextAreaField"
+                        : id === "color-field"
+                          ? "ColorField"
+                          : id === "text-field"
+                            ? "TextField"
+                            : id === "select-field"
+                              ? "SelectField"
+                              : id === "thumbnail-view"
+                                ? "ThumbnailView"
+                                : id.startsWith("code-block")
+                                  ? "CodeBlock"
+                                  : id.includes("panel")
+                                    ? "Panel"
+                                    : id.endsWith("-tabs")
+                                      ? "Tabs"
+                                      : "Button";
+  assert.ok(code, `Missing highlighted code on ${id}`);
+  assert.ok(
+    code.textContent.includes(component) &&
+      code.textContent.includes("from 'classijs'"),
+    `Missing Astro import on ${id}`,
+  );
+  assert.ok(
+    code.querySelector("span[style]"),
+    `Missing syntax highlighting on ${id}`,
+  );
+}
+const linkButtons = new JSDOM(
+  await readFile("dist/docs/button-links/index.html", "utf8"),
+).window.document;
+assert.ok(linkButtons.querySelector("#button-links-preview .button-matrix"));
+assert.equal(
+  linkButtons.querySelectorAll("#button-links-preview .cj-button__badge")
+    .length,
+  0,
+);
+const countButton = new JSDOM(
+  await readFile("dist/docs/button-count/index.html", "utf8"),
+).window.document;
+assert.equal(
+  countButton.querySelectorAll("#button-count-preview .cj-button").length,
+  1,
+);
+assert.equal(
+  countButton
+    .querySelector("#button-count-preview .cj-button__badge")
+    ?.textContent.trim(),
+  "1",
+);
+const category = new JSDOM(
+  await readFile("dist/docs/form-fields/index.html", "utf8"),
+).window.document;
+assert.equal(
+  category.querySelectorAll("[data-category-view] .cj-thumbnail-item").length,
+  9,
+);
+assert.equal(
+  category
+    .querySelector('.cj-tree__row [aria-current="page"]')
+    ?.textContent.trim(),
+  "Form Fields",
+);
+console.log(
+  "Documentation routes, Astro guide and component examples verified.",
+);

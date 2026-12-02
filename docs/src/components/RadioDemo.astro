@@ -1,0 +1,18 @@
+---
+import Radio from "@classijs/astro/Radio.astro";
+---
+
+<div class="choice-examples">
+  <Radio name="delivery" value="standard">
+    Standard
+  </Radio>
+  <Radio name="delivery" value="express" checked>
+    Express
+  </Radio>
+  <Radio name="unavailable" value="first" disabled>
+    Disabled
+  </Radio>
+  <Radio name="unavailable" value="second" checked disabled>
+    Selected and disabled
+  </Radio>
+</div>

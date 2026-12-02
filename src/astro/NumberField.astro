@@ -1,0 +1,58 @@
+---
+const {
+  label,
+  class: className = "",
+  id = `cj-number-${crypto.randomUUID()}`,
+  hideSpinner = false,
+  disabled = false,
+  ...attributes
+} = Astro.props;
+---
+
+<div class:list={["cj-field", "cj-number-field", className]}>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <span class="cj-trigger-field">
+    <input
+      id={id}
+      class="cj-field__input cj-number-field__input"
+      type="number"
+      disabled={disabled}
+      {...attributes}
+    />
+    {!hideSpinner && (
+      <span class="cj-number-field__spinner">
+        <button
+          class="cj-number-field__step cj-number-field__step--up"
+          type="button"
+          tabindex="-1"
+          aria-label="Increase value"
+          disabled={disabled}
+          data-number-step="up"
+        ></button>
+        <button
+          class="cj-number-field__step cj-number-field__step--down"
+          type="button"
+          tabindex="-1"
+          aria-label="Decrease value"
+          disabled={disabled}
+          data-number-step="down"
+        ></button>
+      </span>
+    )}
+  </span>
+</div>
+<script>
+  import { initNumberFields } from "../index.js";
+  let cleanup: (() => void) | undefined = initNumberFields();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initNumberFields();
+  });
+</script>

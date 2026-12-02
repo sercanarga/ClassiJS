@@ -1,0 +1,66 @@
+---
+import ColorField from "@classijs/astro/ColorField.astro";
+import Button from "@classijs/astro/Button.astro";
+import CodeBlock from "@classijs/astro/CodeBlock.astro";
+import Tabs from "@classijs/astro/Tabs.astro";
+import Tab from "@classijs/astro/Tab.astro";
+import TabPanel from "@classijs/astro/TabPanel.astro";
+import { styleOptions } from "@docs/data/style-options.js";
+const { page } = Astro.props;
+const style = styleOptions(page);
+const id = `${page.id}-styles`;
+const example = `/* Choose a color to generate CSS overrides. */`;
+---
+
+<div class="style-editor" data-style-editor data-page={page.id}>
+  <Tabs id={id} label={style.title} variant="plain">
+    <Fragment slot="tabs">
+      <Tab id={`${id}-colors`} selected>
+        Colors
+      </Tab>
+      <Tab id={`${id}-css`}>CSS Overrides</Tab>
+      <Tab id={`${id}-scss`}>SCSS Source</Tab>
+    </Fragment>
+    <TabPanel for={`${id}-colors`} selected>
+      <div class="style-editor__palette">
+        <div class="style-editor__colors">
+          {style.tokens.map(([label, property, value], index) => {
+            const description = `${id}-color-${index}`;
+            return (
+              <div class="style-editor__color">
+                <ColorField
+                  label={label}
+                  value={value}
+                  aria-describedby={description}
+                  data-style-property={property}
+                />
+                <code class="style-editor__property" id={description}>
+                  {property}
+                </code>
+                <code class="style-editor__value" data-style-value={property}>
+                  {value.toUpperCase()}
+                </code>
+              </div>
+            );
+          })}
+        </div>
+        <div class="style-editor__actions">
+          <Button data-style-reset>Reset colors</Button>
+        </div>
+      </div>
+    </TabPanel>
+    <TabPanel for={`${id}-css`}>
+      <div data-style-example>
+        <CodeBlock code={example} lang="css" />
+      </div>
+    </TabPanel>
+    <TabPanel for={`${id}-scss`}>
+      <CodeBlock
+        code={style.source}
+        lang="scss"
+        title={style.filename}
+        lineNumbers
+      />
+    </TabPanel>
+  </Tabs>
+</div>

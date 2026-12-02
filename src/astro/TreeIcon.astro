@@ -1,0 +1,30 @@
+---
+const { name = "document" } = Astro.props;
+---
+
+<svg viewBox="0 0 16 16" aria-hidden="true">
+  {name === "components" ? (
+    <path d="M2 2h5v5H2zm7 0h5v5H9zM2 9h5v5H2zm7 0h5v5H9z" />
+  ) : name === "buttons" ? (
+    <>
+      <rect x="1.5" y="4.5" width="13" height="7" rx="3.5" />
+      <path d="M5 8h6" />
+    </>
+  ) : name === "tabs" ? (
+    <>
+      <path d="M1.5 4.5h13v9h-13zM1.5 4.5V2.5h4l1.3 2M7 4.5v-2h5l1.3 2" />
+    </>
+  ) : name === "panels" ? (
+    <path d="M2 2.5h12v11H2zM2 6h12M4.5 4.25h4" />
+  ) : name === "code" ? (
+    <path d="M6 4 2 8l4 4m4-8 4 4-4 4M9 2 7 14" />
+  ) : name === "field" ? (
+    <path d="M2 3.5h12v9H2zM4 6h8M4 9h5" />
+  ) : name === "navigation" ? (
+    <path d="m8 1.5 2 5 4.5 1.5-4.5 1.5-2 5-2-5L1.5 8 6 6.5z" />
+  ) : name === "trees" ? (
+    <path d="M6.5 2h3v3h-3zM2 11h3v3H2zm9 0h3v3h-3zM7 11h3v3H7zM8 5v3M3.5 8h9M3.5 8v3M8.5 8v3M12.5 8v3" />
+  ) : (
+    <path d="M3 1.5h7l3 3v10H3zM10 1.5v3h3M5 8h6M5 11h5" />
+  )}
+</svg>

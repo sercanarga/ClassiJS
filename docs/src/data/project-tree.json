@@ -1,0 +1,39 @@
+[
+  {
+    "id": "json-src",
+    "label": "src",
+    "expanded": true,
+    "children": [
+      {
+        "id": "json-components",
+        "label": "components",
+        "expanded": true,
+        "children": [
+          { "id": "json-button", "label": "Button.astro" },
+          { "id": "json-tabs", "label": "Tabs.astro" },
+          { "id": "json-tree", "label": "Tree.astro" }
+        ]
+      },
+      {
+        "id": "json-fields",
+        "label": "fields",
+        "children": [
+          { "id": "json-text", "label": "TextField.astro" },
+          { "id": "json-select", "label": "SelectField.astro" }
+        ]
+      },
+      {
+        "id": "json-styles",
+        "label": "styles",
+        "children": [{ "id": "json-scss", "label": "classijs.scss" }]
+      },
+      { "id": "json-index", "label": "index.ts" }
+    ]
+  },
+  {
+    "id": "json-public",
+    "label": "public",
+    "children": [{ "id": "json-favicon", "label": "favicon.svg" }]
+  },
+  { "id": "json-package", "label": "package.json" }
+]

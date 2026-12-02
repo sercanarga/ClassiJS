@@ -1,0 +1,46 @@
+:root {
+  --cj-font: tahoma, arial, verdana, sans-serif;
+  --cj-focus: #356ba0;
+  --cj-z-component-mask: 10;
+  --cj-z-popup: 1000;
+  --cj-z-disclosure: 20000;
+  --cj-z-portal: 30000;
+}
+.cj-button,
+.cj-menu-popup__content,
+.cj-field,
+.cj-field__input,
+.cj-field-row,
+.cj-checkbox,
+.cj-radio,
+.cj-date-picker,
+.cj-month-picker,
+.cj-select__list,
+.cj-tabs {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.cj-button,
+.cj-tabs__list,
+.cj-tabs__close,
+.cj-tree,
+.cj-tree__row,
+.cj-tree nav a,
+.cj-tree__empty,
+.cj-splitter__button,
+.cj-checkbox,
+.cj-radio,
+.cj-panel__header,
+.cj-search__clear,
+.cj-search__icon,
+.cj-code-block__header,
+.cj-options__table thead {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cj-button img,
+.cj-tabs__list img,
+.cj-tree :is(a, img, svg) {
+  -webkit-user-drag: none;
+}

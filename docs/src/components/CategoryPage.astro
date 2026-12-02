@@ -1,0 +1,32 @@
+---
+import ThumbnailItem from "@classijs/astro/ThumbnailItem.astro";
+import ThumbnailView from "@classijs/astro/ThumbnailView.astro";
+import { thumbnailIcon } from "@docs/data/thumbnail-icons.js";
+interface CategoryItem {
+  id: string;
+  label: string;
+  href: string;
+}
+interface Props {
+  page: {
+    label: string;
+    items?: CategoryItem[];
+  };
+}
+const { page } = Astro.props;
+---
+
+<h1 class="visually-hidden">{page.label}</h1>
+<ThumbnailView
+  class="gallery-category-view"
+  label={`${page.label} examples`}
+  data-category-view
+>
+  {(page.items ?? []).map((item) => (
+    <ThumbnailItem
+      href={item.href}
+      label={item.label}
+      icon={thumbnailIcon(item.id)}
+    />
+  ))}
+</ThumbnailView>

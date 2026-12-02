@@ -1,0 +1,44 @@
+---
+import OptionsTable from "@classijs/astro/OptionsTable.astro";
+import Tabs from "@classijs/astro/Tabs.astro";
+import Tab from "@classijs/astro/Tab.astro";
+import TabPanel from "@classijs/astro/TabPanel.astro";
+import { componentOptions } from "@docs/data/component-options.js";
+import { liveOptions } from "@docs/data/live-options.js";
+const { page } = Astro.props;
+const id = `${page.id}-options`;
+const tables = componentOptions(page.id).map((section) => ({
+  title: section.component,
+  note: section.note,
+  options: section.options,
+  controls: liveOptions(page, section.component, section.options),
+  live: true,
+  compact: true,
+}));
+---
+
+<div
+  class="live-options"
+  data-live-options
+  data-page={page.id}
+  data-kind={page.kind}
+>
+  {tables.length === 1 ? (
+    <OptionsTable {...tables[0]} />
+  ) : (
+    <Tabs id={id} label="Component options" variant="plain">
+      <Fragment slot="tabs">
+        {tables.map(({ title }, index) => (
+          <Tab id={`${id}-${index}`} selected={index === 0}>
+            {title}
+          </Tab>
+        ))}
+      </Fragment>
+      {tables.map((table, index) => (
+        <TabPanel for={`${id}-${index}`} selected={index === 0}>
+          <OptionsTable {...table} />
+        </TabPanel>
+      ))}
+    </Tabs>
+  )}
+</div>

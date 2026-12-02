@@ -1,0 +1,111 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import NumberField from "./NumberField.astro";
+import TextField from "./TextField.astro";
+
+interface Props extends HTMLAttributes<"div"> {
+  value?: string;
+  disabled?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const normalize = (color: string) => {
+  const value = color.trim().replace(/^#/, "").toUpperCase();
+  return /^(?:[0-9A-F]{6}|[0-9A-F]{8})$/.test(value) ? `#${value}` : "#000000";
+};
+const {
+  value: valueProp = "#000000",
+  disabled = false,
+  label = "Detailed color selector",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+const value = normalize(valueProp);
+const channels = [
+  ["r", "R", 255],
+  ["g", "G", 255],
+  ["b", "B", 255],
+  ["h", "H", 359],
+  ["s", "S", 100],
+  ["v", "V", 100],
+  ["a", "A", 100],
+] as const;
+---
+
+<div
+  class:list={["cj-color-selector", className]}
+  role="group"
+  aria-label={label}
+  aria-disabled={disabled ? "true" : "false"}
+  data-color-selector
+  data-value={value}
+  {...attributes}
+>
+  <div
+    class="cj-color-selector__map"
+    role="slider"
+    aria-label="Saturation and brightness"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    tabindex={disabled ? "-1" : "0"}
+    data-color-map
+  >
+    <span class="cj-color-selector__marker" data-color-marker></span>
+  </div>
+  {(["h", "s", "v", "a"] as const).map((channel) => (
+    <label
+      class:list={[
+        "cj-color-selector__slider",
+        `cj-color-selector__slider--${channel}`,
+      ]}
+    >
+      <input
+        type="range"
+        min="0"
+        max={channel === "h" ? "359" : "100"}
+        disabled={disabled}
+        aria-label={`${channel.toUpperCase()} channel`}
+        data-color-range={channel}
+      />
+      <span>{channel.toUpperCase()}</span>
+    </label>
+  ))}
+  <div class="cj-color-selector__preview-frame" aria-label="Color preview">
+    <span class="cj-color-selector__preview" data-color-preview></span>
+  </div>
+  <div class="cj-color-selector__fields">
+    <TextField
+      class="cj-color-selector__field cj-color-selector__field--hex"
+      label="HEX"
+      value={value}
+      disabled={disabled}
+      spellcheck="false"
+      autocomplete="off"
+      data-color-channel="hex"
+    />
+    {channels.map(([channel, fieldLabel, max]) => (
+      <NumberField
+        class="cj-color-selector__field"
+        label={fieldLabel}
+        value="0"
+        min="0"
+        max={max}
+        disabled={disabled}
+        data-color-channel={channel}
+      />
+    ))}
+  </div>
+</div>
+
+<script>
+  import { initColorSelectors } from "../index.js";
+  let cleanup: (() => void) | undefined = initColorSelectors();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initColorSelectors();
+  });
+</script>

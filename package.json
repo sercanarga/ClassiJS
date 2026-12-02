@@ -1,0 +1,80 @@
+{
+  "name": "classijs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sercanarga/ClassiJS.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sercanarga/ClassiJS/issues"
+  },
+  "homepage": "https://classijs.dev/",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 5173",
+    "build": "npm run build:lib && npm run build:docs",
+    "build:lib": "vite build --config vite.lib.config.js && node scripts/copy-library-assets.mjs",
+    "build:docs": "astro build",
+    "generate:brand": "node scripts/generate-brand-assets.mjs",
+    "generate:readme": "node scripts/generate-readme-assets.mjs",
+    "optimize:svg": "svgo --config svgo.config.mjs --folder src/styles --recursive --quiet && svgo --config svgo.config.mjs --folder public --recursive --quiet",
+    "check:svg": "node scripts/check-svg.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "node --test test/*.test.js",
+    "format": "prettier --plugin prettier-plugin-astro --write src docs/src scripts test .github/**/*.yml *.md astro.config.mjs vite.lib.config.js svgo.config.mjs package.json",
+    "test:astro": "npm run build:lib && ASTRO_TELEMETRY_DISABLED=1 astro build --root test/fixtures/astro --outDir /tmp/classijs-astro-build && node scripts/check-astro-output.mjs",
+    "test:types": "tsc --ignoreConfig --noEmit --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022 test/types.ts",
+    "format:check": "prettier --plugin prettier-plugin-astro --check src docs/src scripts test .github/**/*.yml *.md astro.config.mjs vite.lib.config.js svgo.config.mjs package.json",
+    "check": "npm run check:svg && npm run build:lib && npm run test:types && astro check",
+    "test:docs": "npm run build:docs && node scripts/check-docs.mjs",
+    "test:brand": "node scripts/generate-brand-assets.mjs --check",
+    "test:readme": "node scripts/generate-readme-assets.mjs --check",
+    "test:live-options": "node scripts/check-live-options.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@playwright/test": "^1.65.1",
+    "astro": "^7.4.13",
+    "jsdom": "^31.0.1",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "sass": "^1.108.2",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "files": [
+    "dist-lib",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist-lib/astro-index.d.ts",
+      "import": "./dist-lib/astro-index.js"
+    },
+    "./core": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./styles.css": "./dist-lib/classijs.css",
+    "./classijs.css": "./dist-lib/classijs.css",
+    "./styles/*": "./dist-lib/styles/*",
+    "./astro/*": "./dist-lib/astro/*"
+  },
+  "types": "./dist-lib/astro-index.d.ts",
+  "peerDependencies": {
+    "astro": "^7.4.0"
+  }
+}

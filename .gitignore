@@ -1,0 +1,21 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+/reference/
+/references/
+
+dist-lib/
+
+.astro/
+
+# Local visual comparison tooling
+/visual/
+/tools/reference/
+/scripts/pixel-coverage.mjs
+/scripts/pixels.mjs
+/scripts/visual-report.mjs
+/scripts/visual.mjs

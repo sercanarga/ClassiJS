@@ -1,0 +1,33 @@
+---
+import TreeNode from "./TreeNode.astro";
+
+export interface TreeNodeData {
+  id: string;
+  label: string;
+  expanded?: boolean;
+  selected?: boolean;
+  disabled?: boolean;
+  checked?: boolean | "mixed";
+  children?: TreeNodeData[];
+}
+
+interface Props {
+  nodes: TreeNodeData[];
+}
+
+const { nodes } = Astro.props;
+---
+
+{nodes.map((node) => (
+  <TreeNode
+    id={node.id}
+    label={node.label}
+    expanded={node.expanded}
+    selected={node.selected}
+    disabled={node.disabled}
+    checked={node.checked}
+    leaf={!node.children?.length}
+  >
+    {node.children?.length && <Astro.self nodes={node.children} />}
+  </TreeNode>
+))}

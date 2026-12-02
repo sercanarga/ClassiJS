@@ -1,0 +1,216 @@
+---
+import { Code } from "astro:components";
+import type { ComponentProps } from "astro/types";
+import theme from "./code-theme.json";
+import Button from "./Button.astro";
+interface Props {
+  code: string;
+  lang?: ComponentProps<typeof Code>["lang"];
+  title?: string;
+  lineNumbers?: boolean;
+  wrap?: boolean;
+  editable?: boolean;
+  copy?: boolean;
+  label?: string;
+}
+const {
+  code,
+  lang = "astro",
+  title,
+  lineNumbers = false,
+  wrap = false,
+  editable = false,
+  copy = true,
+  label = "Code editor",
+} = Astro.props;
+---
+
+<cj-code-block
+  class:list={[
+    "cj-code-block",
+    lineNumbers && !editable && "cj-code-block--numbered",
+    wrap && "cj-code-block--wrap",
+  ]}
+>
+  {title && (
+    <div class="cj-code-block__header">
+      <span>{title}</span>
+      <span class="cj-code-block__language">{lang}</span>
+      {copy && (
+        <Button
+          class="cj-code-block__copy"
+          aria-label="Copy code"
+          data-code-copy
+        >
+          Copy
+        </Button>
+      )}
+    </div>
+  )}
+  {copy && !title && (
+    <Button
+      class="cj-code-block__copy cj-code-block__copy--floating"
+      aria-label="Copy code"
+      data-code-copy
+    >
+      Copy
+    </Button>
+  )}
+  {editable ? (
+    <div class="cj-code-block__editable" data-code-lang={lang}>
+      <div
+        class="cj-code-block__highlight"
+        aria-hidden="true"
+        data-code-highlight
+      >
+        <Code code={code} lang={lang} theme={{ ...theme, type: "light" }} />
+      </div>
+      <textarea
+        class="cj-code-block__editor"
+        aria-label={label}
+        spellcheck="false"
+        wrap={wrap ? "soft" : "off"}
+      >{code}</textarea>
+    </div>
+  ) : (
+    <Code code={code} lang={lang} theme={{ ...theme, type: "light" }} />
+  )}
+</cj-code-block>
+
+<script>
+  import theme from "./code-theme.json";
+
+  class CodeBlock extends HTMLElement {
+    private abort?: AbortController;
+    private resetTimer?: number;
+    private resizeObserver?: ResizeObserver;
+
+    connectedCallback() {
+      this.abort = new AbortController();
+      const { signal } = this.abort;
+      const copy = this.querySelector<HTMLButtonElement>("[data-code-copy]");
+      const code = this.querySelector<HTMLElement>("pre code");
+      const editor = this.querySelector<HTMLTextAreaElement>("textarea");
+      const editable = this.querySelector<HTMLElement>(
+        ".cj-code-block__editable",
+      );
+      const highlight = this.querySelector<HTMLElement>(
+        "[data-code-highlight]",
+      );
+      const scrollable =
+        editor ?? this.querySelector<HTMLElement>("pre.astro-code");
+      if (
+        copy?.classList.contains("cj-code-block__copy--floating") &&
+        scrollable
+      ) {
+        const updateCopyPosition = () => {
+          const hasVerticalScroll =
+            scrollable.scrollHeight > scrollable.clientHeight;
+          const scrollbarWidth =
+            scrollable.offsetWidth - scrollable.clientWidth;
+          copy.style.right = hasVerticalScroll
+            ? `${Math.max(18, scrollbarWidth + 4)}px`
+            : "4px";
+        };
+        this.resizeObserver = new ResizeObserver(updateCopyPosition);
+        this.resizeObserver.observe(scrollable);
+        editor?.addEventListener("input", updateCopyPosition, { signal });
+        updateCopyPosition();
+      }
+
+      if (editor && editable && highlight) {
+        let revision = 0;
+        const syncScroll = () => {
+          highlight.scrollTop = editor.scrollTop;
+          highlight.scrollLeft = editor.scrollLeft;
+        };
+        editor.addEventListener("scroll", syncScroll, { signal });
+
+        import("shiki")
+          .then(({ codeToHtml }) => {
+            if (signal.aborted) return;
+            const render = async () => {
+              const current = ++revision;
+              try {
+                const html = await codeToHtml(editor.value, {
+                  lang: editable.dataset.codeLang as Parameters<
+                    typeof codeToHtml
+                  >[1]["lang"],
+                  theme: { ...theme, type: "light" },
+                });
+                if (signal.aborted || current !== revision) return;
+                highlight.innerHTML = html;
+                highlight.querySelector("pre")?.removeAttribute("tabindex");
+                editable.dataset.highlighted = "";
+                syncScroll();
+              } catch {
+                if (current === revision) delete editable.dataset.highlighted;
+              }
+            };
+            editor.addEventListener("input", render, { signal });
+            render();
+          })
+          .catch(() => {});
+      }
+
+      copy?.addEventListener(
+        "click",
+        async () => {
+          try {
+            await navigator.clipboard.writeText(
+              editor ? editor.value : (code?.textContent ?? ""),
+            );
+            copy.textContent = "Copied";
+          } catch {
+            copy.textContent = "Failed";
+          }
+          window.clearTimeout(this.resetTimer);
+          this.resetTimer = window.setTimeout(() => {
+            copy.textContent = "Copy";
+          }, 2000);
+        },
+        { signal },
+      );
+
+      if (code)
+        document.addEventListener(
+          "selectionchange",
+          () => {
+            const selection = document.getSelection();
+            if (
+              !selection?.anchorNode ||
+              !selection.focusNode ||
+              !code.contains(selection.anchorNode) ||
+              code.contains(selection.focusNode)
+            )
+              return;
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const side = range.comparePoint(
+              selection.focusNode,
+              selection.focusOffset,
+            );
+            if (side === 0) return;
+            const anchor = selection.anchorNode;
+            const anchorOffset = selection.anchorOffset;
+            range.collapse(side < 0);
+            selection.setBaseAndExtent(
+              anchor,
+              anchorOffset,
+              range.startContainer,
+              range.startOffset,
+            );
+          },
+          { signal },
+        );
+    }
+
+    disconnectedCallback() {
+      this.abort?.abort();
+      this.resizeObserver?.disconnect();
+      window.clearTimeout(this.resetTimer);
+    }
+  }
+  if (!customElements.get("cj-code-block"))
+    customElements.define("cj-code-block", CodeBlock);
+</script>

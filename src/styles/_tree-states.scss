@@ -1,0 +1,24 @@
+[data-cj-tree]:has([data-cj-tree-row][data-cj-selected])
+  .cj-tree
+  nav
+  [aria-current="page"] {
+  background: transparent;
+  border-color: transparent;
+}
+[data-cj-tree]:has([data-cj-tree-row][data-cj-selected])
+  .cj-tree
+  nav
+  [aria-current="page"]:hover {
+  background: #f2f2f2;
+  border-color: #dedede;
+}
+.cj-search__icon {
+  cursor: pointer;
+}
+.cj-search__icon:hover {
+  background: #d5e6f8;
+}
+.cj-search__icon:focus-visible {
+  outline: 2px solid #3978b5;
+  outline-offset: -2px;
+}

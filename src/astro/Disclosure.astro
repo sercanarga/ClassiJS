@@ -1,0 +1,119 @@
+---
+interface Props {
+  label: string;
+  group?: string;
+  dismissOnOutside?: boolean;
+  stableHeight?: boolean;
+}
+const {
+  label,
+  group,
+  dismissOnOutside = false,
+  stableHeight = false,
+} = Astro.props;
+---
+
+<details
+  class="cj-disclosure"
+  name={group}
+  data-cj-dismiss-outside={dismissOnOutside ? "" : undefined}
+  data-cj-stable-height={stableHeight ? "" : undefined}
+>
+  <summary class="cj-button cj-button--small cj-disclosure__button">
+    {label}
+    <span class="cj-disclosure__arrow" aria-hidden="true"></span>
+  </summary>
+  <div class="cj-disclosure__content">
+    <slot />
+  </div>
+</details>
+
+<script>
+  function positionDisclosure(details: HTMLDetailsElement) {
+    if (!details.open) return;
+    const content = details.querySelector<HTMLElement>(
+      ".cj-disclosure__content",
+    );
+    const trigger = details.querySelector("summary");
+    if (!content || !trigger) return;
+    content.style.transform = "";
+    content.style.maxHeight = "";
+    content.removeAttribute("data-above");
+    if (details.hasAttribute("data-cj-stable-height") && !content.style.height)
+      content.style.height = `${content.getBoundingClientRect().height}px`;
+    const triggerBounds = trigger.getBoundingClientRect();
+    const below = window.innerHeight - triggerBounds.bottom - 8;
+    const above = triggerBounds.top - 8;
+    const openAbove = content.scrollHeight > below && above > below;
+    if (openAbove) content.setAttribute("data-above", "");
+    const availableHeight = `${Math.max(0, openAbove ? above : below)}px`;
+    const maxHeight = getComputedStyle(content).maxHeight;
+    content.style.maxHeight =
+      maxHeight === "none"
+        ? availableHeight
+        : `min(${maxHeight}, ${availableHeight})`;
+    const bounds = content.getBoundingClientRect();
+    const limit = document.documentElement.clientWidth - 8;
+    const shift =
+      bounds.right > limit
+        ? limit - bounds.right
+        : bounds.left < 8
+          ? 8 - bounds.left
+          : 0;
+    if (shift) content.style.transform = `translateX(${shift}px)`;
+  }
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const portal = target.closest<HTMLElement>(
+        '.cj-select__list[id], [role="dialog"][id]',
+      );
+      document
+        .querySelectorAll<HTMLDetailsElement>(
+          ".cj-disclosure[open][data-cj-dismiss-outside]",
+        )
+        .forEach((details) => {
+          const linkedPortal =
+            portal &&
+            [...details.querySelectorAll<HTMLElement>("[aria-controls]")].some(
+              (trigger) => trigger.getAttribute("aria-controls") === portal.id,
+            );
+          if (!details.contains(target) && !linkedPortal) details.open = false;
+        });
+    },
+    true,
+  );
+  document.addEventListener(
+    "toggle",
+    (event) => {
+      if (
+        event.target instanceof HTMLDetailsElement &&
+        event.target.matches(".cj-disclosure")
+      )
+        positionDisclosure(event.target);
+    },
+    true,
+  );
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key !== "Escape" ||
+      event.defaultPrevented ||
+      !(event.target instanceof Element)
+    )
+      return;
+    const details = event.target.closest<HTMLDetailsElement>(
+      ".cj-disclosure[open][data-cj-dismiss-outside]",
+    );
+    if (!details) return;
+    event.preventDefault();
+    details.open = false;
+    details.querySelector("summary")?.focus({ preventScroll: true });
+  });
+  window.addEventListener("resize", () => {
+    document
+      .querySelectorAll<HTMLDetailsElement>(".cj-disclosure[open]")
+      .forEach(positionDisclosure);
+  });
+</script>

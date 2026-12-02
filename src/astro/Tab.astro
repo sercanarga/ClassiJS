@@ -1,0 +1,59 @@
+---
+interface Props {
+  id: string;
+  selected?: boolean;
+  disabled?: boolean;
+  closable?: boolean;
+  closeLabel?: string;
+  icon?: string;
+  reorderable?: boolean;
+  label?: string;
+}
+const {
+  id,
+  selected = false,
+  disabled = false,
+  closable = false,
+  closeLabel = "Close tab",
+  icon,
+  reorderable = true,
+  label,
+} = Astro.props;
+if (!id) throw new TypeError("Tab requires a unique id");
+---
+
+<div class="cj-tabs__item" data-cj-fixed={!reorderable ? "" : undefined}>
+  <button
+    class:list={[
+      "cj-tabs__tab",
+      !Astro.slots.has("default") && "cj-tabs__tab--icon-only",
+    ]}
+    type="button"
+    role="tab"
+    id={id}
+    aria-controls={`${id}-panel`}
+    aria-label={label}
+    aria-selected={selected && !disabled ? "true" : "false"}
+    tabindex={selected && !disabled ? "0" : "-1"}
+    disabled={disabled}
+  >
+    {(icon || Astro.slots.has("icon")) && (
+      <span class="cj-tabs__icon" aria-hidden="true">
+        {icon}
+        <slot name="icon" />
+      </span>
+    )}
+    <span class="cj-tabs__label">
+      <slot />
+    </span>
+  </button>
+  {closable && (
+    <button
+      class="cj-tabs__close"
+      type="button"
+      data-cj-close={id}
+      aria-label={closeLabel}
+      disabled={disabled}
+    ></button>
+  )}
+</div>

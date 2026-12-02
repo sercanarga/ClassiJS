@@ -1,0 +1,170 @@
+---
+import Button from "@classijs/astro/Button.astro";
+import ButtonBadge from "@classijs/astro/ButtonBadge.astro";
+import Icon from "@classijs/astro/Icon.astro";
+import MenuButton from "@classijs/astro/MenuButton.astro";
+import SplitButton from "@classijs/astro/SplitButton.astro";
+import MenuItem from "@classijs/astro/MenuItem.astro";
+import SegmentedButton from "@classijs/astro/SegmentedButton.astro";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import PersonIcon from "./PersonIcon.astro";
+import ButtonMatrix from "./ButtonMatrix.astro";
+const { page } = Astro.props;
+const sizes = ["small", "medium", "large"];
+---
+
+{page === "basic-buttons" && <ButtonMatrix />}
+{page === "toggle-buttons" && <ButtonMatrix kind="toggle" />}
+{page === "left-text-buttons" && <ButtonMatrix textAlign="left" />}
+{page === "right-text-buttons" && <ButtonMatrix textAlign="right" />}
+{page === "menu-bottom-buttons" && (
+  <ButtonMatrix kind="menu" arrowPosition="bottom" />
+)}
+{page === "split-bottom-buttons" && (
+  <ButtonMatrix kind="split" arrowPosition="bottom" />
+)}
+{page === "button-states" && (
+  <div class="demo-row">
+    {sizes.map((size) => (
+      <Button size={size}>{size[0].toUpperCase() + size.slice(1)}</Button>
+    ))}
+  </div>
+)}
+{page === "button-icons" && (
+  <div class="demo-row">
+    <Button>
+      <PersonIcon />
+      Add
+    </Button>
+    <Button aria-label="Add">
+      <PersonIcon />
+    </Button>
+  </div>
+)}
+{page === "button-links" && <ButtonMatrix kind="link" />}
+{page === "button-count" && (
+  <div class="demo-row button-count-example">
+    <Button href="https://github.com/sercanarga/ClassiJS" size="medium">
+      <Icon icon={faGithub} />
+      Star on GitHub
+      <ButtonBadge>1</ButtonBadge>
+    </Button>
+  </div>
+)}
+{page === "menu-buttons" && <ButtonMatrix kind="menu" />}
+{page === "split-buttons" && <ButtonMatrix kind="split" />}
+{page === "segmented-buttons" && (
+  <div class="segmented-examples">
+    <div class="segmented-example">
+      <span>Toggle Group</span>
+      <SegmentedButton label="Toggle group">
+        <Button>Option One</Button>
+        <Button pressed toggle>
+          Option Two
+        </Button>
+        <Button>Option Three</Button>
+      </SegmentedButton>
+    </div>
+    <div class="segmented-example">
+      <span>Multiple Toggle</span>
+      <SegmentedButton label="Multiple toggle" allowMultiple allowDepress>
+        <Button pressed toggle>
+          Option One
+        </Button>
+        <Button>Option Two</Button>
+        <Button pressed toggle>
+          Option Three
+        </Button>
+      </SegmentedButton>
+    </div>
+    <div class="segmented-example">
+      <span>No Toggle</span>
+      <SegmentedButton label="No toggle" allowToggle={false}>
+        <Button>Option One</Button>
+        <Button>Option Two</Button>
+        <Button>Option Three</Button>
+      </SegmentedButton>
+    </div>
+    <div class="segmented-example">
+      <span>Icons and Arrows</span>
+      <SegmentedButton label="Icons and arrows" allowToggle={false}>
+        <Button>
+          <PersonIcon slot="icon" />
+          Button
+        </Button>
+        <MenuButton label="Menu Button">
+          <MenuItem>Menu Item 1</MenuItem>
+          <MenuItem>Menu Item 2</MenuItem>
+        </MenuButton>
+        <SplitButton label="Split Button">
+          <MenuItem>Menu Item 1</MenuItem>
+          <MenuItem>Menu Item 2</MenuItem>
+        </SplitButton>
+      </SegmentedButton>
+    </div>
+  </div>
+)}
+{page === "vertical-segmented-buttons" && (
+  <div class="segmented-examples segmented-examples--vertical">
+    <div class="segmented-example">
+      <span>Toggle Group</span>
+      <SegmentedButton label="Toggle group" orientation="vertical">
+        <Button>Option One</Button>
+        <Button pressed toggle>
+          Option Two
+        </Button>
+        <Button>Option Three</Button>
+      </SegmentedButton>
+    </div>
+    <div class="segmented-example">
+      <span>Multiple Toggle</span>
+      <SegmentedButton
+        label="Multiple toggle"
+        orientation="vertical"
+        allowMultiple
+        allowDepress
+      >
+        <Button pressed toggle>
+          Option One
+        </Button>
+        <Button>Option Two</Button>
+        <Button pressed toggle>
+          Option Three
+        </Button>
+      </SegmentedButton>
+    </div>
+    <div class="segmented-example">
+      <span>No Toggle</span>
+      <SegmentedButton
+        label="No toggle"
+        orientation="vertical"
+        allowToggle={false}
+      >
+        <Button>Option One</Button>
+        <Button>Option Two</Button>
+        <Button>Option Three</Button>
+      </SegmentedButton>
+    </div>
+    <div class="segmented-example">
+      <span>Icons/Arrows</span>
+      <SegmentedButton
+        label="Icons and arrows"
+        orientation="vertical"
+        allowToggle={false}
+      >
+        <Button>
+          <PersonIcon slot="icon" />
+          Button
+        </Button>
+        <MenuButton label="Menu Button">
+          <MenuItem>Menu Item 1</MenuItem>
+          <MenuItem>Menu Item 2</MenuItem>
+        </MenuButton>
+        <SplitButton label="Split Button">
+          <MenuItem>Menu Item 1</MenuItem>
+          <MenuItem>Menu Item 2</MenuItem>
+        </SplitButton>
+      </SegmentedButton>
+    </div>
+  </div>
+)}

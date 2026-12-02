@@ -1,0 +1,85 @@
+---
+import Button from "./Button.astro";
+interface Props {
+  id: string;
+  label: string;
+  position?: "top" | "right" | "bottom" | "left";
+  variant?: "plain" | "framed" | "";
+  reorderable?: boolean;
+  addable?: boolean;
+}
+const {
+  id,
+  label,
+  position = "top",
+  variant = "",
+  reorderable = false,
+  addable = false,
+} = Astro.props;
+if (!id || !label) throw new TypeError("Tabs requires id and label");
+const vertical = position === "left" || position === "right";
+---
+
+<div
+  id={id}
+  class:list={[
+    "cj-tabs",
+    `cj-tabs--${position}`,
+    variant && `cj-tabs--${variant}`,
+  ]}
+>
+  <div class="cj-tabs__bar">
+    <button
+      class="cj-tabs__scroll cj-tabs__scroll--previous"
+      type="button"
+      data-cj-tab-scroll="previous"
+      aria-label="Scroll tabs backward"
+      hidden
+    ></button>
+    <div
+      class="cj-tabs__list"
+      role="tablist"
+      aria-label={label}
+      aria-orientation={vertical ? "vertical" : "horizontal"}
+      data-cj-tabs
+      data-cj-reorderable={reorderable ? "" : undefined}
+    >
+      <slot name="tabs" />
+    </div>
+    <button
+      class="cj-tabs__scroll cj-tabs__scroll--next"
+      type="button"
+      data-cj-tab-scroll="next"
+      aria-label="Scroll tabs forward"
+      hidden
+    ></button>
+  </div>
+  <div class="cj-tabs__panels">
+    <slot />
+  </div>
+  <div class="cj-tabs__footer" hidden={!addable}>
+    <Button data-cj-add-tab>
+      <span class="cj-tabs__add-icon" aria-hidden="true">
+        +
+      </span>
+      Add a Tab
+    </Button>
+  </div>
+</div>
+
+<script>
+  import { initTabs } from "../index.js";
+
+  let cleanup = initTabs();
+  let active = true;
+  document.addEventListener("astro:before-swap", () => {
+    cleanup();
+    active = false;
+  });
+  document.addEventListener("astro:page-load", () => {
+    if (!active) {
+      cleanup = initTabs();
+      active = true;
+    }
+  });
+</script>

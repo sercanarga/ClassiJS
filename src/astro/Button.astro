@@ -1,0 +1,57 @@
+---
+const {
+  size = "small",
+  type = "button",
+  href,
+  disabled = false,
+  toggle = false,
+  pressed = false,
+  iconPosition = "left",
+  textAlign = "center",
+  "aria-disabled": ariaDisabled,
+  role,
+  tabindex,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+const Tag = href ? "a" : "button";
+const inactiveLink =
+  href && (disabled || ariaDisabled === "true" || ariaDisabled === true);
+---
+
+<Tag
+  type={href ? undefined : type}
+  href={inactiveLink ? undefined : href}
+  disabled={href ? undefined : disabled}
+  aria-disabled={inactiveLink ? "true" : ariaDisabled}
+  role={inactiveLink ? "link" : role}
+  tabindex={inactiveLink ? -1 : tabindex}
+  draggable={href ? "false" : undefined}
+  aria-pressed={!href && toggle ? (pressed ? "true" : "false") : undefined}
+  data-cj-toggle={!href && toggle ? "" : undefined}
+  class:list={[
+    "cj-button",
+    `cj-button--${size}`,
+    `cj-button--icon-${iconPosition}`,
+    `cj-button--text-${textAlign}`,
+    className,
+  ]}
+  {...attributes}
+>
+  <span class="cj-button__content">
+    <slot name="icon" />
+    <slot />
+  </span>
+</Tag>
+
+<script>
+  import { initButtons } from "../index.js";
+  let cleanup: (() => void) | undefined = initButtons();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initButtons();
+  });
+</script>

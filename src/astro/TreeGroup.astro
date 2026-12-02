@@ -1,0 +1,48 @@
+---
+import TreeIcon from "./TreeIcon.astro";
+const {
+  label,
+  id,
+  icon = "document",
+  href,
+  active = false,
+  open = true,
+} = Astro.props;
+---
+
+<div
+  class="cj-tree__group"
+  data-cj-tree-group
+  data-cj-tree-id={id}
+  data-cj-open={open ? "" : undefined}
+>
+  <div
+    class="cj-tree__row"
+    data-cj-tree-row
+    data-cj-selected={active ? "" : undefined}
+  >
+    <button
+      class="cj-tree__expander"
+      type="button"
+      aria-label={`Collapse ${label}`}
+      aria-expanded={open ? "true" : "false"}
+      data-cj-tree-expander
+    >
+      <span aria-hidden="true"></span>
+    </button>
+    <TreeIcon name={icon} />
+    {href ? (
+      <a
+        class="cj-tree__group-link"
+        href={href}
+        draggable="false"
+        aria-current={active ? "page" : undefined}
+      >
+        {label}
+      </a>
+    ) : (
+      <span class="cj-tree__group-label">{label}</span>
+    )}
+  </div>
+  <slot />
+</div>

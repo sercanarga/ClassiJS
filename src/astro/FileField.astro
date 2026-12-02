@@ -1,0 +1,53 @@
+---
+const {
+  label,
+  buttonLabel = "Browse",
+  emptyText = "",
+  class: className = "",
+  id = `cj-file-${crypto.randomUUID()}`,
+  disabled = false,
+  ...attributes
+} = Astro.props;
+---
+
+<div class:list={["cj-field", "cj-file-field", className]}>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <span class="cj-file-field__control">
+    <span class="cj-file-field__name" data-file-name>
+      {emptyText}
+    </span>
+    <label
+      class:list={[
+        "cj-button",
+        "cj-button--small",
+        "cj-file-field__button",
+        disabled && "cj-button--disabled",
+      ]}
+      aria-disabled={disabled ? "true" : undefined}
+    >
+      <span class="cj-button__content">{buttonLabel}</span>
+      <input
+        id={id}
+        class="cj-file-field__input"
+        type="file"
+        disabled={disabled}
+        {...attributes}
+      />
+    </label>
+  </span>
+</div>
+<script>
+  import { initFileFields } from "../index.js";
+  let cleanup: (() => void) | undefined = initFileFields();
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", () => {
+    cleanup ??= initFileFields();
+  });
+</script>

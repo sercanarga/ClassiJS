@@ -1,0 +1,115 @@
+---
+import Button from "@classijs/astro/Button.astro";
+import MenuButton from "@classijs/astro/MenuButton.astro";
+import SplitButton from "@classijs/astro/SplitButton.astro";
+import MenuItem from "@classijs/astro/MenuItem.astro";
+import PersonIcon from "./PersonIcon.astro";
+
+interface Props {
+  kind?: "button" | "toggle" | "link" | "menu" | "split";
+  arrowPosition?: "right" | "bottom";
+  textAlign?: "left" | "center" | "right";
+}
+const {
+  kind = "button",
+  arrowPosition = "right",
+  textAlign = "center",
+} = Astro.props;
+const sizes = ["small", "medium", "large"] as const;
+const rows = [
+  ["Text Only", "none"],
+  ["Icon Only", "only"],
+  ["Icon and Text (left)", "left"],
+  ["Icon and Text (top)", "top"],
+  ["Icon and Text (right)", "right"],
+  ["Icon and Text (bottom)", "bottom"],
+] as const;
+const text = (size: string) => size[0].toUpperCase() + size.slice(1);
+const hasIcon = (position: string) => position !== "none";
+const hasText = (position: string) => position !== "only";
+const width = textAlign === "center" ? undefined : "width: 150px";
+---
+
+<div class="button-matrix-scroll">
+  <table class="button-matrix">
+    <tbody>
+      {rows.map(([label, position]) => (
+        <tr>
+          <th scope="row">{label}</th>
+          {sizes.map((size) => (
+            <td>
+              {kind === "menu" ? (
+                <MenuButton
+                  label={
+                    position === "only" ? `${text(size)} menu` : text(size)
+                  }
+                  size={size}
+                  arrowPosition={arrowPosition}
+                  iconPosition={
+                    position === "none" || position === "only"
+                      ? "left"
+                      : position
+                  }
+                  textAlign={textAlign}
+                >
+                  <Fragment slot="label">
+                    {hasIcon(position) && <PersonIcon />}
+                    {hasText(position) && text(size)}
+                  </Fragment>
+                  <MenuItem>Menu Item 1</MenuItem>
+                  <MenuItem>Menu Item 2</MenuItem>
+                  <MenuItem>Menu Item 3</MenuItem>
+                </MenuButton>
+              ) : kind === "split" ? (
+                <SplitButton
+                  label={
+                    position === "only" ? `${text(size)} action` : text(size)
+                  }
+                  size={size}
+                  arrowPosition={arrowPosition}
+                  iconPosition={
+                    position === "none" || position === "only"
+                      ? "left"
+                      : position
+                  }
+                  textAlign={textAlign}
+                  toggle={position === "only"}
+                >
+                  <Fragment slot="label">
+                    {hasIcon(position) && <PersonIcon />}
+                    {hasText(position) && text(size)}
+                  </Fragment>
+                  <MenuItem>Menu Item 1</MenuItem>
+                  <MenuItem>Menu Item 2</MenuItem>
+                  <MenuItem>Menu Item 3</MenuItem>
+                </SplitButton>
+              ) : (
+                <Button
+                  size={size}
+                  href={kind === "link" ? "#button-example-target" : undefined}
+                  toggle={kind === "toggle"}
+                  iconPosition={
+                    position === "none" || position === "only"
+                      ? "left"
+                      : position
+                  }
+                  textAlign={textAlign}
+                  style={width}
+                  aria-label={
+                    position === "only"
+                      ? `${text(size)} icon button`
+                      : undefined
+                  }
+                >
+                  {hasIcon(position) && <PersonIcon slot="icon" />}
+                  {hasText(position) && text(size)}
+                </Button>
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+<span id="button-example-target" hidden></span>

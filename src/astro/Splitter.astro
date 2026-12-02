@@ -1,0 +1,21 @@
+---
+const {
+  panelId = "navigation",
+  label = "Collapse navigation",
+  expandLabel = "Expand navigation",
+} = Astro.props;
+---
+
+<div class="cj-splitter">
+  <button
+    class="cj-splitter__button"
+    type="button"
+    aria-controls={panelId}
+    aria-expanded="true"
+    aria-label={label}
+    title={label}
+    data-cj-splitter
+    data-cj-collapse-label={label}
+    data-cj-expand-label={expandLabel}
+  ></button>
+</div>

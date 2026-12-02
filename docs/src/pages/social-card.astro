@@ -1,0 +1,160 @@
+---
+import "@classijs/styles/classijs.scss";
+import Button from "@classijs/astro/Button.astro";
+import Checkbox from "@classijs/astro/Checkbox.astro";
+import Tab from "@classijs/astro/Tab.astro";
+import TabPanel from "@classijs/astro/TabPanel.astro";
+import Tabs from "@classijs/astro/Tabs.astro";
+import TextField from "@classijs/astro/TextField.astro";
+import Toolbar from "@classijs/astro/Toolbar.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>ClassiJS Social Card</title>
+  </head>
+  <body>
+    <main class="social-card">
+      <Toolbar class="social-card__toolbar" label="ClassiJS">
+        <span class="social-card__wordmark">ClassiJS</span>
+      </Toolbar>
+
+      <div class="social-card__content">
+        <section class="social-card__message">
+          <h1>You already know it.</h1>
+          <p>Open-source UI components for application interfaces.</p>
+          <span>classijs.dev</span>
+        </section>
+
+        <div class="social-card__preview">
+          <Tabs id="social-card-tabs" label="Account settings">
+            <Fragment slot="tabs">
+              <Tab id="social-profile" selected>
+                Profile
+              </Tab>
+              <Tab id="social-security">Security</Tab>
+            </Fragment>
+            <TabPanel for="social-profile" selected>
+              <div class="social-card__form">
+                <TextField label="Name" value="Ada Lovelace" readonly />
+                <TextField
+                  label="Email"
+                  type="email"
+                  value="ada@example.com"
+                  readonly
+                />
+                <Checkbox checked>Email updates</Checkbox>
+                <div class="social-card__actions">
+                  <Button>Cancel</Button>
+                  <Button>Save changes</Button>
+                </div>
+              </div>
+            </TabPanel>
+            <TabPanel for="social-security">Security settings</TabPanel>
+          </Tabs>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+  :global(html),
+  :global(body) {
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+  }
+  :global(body) {
+    background: #dfe8f6;
+    font-family: tahoma, arial, verdana, sans-serif;
+  }
+  .social-card {
+    width: 1200px;
+    height: 630px;
+    padding: 38px;
+    background: linear-gradient(#edf4fc, #c8dcf2);
+  }
+  :global(.social-card__toolbar) {
+    height: 64px;
+    min-block-size: 64px;
+    padding: 0 24px;
+    gap: 16px;
+    border: 1px solid #99bbe8;
+    background: linear-gradient(#f5f9fe, #dbe9f9 48%, #c6dcf4 52%, #d6e6f7);
+  }
+  .social-card__wordmark {
+    color: #15428b;
+    font-family:
+      "Snell Roundhand", "Segoe Script", "Brush Script MT", Georgia, serif;
+    font-size: 38px;
+    font-weight: 600;
+  }
+  .social-card__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 470px;
+    column-gap: 50px;
+    align-items: center;
+    height: 490px;
+    padding: 34px 58px 22px;
+    border: 1px solid #99bbe8;
+    border-top: 0;
+    background: #fff;
+    box-shadow: 0 14px 28px rgba(49, 91, 140, 0.2);
+  }
+  .social-card__message h1 {
+    max-width: 470px;
+    margin: 0 0 26px;
+    color: #15428b;
+    font-family: Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.08;
+  }
+  .social-card__message p {
+    max-width: 455px;
+    margin: 0 0 88px;
+    color: #333;
+    font-size: 20px;
+    line-height: 1.45;
+  }
+  .social-card__message span {
+    color: #416da3;
+    font-size: 16px;
+  }
+  .social-card__preview {
+    width: 370px;
+    justify-self: end;
+    transform: scale(1.25);
+    transform-origin: right center;
+  }
+  .social-card__preview > :global(.cj-tabs) {
+    width: 100%;
+  }
+  .social-card__preview :global(.cj-tabs__panel) {
+    min-height: 190px;
+  }
+  .social-card__form {
+    display: grid;
+    gap: 10px;
+    padding: 10px;
+  }
+  .social-card__form > :global(.cj-field) {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    width: 100%;
+  }
+  .social-card__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+</style>

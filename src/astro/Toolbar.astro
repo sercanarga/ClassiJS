@@ -1,0 +1,7 @@
+---
+const { label, class: className = "" } = Astro.props;
+---
+
+<header class:list={["cj-toolbar", className]} aria-label={label}>
+  <slot />
+</header>

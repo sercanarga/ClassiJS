@@ -1,0 +1,50 @@
+---
+import type { ComponentProps } from "astro/types";
+import CodeBlock from "@classijs/astro/CodeBlock.astro";
+import Tab from "@classijs/astro/Tab.astro";
+import TabPanel from "@classijs/astro/TabPanel.astro";
+import Tabs from "@classijs/astro/Tabs.astro";
+
+interface Example {
+  id: string;
+  label: string;
+  code: string;
+  lang?: ComponentProps<typeof CodeBlock>["lang"];
+  title?: string;
+  lineNumbers?: boolean;
+}
+
+interface Props {
+  id: string;
+  label?: string;
+  examples: Example[];
+}
+
+const { id, label = "Code examples", examples } = Astro.props;
+if (!id) throw new TypeError("CodeExamples requires an id");
+if (!examples?.length)
+  throw new TypeError("CodeExamples requires at least one example");
+const tabId = (example: Example) => `${id}-${example.id}`;
+---
+
+<div class="code-examples">
+  <Tabs id={id} label={label}>
+    <Fragment slot="tabs">
+      {examples.map((example, index) => (
+        <Tab id={tabId(example)} selected={index === 0}>
+          {example.label}
+        </Tab>
+      ))}
+    </Fragment>
+    {examples.map((example, index) => (
+      <TabPanel for={tabId(example)} selected={index === 0}>
+        <CodeBlock
+          code={example.code}
+          lang={example.lang ?? "astro"}
+          title={example.title}
+          lineNumbers={example.lineNumbers}
+        />
+      </TabPanel>
+    ))}
+  </Tabs>
+</div>

@@ -1,0 +1,177 @@
+---
+import CodeExamples from "@docs/components/CodeExamples.astro";
+import GuideLink from "@docs/components/GuideLink.astro";
+import { sitePath } from "@docs/lib/site-path.js";
+import {
+  firstPageExample,
+  installCheckExample,
+  layoutExample,
+  overviewExample,
+  tabsExample,
+} from "@docs/data/guide-examples.js";
+const { page } = Astro.props;
+---
+
+{page === "overview" && (
+  <article class="documentation">
+    <h1>ClassiJS</h1>
+    <p>
+      ClassiJS is a UI component library for application interfaces. Its core
+      styles and behavior are shared by framework-specific adapters.
+    </p>
+    <h2>How it works</h2>
+    <p>
+      Import components from <code>classijs</code>, compose them in Astro markup
+      and pass native HTML attributes where they apply. The gallery uses the
+      same package components shown in its examples.
+    </p>
+    <CodeExamples
+      id="overview-start-code"
+      label="Framework"
+      examples={[
+        {
+          id: "astro",
+          label: "Astro",
+          code: overviewExample,
+          lang: "astro",
+        },
+      ]}
+    />
+    <h2>Included components</h2>
+    <p>
+      The package includes buttons, menus, form fields, pickers, tabs, panels,
+      trees and code blocks. Components expose Astro props and slots instead of
+      configuration objects.
+    </p>
+    <h2>Framework support</h2>
+    <p>
+      The Astro adapter is available first. React, Vue and other adapters can
+      follow the conventions of their framework without changing the visual
+      language of the components.
+    </p>
+    <p>
+      <GuideLink href={sitePath("/docs/installation/")}>
+        Continue to installation
+      </GuideLink>
+    </p>
+  </article>
+)}
+{page === "installation" && (
+  <article class="documentation">
+    <h1>Installation</h1>
+    <p>
+      The Astro adapter is currently available. Install ClassiJS in your Astro
+      project with your package manager.
+    </p>
+    <CodeExamples
+      id="installation-package-code"
+      label="Package manager"
+      examples={[
+        { id: "npm", label: "npm", code: "npm install classijs", lang: "bash" },
+      ]}
+    />
+    <h2>Import the stylesheet</h2>
+    <p>
+      Import the shared stylesheet once in the layout that wraps your pages.
+    </p>
+    <CodeExamples
+      id="installation-style-code"
+      label="Framework"
+      examples={[
+        {
+          id: "astro",
+          label: "Astro",
+          code: layoutExample,
+          lang: "astro",
+          title: "src/layouts/Layout.astro",
+        },
+      ]}
+    />
+    <h2>Check the installation</h2>
+    <p>
+      Import a component directly from the package. ClassiJS does not require an
+      Astro integration entry or a client directive.
+    </p>
+    <CodeExamples
+      id="installation-check-code"
+      label="Framework"
+      examples={[
+        {
+          id: "astro",
+          label: "Astro",
+          code: installCheckExample,
+          lang: "astro",
+          title: "src/pages/index.astro",
+        },
+      ]}
+    />
+    <p>
+      <GuideLink href={sitePath("/docs/getting-started/")}>
+        Build your first page
+      </GuideLink>
+    </p>
+  </article>
+)}
+{page === "getting-started" && (
+  <article class="documentation">
+    <h1>Getting Started</h1>
+    <p>
+      These examples use the current Astro adapter. Import ClassiJS components
+      in any Astro file, use props for behavior and slots for content.
+    </p>
+    <h2>Build a form</h2>
+    <p>
+      Native form attributes pass through to the control. This includes
+      <code>name</code>, <code>required</code> and <code>type</code>. Form
+      controls keep their browser submission behavior.
+    </p>
+    <CodeExamples
+      id="getting-started-page-code"
+      label="Framework"
+      examples={[
+        {
+          id: "astro",
+          label: "Astro",
+          code: firstPageExample,
+          lang: "astro",
+          title: "src/pages/profile.astro",
+        },
+      ]}
+    />
+    <h2>Compose interactive components</h2>
+    <p>
+      Components that need browser behavior initialize it themselves. Tabs,
+      menus, pickers and collapsible panels do not need a separate setup script.
+    </p>
+    <CodeExamples
+      id="getting-started-tabs-code"
+      label="Framework"
+      examples={[
+        {
+          id: "astro",
+          label: "Astro",
+          code: tabsExample,
+          lang: "astro",
+        },
+      ]}
+    />
+    <h2>Connect related components</h2>
+    <p>
+      A <code>Tab</code> and its <code>TabPanel</code> share the same identifier
+      through <code>id</code> and <code>for</code>. Mark the initial tab and
+      panel as <code>selected</code>.
+    </p>
+    <h2>Use native attributes</h2>
+    <p>
+      Pass <code>disabled</code>, <code>href</code>, <code>aria-label</code> and
+      other supported HTML attributes directly to a component. Icon-only
+      controls need an accessible name. Keyboard behavior is included in the
+      component.
+    </p>
+    <p>
+      <GuideLink href={sitePath("/docs/basic-buttons/")}>
+        Browse components
+      </GuideLink>
+    </p>
+  </article>
+)}
