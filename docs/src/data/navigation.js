@@ -143,6 +143,47 @@ export const groups = [
     ],
   },
   {
+    id: "menus-toolbars",
+    href: sitePath("/docs/menus-toolbars/"),
+    label: "Menus and Toolbars",
+    description:
+      "Arrange commands, nested menus, overflow actions and application status.",
+    kind: "toolbar",
+    icon: "menus-toolbars",
+    items: [
+      item(
+        "basic-toolbar",
+        "Basic Toolbar",
+        "Arrange commands, separators, spacing and flexible alignment.",
+      ),
+      item(
+        "docked-toolbars",
+        "Docked Toolbars",
+        "Attach horizontal and vertical toolbars to a content surface.",
+      ),
+      item(
+        "breadcrumb-toolbar",
+        "Breadcrumb Toolbar",
+        "Display a compact hierarchy of linked locations.",
+      ),
+      item(
+        "toolbar-overflow",
+        "Toolbar Overflow",
+        "Move actions into an overflow menu when space runs out.",
+      ),
+      item(
+        "toolbar-menus",
+        "Toolbar Menus",
+        "Use headings, checks, radio choices and nested menus.",
+      ),
+      item(
+        "status-bar",
+        "Status Bar",
+        "Show application state and secondary actions.",
+      ),
+    ],
+  },
+  {
     id: "panels",
     href: sitePath("/docs/panels/"),
     label: "Panels",
@@ -164,6 +205,67 @@ export const groups = [
         "panel-header-position",
         "Header Positioning",
         "Place a panel header on any side.",
+      ),
+    ],
+  },
+  {
+    id: "feedback-overlays",
+    href: sitePath("/docs/feedback-overlays/"),
+    label: "Feedback and Overlays",
+    description:
+      "Explain state and place temporary information above application content.",
+    kind: "overlay",
+    icon: "feedback-overlays",
+    items: [
+      item(
+        "anchored-tooltips",
+        "Anchored Tooltips",
+        "Place concise help around a target.",
+      ),
+      item(
+        "pointer-tooltips",
+        "Pointer Tooltips",
+        "Keep help close to pointer movement.",
+      ),
+      item(
+        "rich-tooltips",
+        "Rich Tooltips",
+        "Display titled and structured tooltip content.",
+      ),
+      item(
+        "closable-tooltips",
+        "Closable Tooltips",
+        "Keep a tooltip visible until dismissed.",
+      ),
+      item(
+        "popovers",
+        "Popovers",
+        "Open interactive content with viewport collision handling.",
+      ),
+      item(
+        "loading-mask",
+        "Loading Mask",
+        "Block a component while work is in progress.",
+      ),
+      item(
+        "progress-bar",
+        "Progress Bar",
+        "Show determinate and indeterminate progress.",
+      ),
+      item(
+        "windows",
+        "Windows",
+        "Open modal, draggable and resizable windows.",
+      ),
+      item(
+        "message-boxes",
+        "Message Boxes",
+        "Present alerts and confirmation choices.",
+      ),
+      item(
+        "toasts",
+        "Toast Notifications",
+        "Show temporary application notifications.",
       ),
     ],
   },

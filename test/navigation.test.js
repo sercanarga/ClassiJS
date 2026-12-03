@@ -80,6 +80,28 @@ test("tree rows select on click, expand from the arrow, and toggle on double cli
   controller.destroy();
 });
 
+test("tree navigation synchronizes the current link without rebuilding the tree", () => {
+  const { root } = fixture();
+  const controller = createTreeSearch(root);
+  const active = controller.syncCurrent("#icons");
+  assert.equal(active, root.querySelector('[href="#icons"]'));
+  assert.equal(active.getAttribute("aria-current"), "page");
+  assert.equal(
+    root.querySelector('[href="#basic"]').hasAttribute("aria-current"),
+    false,
+  );
+  controller.syncCurrent("#buttons");
+  assert.equal(
+    root
+      .querySelector('[href="#buttons"]')
+      .closest("[data-cj-tree-row]")
+      .hasAttribute("data-cj-selected"),
+    true,
+  );
+  assert.equal(active.hasAttribute("aria-current"), false);
+  controller.destroy();
+});
+
 test("tree view expands, selects, navigates and propagates checked state", () => {
   const dom = new JSDOM(
     `

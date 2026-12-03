@@ -1,0 +1,32 @@
+---
+interface Props {
+  href?: string;
+  current?: boolean;
+  disabled?: boolean;
+}
+const { href, current = false, disabled = false, ...attributes } = Astro.props;
+const Tag = href && !current && !disabled ? "a" : "span";
+---
+
+<li
+  class:list={[
+    "cj-breadcrumb__item",
+    current && "cj-breadcrumb__item--current",
+  ]}
+>
+  <Tag
+    class="cj-breadcrumb__link"
+    href={Tag === "a" ? href : undefined}
+    draggable={Tag === "a" ? "false" : undefined}
+    aria-current={current ? "page" : undefined}
+    aria-disabled={disabled ? "true" : undefined}
+    {...attributes}
+  >
+    <span class="cj-breadcrumb__icon">
+      <slot name="icon" />
+    </span>
+    <span>
+      <slot />
+    </span>
+  </Tag>
+</li>

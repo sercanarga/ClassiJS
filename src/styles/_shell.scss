@@ -4,18 +4,6 @@
   border: 0;
   overflow: hidden;
 }
-.cj-toolbar {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  min-block-size: 28px;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid #a9bfdc;
-  background: #d3e1f1 linear-gradient(#f4f7fb, #d3e1f1);
-  user-select: none;
-  -webkit-user-select: none;
-}
 .cj-search {
   display: flex;
   height: 23px;

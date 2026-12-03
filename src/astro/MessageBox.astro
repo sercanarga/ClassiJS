@@ -1,0 +1,64 @@
+---
+import Button from "./Button.astro";
+import Window from "./Window.astro";
+interface Props {
+  id: string;
+  title?: string;
+  message: string;
+  type?: "none" | "info" | "question" | "warning" | "error";
+  buttons?: "ok" | "ok-cancel" | "yes-no" | "yes-no-cancel";
+  open?: boolean;
+  width?: number | string;
+}
+const {
+  id,
+  title = "Message",
+  message,
+  type = "none",
+  buttons = "ok",
+  open = false,
+  width = 250,
+} = Astro.props;
+const actions = {
+  ok: [["OK", "ok"]],
+  "ok-cancel": [
+    ["OK", "ok"],
+    ["Cancel", "cancel"],
+  ],
+  "yes-no": [
+    ["Yes", "yes"],
+    ["No", "no"],
+  ],
+  "yes-no-cancel": [
+    ["Yes", "yes"],
+    ["No", "no"],
+    ["Cancel", "cancel"],
+  ],
+}[buttons];
+---
+
+<Window
+  id={id}
+  title={title}
+  modal
+  open={open}
+  class="cj-message-box"
+  width={width}
+>
+  <div class="cj-message-box__content">
+    {type !== "none" && (
+      <span
+        class:list={["cj-message-box__icon", `cj-message-box__icon--${type}`]}
+        aria-hidden="true"
+      ></span>
+    )}
+    <p>{message}</p>
+  </div>
+  <Fragment slot="footer">
+    {actions.map(([label, value], index) => (
+      <Button value={value} data-cj-window-close autofocus={index === 0}>
+        {label}
+      </Button>
+    ))}
+  </Fragment>
+</Window>

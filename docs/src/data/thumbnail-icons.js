@@ -15,6 +15,9 @@ import {
   faSitemap,
   faTableColumns,
   faWindowMaximize,
+  faToolbox,
+  faBell,
+  faCircleInfo,
 } from "@fortawesome/free-solid-svg-icons";
 
 const icons = {
@@ -25,6 +28,7 @@ const icons = {
   "code-blocks": faCode,
   navigation: faCompass,
   trees: faSitemap,
+  "menus-toolbars": faToolbox,
   "basic-buttons": faHandPointer,
   "toggle-buttons": faHandPointer,
   "button-states": faHandPointer,
@@ -69,6 +73,23 @@ const icons = {
   "thumbnail-view": faCompass,
   "basic-trees": faSitemap,
   "json-tree": faSitemap,
+  "basic-toolbar": faToolbox,
+  "docked-toolbars": faToolbox,
+  "breadcrumb-toolbar": faToolbox,
+  "toolbar-overflow": faToolbox,
+  "toolbar-menus": faList,
+  "status-bar": faToolbox,
+  "feedback-overlays": faBell,
+  "anchored-tooltips": faCircleInfo,
+  "pointer-tooltips": faCircleInfo,
+  "rich-tooltips": faCircleInfo,
+  "closable-tooltips": faCircleInfo,
+  popovers: faCircleInfo,
+  "loading-mask": faCircleInfo,
+  "progress-bar": faCircleInfo,
+  windows: faWindowMaximize,
+  "message-boxes": faWindowMaximize,
+  toasts: faBell,
 };
 
 export const thumbnailIcon = (id) => icons[id] ?? faPuzzlePiece;

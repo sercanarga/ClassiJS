@@ -25,6 +25,27 @@ import {
   ThumbnailView,
   Tree,
   TreeNode,
+  Breadcrumb,
+  BreadcrumbItem,
+  CheckMenuItem,
+  MenuButton,
+  MenuHeading,
+  MenuItem,
+  MenuSeparator,
+  RadioMenuItem,
+  StatusBar,
+  Submenu,
+  Toolbar,
+  ToolbarFill,
+  ToolbarSeparator,
+  LoadingMask,
+  MessageBox,
+  Popover,
+  ProgressBar,
+  Toast,
+  ToastRegion,
+  Tooltip,
+  Window,
 } from "classijs";
 const fixtureIcon = {
   icon: [16, 16, [], "fixture", "M2 2h12v12H2z"],
@@ -129,6 +150,62 @@ const fixtureIcon = {
       </Fragment>
       Details
     </Panel>
+    <Toolbar id="fixture-toolbar" label="Fixture commands" overflow reorderable>
+      <Button>Open</Button>
+      <ToolbarSeparator />
+      <Button>Save</Button>
+      <ToolbarFill />
+      <MenuButton label="View">
+        <MenuHeading>View</MenuHeading>
+        <CheckMenuItem checked>Toolbar</CheckMenuItem>
+        <RadioMenuItem group="density" checked>
+          Compact
+        </RadioMenuItem>
+        <RadioMenuItem group="density">Comfortable</RadioMenuItem>
+        <MenuSeparator />
+        <Submenu label="Zoom">
+          <MenuItem>100%</MenuItem>
+        </Submenu>
+      </MenuButton>
+    </Toolbar>
+    <Breadcrumb id="fixture-breadcrumb" label="Fixture location">
+      <BreadcrumbItem href="#fixture-form">Fixture</BreadcrumbItem>
+      <BreadcrumbItem current>Form</BreadcrumbItem>
+    </Breadcrumb>
+    <StatusBar id="fixture-status" status="success">
+      Saved
+    </StatusBar>
+    <Tooltip content="Fixture help" open showDelay={0} hideDelay={0}>
+      <Button id="fixture-tooltip-button">Help</Button>
+    </Tooltip>
+    <Popover label="Fixture popover" title="Details">
+      <Fragment slot="trigger">
+        <Button id="fixture-popover-button">Details</Button>
+      </Fragment>
+      Popover content
+    </Popover>
+    <LoadingMask visible text="Loading fixture">
+      <div id="fixture-loading-content">Loading content</div>
+    </LoadingMask>
+    <ProgressBar id="fixture-progress" value={60} />
+    <Window id="fixture-window" title="Fixture window" draggable resizable>
+      Window content
+      <Fragment slot="footer">
+        <Button data-cj-window-close>Close</Button>
+      </Fragment>
+    </Window>
+    <MessageBox
+      id="fixture-message"
+      title="Confirm"
+      message="Continue?"
+      type="question"
+      buttons="yes-no"
+    />
+    <ToastRegion position="bottom-right">
+      <Toast title="Saved" status="success" duration={0}>
+        Done
+      </Toast>
+    </ToastRegion>
     <Tabs id="fixture" label="Sections" reorderable addable>
       <Fragment slot="tabs">
         <Tab id="fixture-first" selected>

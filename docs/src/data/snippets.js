@@ -175,6 +175,156 @@ import 'classijs/styles.css';
   </Tree>
 </Panel>`;
 }
+
+export function toolbarExampleCode(page) {
+  if (page === "toolbar-menus")
+    return `---
+import {
+  CheckMenuItem,
+  MenuButton,
+  MenuHeading,
+  MenuItem,
+  MenuSeparator,
+  RadioMenuItem,
+  Submenu,
+  Toolbar,
+} from 'classijs';
+import 'classijs/styles.css';
+---
+<Toolbar label="Application commands">
+  <MenuButton label="View">
+    <MenuHeading>View</MenuHeading>
+    <CheckMenuItem checked>Toolbar</CheckMenuItem>
+    <MenuSeparator />
+    <RadioMenuItem group="density" checked>Compact</RadioMenuItem>
+    <RadioMenuItem group="density">Comfortable</RadioMenuItem>
+    <Submenu label="Zoom">
+      <MenuItem>100%</MenuItem>
+      <MenuItem>125%</MenuItem>
+    </Submenu>
+  </MenuButton>
+</Toolbar>`;
+  if (page === "breadcrumb-toolbar")
+    return `---
+import { Breadcrumb, BreadcrumbItem } from 'classijs';
+import 'classijs/styles.css';
+---
+<Breadcrumb label="Project location">
+  <BreadcrumbItem href="/workspace">Workspace</BreadcrumbItem>
+  <BreadcrumbItem href="/workspace/src">src</BreadcrumbItem>
+  <BreadcrumbItem current>Toolbar.astro</BreadcrumbItem>
+</Breadcrumb>`;
+  if (page === "status-bar")
+    return `---
+import { Button, StatusBar } from 'classijs';
+import 'classijs/styles.css';
+---
+<StatusBar status="success">
+  All changes saved
+  <Fragment slot="actions"><Button>Details</Button></Fragment>
+</StatusBar>`;
+  if (page === "docked-toolbars")
+    return `---
+import { Button, Toolbar, ToolbarFill } from 'classijs';
+import 'classijs/styles.css';
+---
+<section class="editor">
+  <Toolbar label="Commands" dock="top">
+    <Button>Open</Button>
+    <Button>Save</Button>
+    <ToolbarFill />
+    <Button>Preview</Button>
+  </Toolbar>
+  <main>Editor content</main>
+</section>`;
+  const overflow = page === "toolbar-overflow";
+  return `---
+import { Button, Toolbar, ToolbarFill, ToolbarSeparator } from 'classijs';
+import 'classijs/styles.css';
+---
+<Toolbar label="Document commands"${overflow ? " overflow" : " reorderable"}>
+  <Button>Open</Button>
+  <Button>Save</Button>
+  <ToolbarSeparator />
+  <Button>Print</Button>
+  <ToolbarFill />
+  <Button>Help</Button>
+</Toolbar>`;
+}
+
+export function overlayExampleCode(page) {
+  if (page.includes("tooltip"))
+    return `---
+import { Button, Tooltip } from 'classijs';
+import 'classijs/styles.css';
+---
+<Tooltip
+  title="More information"
+  content="This help stays close to its target."
+  position="top"${page === "pointer-tooltips" ? "\n  followPointer" : ""}${page === "closable-tooltips" ? "\n  closable" : ""}
+>
+  <Button>Show help</Button>
+</Tooltip>`;
+  if (page === "popovers")
+    return `---
+import { Button, Popover } from 'classijs';
+import 'classijs/styles.css';
+---
+<Popover label="Record details" title="Record details" position="bottom">
+  <Fragment slot="trigger"><Button>Open details</Button></Fragment>
+  <p>Interactive content can contain controls and links.</p>
+  <Button>Open record</Button>
+</Popover>`;
+  if (page === "loading-mask")
+    return `---
+import { LoadingMask, Panel } from 'classijs';
+import 'classijs/styles.css';
+---
+<LoadingMask visible text="Loading...">
+  <Panel title="Results"></Panel>
+</LoadingMask>`;
+  if (page === "progress-bar")
+    return `---
+import { ProgressBar } from 'classijs';
+import 'classijs/styles.css';
+---
+<ProgressBar value={60} />
+<ProgressBar value={35} text="Uploading files" />
+<ProgressBar indeterminate label="Waiting for response" />`;
+  if (page === "windows")
+    return `---
+import { Button, Window } from 'classijs';
+import 'classijs/styles.css';
+---
+<Button data-cj-window-open="details-window">Open window</Button>
+<Window id="details-window" title="Details" width={260} height={135} draggable resizable>
+  Review the details.
+  <Fragment slot="footer">
+    <Button data-cj-window-close>Close</Button>
+  </Fragment>
+</Window>`;
+  if (page === "message-boxes")
+    return `---
+import { Button, MessageBox } from 'classijs';
+import 'classijs/styles.css';
+---
+<Button data-cj-window-open="confirm-save">Confirm</Button>
+<MessageBox
+  id="confirm-save"
+  title="Confirm"
+  message="Save changes?"
+  buttons="ok-cancel"
+/>`;
+  return `---
+import { Toast, ToastRegion } from 'classijs';
+import 'classijs/styles.css';
+---
+<ToastRegion position="bottom-right">
+  <Toast title="Saved" status="success" duration={0}>
+    All changes were saved.
+  </Toast>
+</ToastRegion>`;
+}
 export const astroExample = `---
 import { Button, Tabs, Tab, TabPanel } from 'classijs';
 import 'classijs/styles.css';

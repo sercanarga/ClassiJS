@@ -1,0 +1,29 @@
+---
+interface Props {
+  label?: string;
+  status?: "ready" | "busy" | "success" | "warning" | "error";
+  class?: string;
+}
+const {
+  label = "Status",
+  status = "ready",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<footer
+  class:list={["cj-status-bar", `cj-status-bar--${status}`, className]}
+  aria-label={label}
+  {...attributes}
+>
+  <div class="cj-status-bar__message" role="status" aria-live="polite">
+    <span class="cj-status-bar__indicator" aria-hidden="true"></span>
+    <slot name="status">
+      <slot />
+    </slot>
+  </div>
+  <div class="cj-status-bar__actions">
+    <slot name="actions" />
+  </div>
+</footer>

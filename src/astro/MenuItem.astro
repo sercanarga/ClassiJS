@@ -2,18 +2,41 @@
 interface Props {
   href?: string;
   disabled?: boolean;
+  checked?: boolean;
+  role?: "menuitem" | "menuitemcheckbox" | "menuitemradio";
+  class?: string;
 }
-const { href, disabled = false, ...attributes } = Astro.props;
+const {
+  href,
+  disabled = false,
+  checked,
+  role = checked === undefined ? "menuitem" : "menuitemcheckbox",
+  class: className = "",
+  ...attributes
+} = Astro.props;
 const Tag = href && !disabled ? "a" : "button";
 ---
 
 <Tag
-  class="cj-menu-item"
+  class:list={["cj-menu-item", className]}
   href={href && !disabled ? href : undefined}
+  draggable={Tag === "a" ? "false" : undefined}
   type={Tag === "button" ? "button" : undefined}
   disabled={Tag === "button" ? disabled : undefined}
+  role={role}
+  aria-disabled={Tag === "a" && disabled ? "true" : undefined}
+  aria-checked={checked === undefined ? undefined : checked ? "true" : "false"}
+  data-menu-checkable={checked === undefined ? undefined : ""}
   data-menu-item
   {...attributes}
 >
-  <slot />
+  <span class="cj-menu-item__icon" aria-hidden="true">
+    <slot name="icon" />
+  </span>
+  <span class="cj-menu-item__label">
+    <slot />
+  </span>
+  <span class="cj-menu-item__shortcut">
+    <slot name="shortcut" />
+  </span>
 </Tag>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  label?: string;
+  position?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+  class?: string;
+}
+const {
+  label = "Notifications",
+  position = "top-right",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  class:list={["cj-toast-region", `cj-toast-region--${position}`, className]}
+  aria-label={label}
+  aria-live="polite"
+  data-cj-toast-region
+  {...attributes}
+>
+  <slot />
+</div>

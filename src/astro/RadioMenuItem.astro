@@ -1,0 +1,25 @@
+---
+import MenuItem from "./MenuItem.astro";
+interface Props {
+  group: string;
+  checked?: boolean;
+  disabled?: boolean;
+}
+const { group, checked = false, disabled = false, ...attributes } = Astro.props;
+---
+
+<MenuItem
+  checked={checked}
+  disabled={disabled}
+  role="menuitemradio"
+  data-menu-group={group}
+  {...attributes}
+>
+  <slot />
+  <Fragment slot="icon">
+    <slot name="icon" />
+  </Fragment>
+  <Fragment slot="shortcut">
+    <slot name="shortcut" />
+  </Fragment>
+</MenuItem>

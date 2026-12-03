@@ -1,0 +1,115 @@
+---
+interface Props {
+  label: string;
+  disabled?: boolean;
+  class?: string;
+}
+const {
+  label,
+  disabled = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+const menuId = `cj-submenu-${crypto.randomUUID()}`;
+---
+
+<cj-submenu class:list={["cj-submenu", className]} {...attributes}>
+  <button
+    type="button"
+    class="cj-menu-item cj-submenu__trigger"
+    role="menuitem"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls={menuId}
+    disabled={disabled}
+    data-menu-item
+    data-submenu-trigger
+  >
+    <span class="cj-menu-item__icon">
+      <slot name="icon" />
+    </span>
+    <span class="cj-menu-item__label">{label}</span>
+    <span class="cj-submenu__arrow" aria-hidden="true"></span>
+  </button>
+  <div
+    id={menuId}
+    class="cj-menu cj-submenu__content"
+    role="menu"
+    aria-label={label}
+    hidden
+    data-submenu-content
+  >
+    <slot />
+  </div>
+</cj-submenu>
+
+<script>
+  class SubmenuElement extends HTMLElement {
+    private abort?: AbortController;
+
+    connectedCallback() {
+      this.abort = new AbortController();
+      const { signal } = this.abort;
+      const trigger = this.querySelector<HTMLButtonElement>(
+        "[data-submenu-trigger]",
+      );
+      const menu = this.querySelector<HTMLElement>("[data-submenu-content]");
+      if (!trigger || !menu) return;
+      const close = () => {
+        menu.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+      };
+      const open = () => {
+        if (trigger.disabled) return;
+        menu.hidden = false;
+        trigger.setAttribute("aria-expanded", "true");
+        const bounds = trigger.getBoundingClientRect();
+        menu.style.position = "fixed";
+        menu.style.inset = "auto";
+        const menuBounds = menu.getBoundingClientRect();
+        const right = bounds.right + menuBounds.width <= window.innerWidth - 8;
+        menu.style.left = `${right ? bounds.right - 1 : Math.max(8, bounds.left - menuBounds.width + 1)}px`;
+        menu.style.top = `${Math.max(8, Math.min(bounds.top - 2, window.innerHeight - menuBounds.height - 8))}px`;
+      };
+      trigger.addEventListener(
+        "click",
+        () => (menu.hidden ? open() : close()),
+        {
+          signal,
+        },
+      );
+      this.addEventListener("mouseenter", open, { signal });
+      this.addEventListener("mouseleave", close, { signal });
+      this.addEventListener(
+        "keydown",
+        (event) => {
+          if (event.key === "ArrowRight" && event.target === trigger) {
+            event.preventDefault();
+            open();
+            menu
+              .querySelector<HTMLElement>("[data-menu-item]:not(:disabled)")
+              ?.focus();
+          } else if (
+            event.key === "ArrowLeft" &&
+            menu.contains(event.target as Node)
+          ) {
+            event.preventDefault();
+            close();
+            trigger.focus();
+          } else if (event.key === "Escape" && !menu.hidden) {
+            event.stopPropagation();
+            close();
+            trigger.focus();
+          }
+        },
+        { signal },
+      );
+    }
+
+    disconnectedCallback() {
+      this.abort?.abort();
+    }
+  }
+  if (!customElements.get("cj-submenu"))
+    customElements.define("cj-submenu", SubmenuElement);
+</script>

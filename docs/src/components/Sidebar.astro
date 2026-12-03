@@ -4,10 +4,10 @@ import Search from "@classijs/astro/Search.astro";
 import TreeGroup from "@classijs/astro/TreeGroup.astro";
 import TreeLink from "@classijs/astro/TreeLink.astro";
 import { componentIndex, guides, groups } from "@docs/data/navigation.js";
-const { current } = Astro.props;
+const { current, ...attributes } = Astro.props;
 ---
 
-<Panel title="Examples" class="gallery-sidebar" id="navigation">
+<Panel title="Examples" class="gallery-sidebar" id="navigation" {...attributes}>
   <div
     class="gallery-sidebar__body"
     data-cj-tree

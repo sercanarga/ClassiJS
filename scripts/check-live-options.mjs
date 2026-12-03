@@ -91,6 +91,68 @@ try {
     true,
     "tree links are not draggable",
   );
+  const preservedTreeScroll = await tree.evaluate((element) => {
+    element.scrollTop = Math.min(
+      320,
+      element.scrollHeight - element.clientHeight,
+    );
+    element.closest("#navigation").dataset.persistenceProbe = "preserved";
+    return element.scrollTop;
+  });
+  await tree
+    .locator('a[href="/docs/basic-buttons/"]')
+    .evaluate((link) => link.click());
+  await page.waitForURL("**/docs/basic-buttons/");
+  await page.locator("#basic-buttons-preview").waitFor();
+  assert.equal(
+    await page.locator("#navigation").getAttribute("data-persistence-probe"),
+    "preserved",
+    "the navigation tree DOM persists between documentation pages",
+  );
+  assert.equal(
+    await tree.evaluate((element) => element.scrollTop),
+    preservedTreeScroll,
+    "the navigation tree keeps its scroll position",
+  );
+  assert.equal(
+    await tree
+      .locator('a[href="/docs/basic-buttons/"]')
+      .getAttribute("aria-current"),
+    "page",
+    "the persistent tree synchronizes its current item",
+  );
+  await page.locator("summary.cj-disclosure__button").first().click();
+  await option("Button", "disabled").check({ force: true });
+  assert.equal(
+    await page.locator("#basic-buttons-preview .cj-button:disabled").count(),
+    18,
+    "page controls initialize after client navigation",
+  );
+  await option("Button", "disabled").uncheck({ force: true });
+  const preservedGroupScroll = await tree.evaluate((element) => {
+    element.scrollTop = Math.min(
+      240,
+      element.scrollHeight - element.clientHeight,
+    );
+    return element.scrollTop;
+  });
+  await tree
+    .locator('.cj-tree__group-link[href="/docs/buttons/"]')
+    .dispatchEvent("click", { detail: 1 });
+  await page.waitForURL("**/docs/buttons/");
+  await page.locator(".gallery-category-view").waitFor();
+  assert.equal(
+    await tree.evaluate((element) => element.scrollTop),
+    preservedGroupScroll,
+    "delayed tree-row navigation keeps the tree scroll position",
+  );
+  assert.equal(
+    await tree
+      .locator('.cj-tree__group-link[href="/docs/buttons/"]')
+      .getAttribute("aria-current"),
+    "page",
+    "group-row navigation updates the current item without a reload",
+  );
   for (const item of allPages.filter((item) => item.kind !== "guide")) {
     await page.goto(`${baseURL}/docs/${item.id}/`, {
       waitUntil: "networkidle",
@@ -1533,6 +1595,89 @@ try {
   await demo
     .locator('[data-cj-tab-scroll="next"]')
     .waitFor({ state: "hidden" });
+  await open("anchored-tooltips");
+  const tooltip = page
+    .locator("#anchored-tooltips-preview [data-cj-tooltip]")
+    .first();
+  await option("Tooltip", "position").selectOption("bottom");
+  assert.equal(
+    await tooltip
+      .locator("[data-tooltip-surface]")
+      .getAttribute("data-placement"),
+    "bottom",
+  );
+  await option("Tooltip", "closable").check();
+  assert.equal(await tooltip.locator("[data-tooltip-close]").count(), 1);
+  await page.locator("summary.cj-disclosure__button").first().click();
+  await tooltip.locator("[data-tooltip-close]").click();
+  await tooltip.locator("[data-tooltip-surface]").waitFor({ state: "hidden" });
+
+  await page.goto(`${baseURL}/docs/popovers/`, { waitUntil: "networkidle" });
+  const popover = page.locator("#popovers-preview [data-cj-popover]").first();
+  await popover.locator("[data-popover-trigger]").click();
+  assert.equal(
+    await popover.evaluate((element) => element.hasAttribute("data-open")),
+    true,
+  );
+  await page.locator("#popovers-preview").click({ position: { x: 2, y: 2 } });
+  assert.equal(
+    await popover.evaluate((element) => element.hasAttribute("data-open")),
+    false,
+  );
+
+  await open("loading-mask");
+  const loadingMask = page.locator("#loading-mask-preview [data-loading-mask]");
+  await option("LoadingMask", "visible").uncheck();
+  assert.equal(await loadingMask.isHidden(), true);
+  await option("LoadingMask", "visible").check();
+  assert.equal(await loadingMask.isVisible(), true);
+
+  await open("progress-bar");
+  const progress = page.locator("#progress-bar-preview .cj-progress").first();
+  await option("ProgressBar", "value").fill("75");
+  assert.equal(await progress.getAttribute("aria-valuenow"), "75");
+  assert.equal(await progress.locator(".cj-progress__text").innerText(), "75%");
+
+  await open("windows");
+  const demoWindow = page.locator("#windows-preview [data-cj-window]").first();
+  await option("Window", "open").check();
+  assert.equal(await demoWindow.getAttribute("open"), "");
+  await option("Window", "resizable").uncheck();
+  assert.equal(
+    await demoWindow.evaluate((element) =>
+      element.classList.contains("cj-window--resizable"),
+    ),
+    false,
+  );
+  await option("Window", "open").uncheck();
+  assert.equal(await demoWindow.getAttribute("open"), null);
+
+  await open("message-boxes");
+  const message = page
+    .locator("#message-boxes-preview .cj-message-box")
+    .first();
+  await option("MessageBox", "buttons").selectOption("ok-cancel");
+  assert.deepEqual(
+    await message.locator(".cj-window__footer .cj-button").allTextContents(),
+    ["OK", "Cancel"],
+  );
+
+  await open("toasts");
+  await optionTab("Toast").click();
+  const toast = page.locator("#toasts-preview .cj-toast").first();
+  await option("Toast", "status").selectOption("warning");
+  assert.equal(
+    await toast.evaluate((element) =>
+      element.classList.contains("cj-toast--warning"),
+    ),
+    true,
+  );
+  await commit(option("Toast", "title"), "Updated");
+  assert.equal(
+    await toast.locator(".cj-toast__header strong").innerText(),
+    "Updated",
+  );
+
   await page.setViewportSize({ width: 390, height: 900 });
   for (const buttonPage of allPages.filter(({ kind }) => kind === "button")) {
     await page.goto(`${baseURL}${buttonPage.href}`, {
@@ -1545,6 +1690,19 @@ try {
       ),
       true,
       `${buttonPage.label} should not overflow at 390px`,
+    );
+  }
+  for (const overlayPage of allPages.filter(({ kind }) => kind === "overlay")) {
+    await page.goto(`${baseURL}${overlayPage.href}`, {
+      waitUntil: "networkidle",
+    });
+    const preview = page.locator(`#${overlayPage.id}-preview`);
+    assert.equal(
+      await preview.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth + 1,
+      ),
+      true,
+      `${overlayPage.label} should not overflow at 390px`,
     );
   }
   assert.deepEqual(errors, [], `browser errors: ${errors.join(", ")}`);

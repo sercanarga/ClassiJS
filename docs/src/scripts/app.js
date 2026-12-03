@@ -13,21 +13,22 @@ const legacy = location.hash.slice(1);
 if (location.pathname === "/" && allPages.some((page) => page.id === legacy)) {
   location.replace(`/docs/${legacy}/`);
 } else {
-  initOptions(createTabs, createExtraOptions);
-  initStyleEditor(codeTheme);
   const tree = document.querySelector("[data-cj-tree]");
+  const treeScroller = tree?.querySelector("[data-cj-tree-content]");
+  let treeScrollTop = treeScroller?.scrollTop ?? 0;
   const splitter = document.querySelector("[data-cj-splitter]");
-  if (tree) createTreeSearch(tree);
+  const treeController = tree ? createTreeSearch(tree) : null;
   if (splitter) createSplitter(splitter, document.getElementById("navigation"));
   const navigationToggle = document.querySelector("[data-gallery-nav-toggle]");
-  const layout = document.querySelector(".gallery-layout");
-  const sidebar = document.getElementById("navigation");
+  const initializedPages = new WeakSet();
   function closeMobileNavigation() {
+    const layout = document.querySelector(".gallery-layout");
     layout.classList.remove("gallery-layout--nav-open");
     navigationToggle?.setAttribute("aria-expanded", "false");
     navigationToggle?.setAttribute("aria-label", "Open navigation");
   }
   navigationToggle?.addEventListener("click", () => {
+    const layout = document.querySelector(".gallery-layout");
     const open = layout.classList.toggle("gallery-layout--nav-open");
     navigationToggle.setAttribute("aria-expanded", String(open));
     navigationToggle.setAttribute(
@@ -36,6 +37,8 @@ if (location.pathname === "/" && allPages.some((page) => page.id === legacy)) {
     );
   });
   document.addEventListener("click", (event) => {
+    const layout = document.querySelector(".gallery-layout");
+    const sidebar = document.getElementById("navigation");
     if (
       layout.classList.contains("gallery-layout--nav-open") &&
       !sidebar?.contains(event.target) &&
@@ -44,6 +47,7 @@ if (location.pathname === "/" && allPages.some((page) => page.id === legacy)) {
       closeMobileNavigation();
   });
   document.addEventListener("keydown", (event) => {
+    const layout = document.querySelector(".gallery-layout");
     if (
       event.key === "Escape" &&
       layout.classList.contains("gallery-layout--nav-open")
@@ -57,4 +61,22 @@ if (location.pathname === "/" && allPages.some((page) => page.id === legacy)) {
     .addEventListener("change", (event) => {
       if (event.matches) closeMobileNavigation();
     });
+  function initializePage() {
+    const content = document.getElementById("main-content");
+    if (treeScroller) treeScroller.scrollTop = treeScrollTop;
+    treeController?.syncCurrent(location.href);
+    closeMobileNavigation();
+    if (!content || initializedPages.has(content)) return;
+    initializedPages.add(content);
+    initOptions(createTabs, createExtraOptions);
+    initStyleEditor(codeTheme);
+  }
+  initializePage();
+  document.addEventListener("astro:before-swap", () => {
+    treeScrollTop = treeScroller?.scrollTop ?? 0;
+  });
+  document.addEventListener("astro:after-swap", () => {
+    if (treeScroller) treeScroller.scrollTop = treeScrollTop;
+  });
+  document.addEventListener("astro:page-load", initializePage);
 }

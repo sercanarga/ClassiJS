@@ -148,13 +148,16 @@ export function createTabs(list) {
     mask.setAttribute("role", "status");
     const message = document.createElement("div");
     message.className = "cj-loading-mask__message";
+    const inner = document.createElement("div");
+    inner.className = "cj-loading-mask__inner";
     const content = document.createElement("div");
     content.className = "cj-loading-mask__content";
     const spinner = document.createElement("span");
     spinner.className = "cj-loading-mask__spinner";
     spinner.setAttribute("aria-hidden", "true");
     content.append(spinner, document.createTextNode("Loading..."));
-    message.append(content);
+    inner.append(content);
+    message.append(inner);
     mask.append(message);
     panel.append(mask);
     const minimum = Math.max(0, Number(panel.dataset.cjMinLoadingTime) || 0);

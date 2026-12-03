@@ -3,10 +3,12 @@ const {
   panelId = "navigation",
   label = "Collapse navigation",
   expandLabel = "Expand navigation",
+  class: className = "",
+  ...attributes
 } = Astro.props;
 ---
 
-<div class="cj-splitter">
+<div class:list={["cj-splitter", className]} {...attributes}>
   <button
     class="cj-splitter__button"
     type="button"

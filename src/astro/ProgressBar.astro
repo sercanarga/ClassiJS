@@ -1,0 +1,43 @@
+---
+interface Props {
+  value?: number;
+  max?: number;
+  label?: string;
+  text?: string;
+  indeterminate?: boolean;
+  class?: string;
+}
+const {
+  value = 0,
+  max = 100,
+  label = "Progress",
+  text,
+  indeterminate = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+const safeMax = Math.max(1, Number(max) || 100);
+const safeValue = Math.min(safeMax, Math.max(0, Number(value) || 0));
+const percent = Math.round((safeValue / safeMax) * 100);
+---
+
+<div
+  class:list={[
+    "cj-progress",
+    indeterminate && "cj-progress--indeterminate",
+    className,
+  ]}
+  role="progressbar"
+  aria-label={label}
+  aria-valuemin="0"
+  aria-valuemax={safeMax}
+  aria-valuenow={indeterminate ? undefined : safeValue}
+  aria-valuetext={text || (indeterminate ? "Loading" : `${percent}%`)}
+  style={`--cj-progress-value: ${percent}%`}
+  {...attributes}
+>
+  <div class="cj-progress__bar"></div>
+  <span class="cj-progress__text">
+    {text || (indeterminate ? "" : `${percent}%`)}
+  </span>
+</div>

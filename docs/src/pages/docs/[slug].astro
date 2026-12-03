@@ -14,6 +14,8 @@ import PanelDemo from "@docs/components/PanelDemo.astro";
 import CategoryPage from "@docs/components/CategoryPage.astro";
 import ThumbnailViewDemo from "@docs/components/ThumbnailViewDemo.astro";
 import TreeDemo from "@docs/components/TreeDemo.astro";
+import ToolbarDemo from "@docs/components/ToolbarDemo.astro";
+import OverlayDemo from "@docs/components/OverlayDemo.astro";
 import OptionsEditor from "@docs/components/OptionsEditor.astro";
 import StyleEditor from "@docs/components/StyleEditor.astro";
 import { codeBlockExample } from "@docs/data/code-example.js";
@@ -26,6 +28,8 @@ import {
   panelExampleCode,
   thumbnailExampleCode,
   treeExampleCode,
+  toolbarExampleCode,
+  overlayExampleCode,
 } from "@docs/data/snippets.js";
 import { tabExampleCode } from "@docs/data/tab-examples.js";
 
@@ -43,6 +47,8 @@ const isTab = page.kind === "tabs";
 const isCode = page.kind === "code";
 const isPanel = page.kind === "panel";
 const isTree = page.kind === "tree";
+const isToolbar = page.kind === "toolbar";
+const isOverlay = page.kind === "overlay";
 const isCheckbox = page.id === "checkbox";
 const isRadio = page.id === "radio";
 const isPicker = page.id === "date-month-picker";
@@ -70,21 +76,25 @@ const description =
   `${page.label} documentation and examples for ClassiJS.`;
 const code = isTab
   ? tabExampleCode(page.id)
-  : isPanel
-    ? panelExampleCode(page.id)
-    : isTree
-      ? treeExampleCode(page.id)
-      : isCode
-        ? codeBlockExample(page.id)
-        : isCheckbox
-          ? checkboxExampleCode
-          : isRadio
-            ? radioExampleCode
-            : isField
-              ? fieldExampleCode(page.id)
-              : isThumbnail
-                ? thumbnailExampleCode
-                : buttonExampleCode(page.id);
+  : isOverlay
+    ? overlayExampleCode(page.id)
+    : isToolbar
+      ? toolbarExampleCode(page.id)
+      : isPanel
+        ? panelExampleCode(page.id)
+        : isTree
+          ? treeExampleCode(page.id)
+          : isCode
+            ? codeBlockExample(page.id)
+            : isCheckbox
+              ? checkboxExampleCode
+              : isRadio
+                ? radioExampleCode
+                : isField
+                  ? fieldExampleCode(page.id)
+                  : isThumbnail
+                    ? thumbnailExampleCode
+                    : buttonExampleCode(page.id);
 ---
 
 <DocsLayout
@@ -119,6 +129,10 @@ const code = isTab
         </Fragment>
         {isTab ? (
           <TabsDemo page={page.id} />
+        ) : isOverlay ? (
+          <OverlayDemo page={page.id} />
+        ) : isToolbar ? (
+          <ToolbarDemo page={page.id} />
         ) : isPanel ? (
           <PanelDemo page={page.id} />
         ) : isTree ? (

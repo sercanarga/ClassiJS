@@ -1,0 +1,181 @@
+---
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  Button,
+  CheckMenuItem,
+  Icon,
+  MenuButton,
+  MenuHeading,
+  MenuItem,
+  MenuSeparator,
+  RadioMenuItem,
+  StatusBar,
+  Submenu,
+  Toolbar,
+  ToolbarFill,
+  ToolbarSeparator,
+  ToolbarSpacer,
+} from "classijs";
+import {
+  faArrowLeft,
+  faArrowRight,
+  faBold,
+  faFloppyDisk,
+  faFolderOpen,
+  faItalic,
+  faPrint,
+  faRotateLeft,
+  faRotateRight,
+} from "@fortawesome/free-solid-svg-icons";
+const { page } = Astro.props;
+const actions = [
+  ["Back", faArrowLeft],
+  ["Forward", faArrowRight],
+  ["Open", faFolderOpen],
+  ["Save", faFloppyDisk],
+  ["Print", faPrint],
+  ["Undo", faRotateLeft],
+  ["Redo", faRotateRight],
+] satisfies Array<[string, typeof faArrowLeft]>;
+---
+
+{page === "basic-toolbar" && (
+  <div class="toolbar-demo toolbar-demo--basic toolbar-options-target">
+    <Toolbar
+      label="Document commands"
+      reorderable
+      overflow
+      data-toolbar-overflow-enabled="false"
+    >
+      <Button>
+        <Icon icon={faFolderOpen} />
+        Open
+      </Button>
+      <Button>
+        <Icon icon={faFloppyDisk} />
+        Save
+      </Button>
+      <ToolbarSeparator />
+      <Button aria-label="Bold">
+        <Icon icon={faBold} />
+      </Button>
+      <Button aria-label="Italic">
+        <Icon icon={faItalic} />
+      </Button>
+      <ToolbarSpacer size={8} />
+      <ToolbarFill />
+      <MenuButton label="More">
+        <MenuItem>Duplicate</MenuItem>
+        <MenuItem>Archive</MenuItem>
+      </MenuButton>
+    </Toolbar>
+    <p class="toolbar-demo__hint">
+      Drag commands or use Alt+Shift and the arrow keys.
+    </p>
+  </div>
+)}
+
+{page === "docked-toolbars" && (
+  <section class="toolbar-docked-example" aria-label="Editor">
+    <Toolbar label="Top commands" dock="top">
+      <Button>
+        <Icon icon={faFolderOpen} />
+        Open
+      </Button>
+      <Button>
+        <Icon icon={faFloppyDisk} />
+        Save
+      </Button>
+      <ToolbarFill />
+      <Button>Preview</Button>
+    </Toolbar>
+    <div class="toolbar-docked-example__body">
+      <Toolbar label="Formatting" orientation="vertical" dock="left">
+        <Button aria-label="Bold">
+          <Icon icon={faBold} />
+        </Button>
+        <Button aria-label="Italic">
+          <Icon icon={faItalic} />
+        </Button>
+      </Toolbar>
+      <p>Dock toolbars around the content they control.</p>
+    </div>
+    <Toolbar label="Record commands" dock="bottom">
+      <span>Ready</span>
+      <ToolbarFill />
+      <Button>Cancel</Button>
+      <Button>Save</Button>
+    </Toolbar>
+  </section>
+)}
+
+{page === "breadcrumb-toolbar" && (
+  <div class="toolbar-demo toolbar-options-target">
+    <Breadcrumb label="Project location">
+      <BreadcrumbItem href="#workspace">Workspace</BreadcrumbItem>
+      <BreadcrumbItem href="#src">src</BreadcrumbItem>
+      <BreadcrumbItem href="#components">components</BreadcrumbItem>
+      <BreadcrumbItem current>Toolbar.astro</BreadcrumbItem>
+    </Breadcrumb>
+  </div>
+)}
+
+{page === "toolbar-overflow" && (
+  <div class="toolbar-overflow-example toolbar-options-target">
+    <Toolbar label="Overflow commands" overflow>
+      {actions.map(([label, icon]) => (
+        <Button>
+          <Icon icon={icon} />
+          {label}
+        </Button>
+      ))}
+    </Toolbar>
+  </div>
+)}
+
+{page === "toolbar-menus" && (
+  <div class="toolbar-demo toolbar-options-target">
+    <Toolbar label="Application commands">
+      <MenuButton label="File">
+        <MenuHeading>File</MenuHeading>
+        <MenuItem>New</MenuItem>
+        <MenuItem>Open</MenuItem>
+        <MenuSeparator />
+        <MenuItem disabled>Restore</MenuItem>
+      </MenuButton>
+      <MenuButton label="View">
+        <CheckMenuItem checked>Toolbar</CheckMenuItem>
+        <CheckMenuItem>Status bar</CheckMenuItem>
+        <MenuSeparator />
+        <MenuHeading>Density</MenuHeading>
+        <RadioMenuItem group="density">Compact</RadioMenuItem>
+        <RadioMenuItem group="density" checked>
+          Comfortable
+        </RadioMenuItem>
+        <Submenu label="Zoom">
+          <MenuItem>75%</MenuItem>
+          <MenuItem>100%</MenuItem>
+          <MenuItem>125%</MenuItem>
+        </Submenu>
+      </MenuButton>
+      <ToolbarFill />
+      <Button>Help</Button>
+    </Toolbar>
+  </div>
+)}
+
+{page === "status-bar" && (
+  <div class="status-bar-examples toolbar-options-target">
+    <StatusBar status="ready">
+      Ready
+      <Fragment slot="actions">
+        <Button>Details</Button>
+      </Fragment>
+    </StatusBar>
+    <StatusBar status="busy">Saving changes</StatusBar>
+    <StatusBar status="success">All changes saved</StatusBar>
+    <StatusBar status="warning">Connection is unstable</StatusBar>
+    <StatusBar status="error">Save failed</StatusBar>
+  </div>
+)}

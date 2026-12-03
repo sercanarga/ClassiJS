@@ -1,0 +1,77 @@
+---
+interface Props {
+  content?: string;
+  title?: string;
+  position?: "top" | "right" | "bottom" | "left";
+  followPointer?: boolean;
+  closable?: boolean;
+  open?: boolean;
+  showDelay?: number;
+  hideDelay?: number;
+  width?: number | string;
+  class?: string;
+}
+const {
+  content,
+  title,
+  position = "top",
+  followPointer = false,
+  closable = false,
+  open = false,
+  showDelay = 250,
+  hideDelay = 80,
+  width,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+const id = `cj-tooltip-${crypto.randomUUID()}`;
+const surfaceWidth =
+  width == null ? undefined : typeof width === "number" ? `${width}px` : width;
+---
+
+<cj-tooltip
+  class:list={["cj-tooltip", className]}
+  data-cj-tooltip
+  data-position={position}
+  data-follow-pointer={followPointer ? "" : undefined}
+  data-closable={closable ? "" : undefined}
+  data-open={open ? "" : undefined}
+  data-show-delay={showDelay}
+  data-hide-delay={hideDelay}
+  {...attributes}
+>
+  <span class="cj-tooltip__target" data-tooltip-target aria-describedby={id}>
+    <slot />
+  </span>
+  <aside
+    id={id}
+    class="cj-tooltip__surface"
+    role="tooltip"
+    hidden={!open}
+    data-tooltip-surface
+    style={surfaceWidth ? `width:${surfaceWidth}` : undefined}
+  >
+    {(title || closable) && (
+      <header class="cj-tooltip__header">
+        <strong>{title}</strong>
+        {closable && (
+          <button
+            type="button"
+            class="cj-tooltip__close"
+            aria-label="Close tooltip"
+            data-tooltip-close
+          ></button>
+        )}
+      </header>
+    )}
+    <div class="cj-tooltip__body">
+      <slot name="content">{content}</slot>
+    </div>
+    <span class="cj-tooltip__anchor" aria-hidden="true"></span>
+  </aside>
+</cj-tooltip>
+
+<script>
+  import { initTooltips } from "../index.js";
+  initTooltips();
+</script>

@@ -1,0 +1,174 @@
+---
+import {
+  Button,
+  LoadingMask,
+  MessageBox,
+  Panel,
+  Popover,
+  ProgressBar,
+  Toast,
+  ToastRegion,
+  Tooltip,
+  Window,
+} from "classijs";
+const { page } = Astro.props;
+---
+
+{page === "anchored-tooltips" && (
+  <div class="overlay-demo-row overlay-options-target">
+    <Tooltip content="More information" position="top" width={155} open>
+      <Button>Basic tip</Button>
+    </Tooltip>
+    <Tooltip content="This tip opens below the target" position="bottom">
+      <Button>Anchor below</Button>
+    </Tooltip>
+    <Tooltip content="Collision handling keeps this visible" position="right">
+      <Button>Anchor right</Button>
+    </Tooltip>
+  </div>
+)}
+
+{page === "pointer-tooltips" && (
+  <div class="overlay-demo-row overlay-options-target">
+    <Tooltip content="This tip follows the pointer" followPointer open>
+      <Button>Pointer tracking</Button>
+    </Tooltip>
+    <Tooltip content="Tracking with an anchor" followPointer position="bottom">
+      <Button>Tracked anchor</Button>
+    </Tooltip>
+  </div>
+)}
+
+{page === "rich-tooltips" && (
+  <div class="overlay-demo-row overlay-options-target">
+    <Tooltip title="Account status" position="bottom" open>
+      <Button>Rich content</Button>
+      <Fragment slot="content">
+        <strong>Ready</strong>
+        <p class="tooltip-demo-copy">Your changes have been saved.</p>
+      </Fragment>
+    </Tooltip>
+  </div>
+)}
+
+{page === "closable-tooltips" && (
+  <div class="overlay-demo-row overlay-options-target">
+    <Tooltip
+      title="More information"
+      content="This tooltip stays open until it is closed."
+      closable
+      open
+    >
+      <Button>Persistent tooltip</Button>
+    </Tooltip>
+  </div>
+)}
+
+{page === "popovers" && (
+  <div class="overlay-demo-row overlay-options-target">
+    <Popover label="Record details" title="Record details" position="bottom">
+      <Fragment slot="trigger">
+        <Button>Open details</Button>
+      </Fragment>
+      <p class="popover-demo-copy">
+        Interactive content can contain controls and links.
+      </p>
+      <Button>Open record</Button>
+    </Popover>
+    <Popover label="Actions" title="Actions" position="right">
+      <Fragment slot="trigger">
+        <Button>Open actions</Button>
+      </Fragment>
+      <div class="popover-demo-actions">
+        <Button>Edit</Button>
+        <Button>Duplicate</Button>
+      </div>
+    </Popover>
+  </div>
+)}
+
+{page === "loading-mask" && (
+  <div class="loading-mask-example overlay-options-target">
+    <LoadingMask visible text="Loading...">
+      <Panel title="Results">
+        <div class="loading-mask-example__content"></div>
+      </Panel>
+    </LoadingMask>
+  </div>
+)}
+
+{page === "progress-bar" && (
+  <div class="progress-examples overlay-options-target">
+    <ProgressBar value={60} />
+    <ProgressBar value={35} text="Uploading files" />
+    <ProgressBar indeterminate label="Waiting for response" />
+  </div>
+)}
+
+{page === "windows" && (
+  <div class="window-demo overlay-options-target">
+    <Button data-cj-window-open="basic-demo-window">Open window</Button>
+    <Button data-cj-window-open="modal-demo-window">Open modal window</Button>
+    <Window
+      id="basic-demo-window"
+      title="Details"
+      width={260}
+      height={135}
+      draggable
+      resizable
+    >
+      Review the details.
+      <Fragment slot="footer">
+        <Button data-cj-window-close>Close</Button>
+      </Fragment>
+    </Window>
+    <Window
+      id="modal-demo-window"
+      title="Modal window"
+      width={360}
+      modal
+      draggable
+    >
+      <p>Background content is unavailable while this window is open.</p>
+      <Fragment slot="footer">
+        <Button data-cj-window-close>Close</Button>
+      </Fragment>
+    </Window>
+  </div>
+)}
+
+{page === "message-boxes" && (
+  <div class="message-box-demo overlay-options-target">
+    <Button data-cj-window-open="confirm-message">Confirm dialog</Button>
+    <Button data-cj-window-open="warning-message">Warning dialog</Button>
+    <MessageBox
+      id="confirm-message"
+      title="Confirm"
+      message="Save changes?"
+      buttons="ok-cancel"
+    />
+    <MessageBox
+      id="warning-message"
+      title="Warning"
+      message="This action cannot be undone."
+      type="warning"
+      buttons="ok-cancel"
+    />
+  </div>
+)}
+
+{page === "toasts" && (
+  <div class="toast-demo overlay-options-target">
+    <ToastRegion position="bottom-right" class="toast-demo__region">
+      <Toast title="Notice" status="info" duration={0}>
+        A new notification is available.
+      </Toast>
+      <Toast title="Saved" status="success" duration={0}>
+        All changes were saved.
+      </Toast>
+      <Toast title="Error" status="error" duration={0}>
+        The request could not be completed.
+      </Toast>
+    </ToastRegion>
+  </div>
+)}

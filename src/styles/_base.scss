@@ -16,6 +16,10 @@
 .cj-date-picker,
 .cj-month-picker,
 .cj-select__list,
+.cj-progress,
+.cj-tooltip__surface,
+.cj-loading-mask__inner,
+.cj-window,
 .cj-tabs {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -34,13 +38,30 @@
 .cj-search__clear,
 .cj-search__icon,
 .cj-code-block__header,
-.cj-options__table thead {
+.cj-options__table thead,
+.cj-menu,
+.cj-breadcrumb,
+.cj-progress,
+.cj-loading-mask,
+.cj-tooltip__header,
+.cj-popover__header,
+.cj-window__footer,
+.cj-status-bar__actions {
   user-select: none;
   -webkit-user-select: none;
 }
 
+:where([class^="cj-"], [class*=" cj-"]) button {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
 .cj-button img,
 .cj-tabs__list img,
-.cj-tree :is(a, img, svg) {
+.cj-tree :is(a, img, svg),
+.cj-menu :is(a, img, svg),
+.cj-breadcrumb :is(a, img, svg),
+.cj-thumbnail-view :is(a, img, svg) {
   -webkit-user-drag: none;
 }

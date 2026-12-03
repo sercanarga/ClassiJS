@@ -7,6 +7,9 @@ interface Props {
   arrowPosition?: "right" | "bottom";
   iconPosition?: "left" | "top" | "right" | "bottom";
   textAlign?: "left" | "center" | "right";
+  class?: string;
+  hidden?: boolean;
+  [key: `data-${string}`]: string | boolean | undefined;
 }
 const {
   label,
@@ -16,6 +19,8 @@ const {
   arrowPosition = "right",
   iconPosition = "left",
   textAlign = "center",
+  class: className = "",
+  ...attributes
 } = Astro.props;
 const menuId = `cj-menu-${crypto.randomUUID()}`;
 ---
@@ -25,7 +30,9 @@ const menuId = `cj-menu-${crypto.randomUUID()}`;
     "cj-menu-popup",
     split && "cj-menu-popup--split",
     `cj-menu-popup--arrow-${arrowPosition}`,
+    className,
   ]}
+  {...attributes}
 >
   <button
     type="button"
@@ -39,6 +46,7 @@ const menuId = `cj-menu-${crypto.randomUUID()}`;
     aria-label={split ? label : undefined}
     aria-expanded="false"
     aria-controls={menuId}
+    aria-haspopup="menu"
     disabled={disabled}
     data-menu-trigger
   >
@@ -49,7 +57,14 @@ const menuId = `cj-menu-${crypto.randomUUID()}`;
     )}
     <span class="cj-menu-popup__arrow" aria-hidden="true"></span>
   </button>
-  <div id={menuId} class="cj-menu-popup__content" hidden data-menu-content>
+  <div
+    id={menuId}
+    class="cj-menu cj-menu-popup__content"
+    role="menu"
+    aria-label={label}
+    hidden
+    data-menu-content
+  >
     <slot />
   </div>
 </cj-menu-popup>
@@ -203,11 +218,37 @@ const menuId = `cj-menu-${crypto.randomUUID()}`;
       content.addEventListener(
         "click",
         (event) => {
-          const item = (event.target as Element).closest("[data-menu-item]");
+          const item = (event.target as Element).closest<HTMLElement>(
+            "[data-menu-item]",
+          );
           if (!item) return;
           if (item.matches(':disabled, [aria-disabled="true"]')) {
             event.preventDefault();
             return;
+          }
+          if (item.matches("[data-submenu-trigger]")) return;
+          if (item.hasAttribute("data-menu-checkable")) {
+            const radio = item.getAttribute("role") === "menuitemradio";
+            if (radio) {
+              const group = item.dataset.menuGroup;
+              content
+                .querySelectorAll<HTMLElement>(
+                  "[role=menuitemradio][data-menu-group]",
+                )
+                .forEach((choice) => {
+                  if (choice.dataset.menuGroup === group)
+                    choice.setAttribute("aria-checked", "false");
+                });
+            }
+            const checked =
+              radio || item.getAttribute("aria-checked") !== "true";
+            item.setAttribute("aria-checked", String(checked));
+            item.dispatchEvent(
+              new CustomEvent("cj-menu-change", {
+                bubbles: true,
+                detail: { checked },
+              }),
+            );
           }
           close();
         },

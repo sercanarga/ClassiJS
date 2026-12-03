@@ -1,0 +1,41 @@
+---
+interface Props {
+  title?: string;
+  status?: "info" | "success" | "warning" | "error";
+  duration?: number;
+  class?: string;
+}
+const {
+  title = "Notification",
+  status = "info",
+  duration = 4000,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<section
+  class:list={["cj-toast", `cj-toast--${status}`, className]}
+  role={status === "error" ? "alert" : "status"}
+  data-cj-toast
+  data-duration={duration}
+  {...attributes}
+>
+  <header class="cj-toast__header">
+    <strong>{title}</strong>
+    <button
+      type="button"
+      class="cj-toast__close"
+      aria-label="Close notification"
+      data-toast-close
+    ></button>
+  </header>
+  <div class="cj-toast__body">
+    <slot />
+  </div>
+</section>
+
+<script>
+  import { initToasts } from "../index.js";
+  initToasts();
+</script>

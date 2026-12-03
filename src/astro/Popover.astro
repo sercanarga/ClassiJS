@@ -1,0 +1,62 @@
+---
+interface Props {
+  label: string;
+  title?: string;
+  position?: "top" | "right" | "bottom" | "left";
+  class?: string;
+}
+const {
+  label,
+  title,
+  position = "bottom",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+const id = `cj-popover-${crypto.randomUUID()}`;
+---
+
+<cj-popover
+  class:list={["cj-popover", className]}
+  data-cj-popover
+  data-position={position}
+  {...attributes}
+>
+  <span
+    class="cj-popover__trigger"
+    aria-haspopup="dialog"
+    aria-controls={id}
+    aria-expanded="false"
+    data-popover-trigger
+  >
+    <slot name="trigger" />
+  </span>
+  <section
+    id={id}
+    class="cj-popover__surface"
+    role="dialog"
+    aria-label={label}
+    hidden
+    data-popover-surface
+  >
+    {title && (
+      <header class="cj-popover__header">
+        <strong>{title}</strong>
+        <button
+          type="button"
+          class="cj-popover__close"
+          aria-label="Close popover"
+          data-popover-close
+        ></button>
+      </header>
+    )}
+    <div class="cj-popover__body">
+      <slot />
+    </div>
+    <span class="cj-popover__anchor" aria-hidden="true"></span>
+  </section>
+</cj-popover>
+
+<script>
+  import { initPopovers } from "../index.js";
+  initPopovers();
+</script>

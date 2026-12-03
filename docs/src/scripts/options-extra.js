@@ -1,5 +1,12 @@
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { createCodePreview } from "@docs/scripts/code-preview.js";
+import {
+  createPopover,
+  createToast,
+  createTooltip,
+  createToolbar,
+  createWindow,
+} from "@classijs/index.js";
 
 const deferred = new Set(["id", "for", "href", "src"]);
 
@@ -231,6 +238,327 @@ export function createExtraOptions({
     const value = field.type === "checkbox" ? field.checked : field.value;
     if (component === "CodeBlock") {
       code.update(option, value, field);
+      return true;
+    }
+    if (component === "Toolbar") {
+      const toolbar = preview.querySelector(
+        ".toolbar-options-target .cj-toolbar, .toolbar-docked-example .cj-toolbar",
+      );
+      if (!toolbar) return true;
+      if (option === "label") toolbar.setAttribute("aria-label", value);
+      if (option === "orientation") {
+        toolbar.classList.remove(
+          "cj-toolbar--horizontal",
+          "cj-toolbar--vertical",
+        );
+        toolbar.classList.add(`cj-toolbar--${value}`);
+        toolbar.setAttribute("aria-orientation", value);
+      }
+      if (option === "dock") {
+        toolbar.classList.remove(
+          "cj-toolbar--dock-top",
+          "cj-toolbar--dock-right",
+          "cj-toolbar--dock-bottom",
+          "cj-toolbar--dock-left",
+        );
+        if (value) toolbar.classList.add(`cj-toolbar--dock-${value}`);
+      }
+      if (option === "reorderable")
+        toolbar.toggleAttribute("data-toolbar-reorderable", value);
+      if (option === "overflow")
+        toolbar.setAttribute("data-toolbar-overflow-enabled", String(value));
+      createToolbar(toolbar)?.refresh();
+      return true;
+    }
+    if (component === "Tooltip") {
+      const root = preview.querySelector("[data-cj-tooltip]");
+      if (!root) return true;
+      const surface = root.querySelector("[data-tooltip-surface]");
+      const controller = createTooltip(root);
+      if (option === "content") {
+        const body = surface?.querySelector(".cj-tooltip__body");
+        if (body) body.textContent = value;
+      }
+      if (option === "title") {
+        let header = surface?.querySelector(".cj-tooltip__header");
+        if (!header && value) {
+          header = doc.createElement("header");
+          header.className = "cj-tooltip__header";
+          header.append(doc.createElement("strong"));
+          surface?.prepend(header);
+        }
+        const title = header?.querySelector("strong");
+        if (title) title.textContent = value;
+        if (header && !value && !root.hasAttribute("data-closable"))
+          header.remove();
+      }
+      if (option === "position") {
+        root.dataset.position = value;
+        controller?.refresh();
+      }
+      if (option === "followPointer")
+        root.toggleAttribute("data-follow-pointer", value);
+      if (option === "closable") {
+        root.toggleAttribute("data-closable", value);
+        let header = surface?.querySelector(".cj-tooltip__header");
+        if (!header && value) {
+          header = doc.createElement("header");
+          header.className = "cj-tooltip__header";
+          header.append(doc.createElement("strong"));
+          surface?.prepend(header);
+        }
+        const current = header?.querySelector("[data-tooltip-close]");
+        if (value && !current) {
+          const close = doc.createElement("button");
+          close.type = "button";
+          close.className = "cj-tooltip__close";
+          close.dataset.tooltipClose = "";
+          close.setAttribute("aria-label", "Close tooltip");
+          header?.append(close);
+        } else if (!value) current?.remove();
+        if (
+          header &&
+          !header.querySelector("strong")?.textContent &&
+          !header.querySelector("[data-tooltip-close]")
+        )
+          header.remove();
+        controller?.destroy();
+        createTooltip(root);
+      }
+      if (option === "open") value ? controller?.show() : controller?.hide();
+      if (option === "showDelay") root.dataset.showDelay = value;
+      if (option === "hideDelay") root.dataset.hideDelay = value;
+      if (option === "width")
+        surface.style.width = /^\d+(\.\d+)?$/.test(value)
+          ? `${value}px`
+          : value;
+      return true;
+    }
+    if (component === "Popover") {
+      const root = preview.querySelector("[data-cj-popover]");
+      if (!root) return true;
+      if (option === "label")
+        root
+          .querySelector("[data-popover-surface]")
+          ?.setAttribute("aria-label", value);
+      if (option === "title") {
+        let header = root.querySelector(".cj-popover__header");
+        if (!header && value) {
+          header = doc.createElement("header");
+          header.className = "cj-popover__header";
+          const heading = doc.createElement("strong");
+          const close = doc.createElement("button");
+          close.type = "button";
+          close.className = "cj-popover__close";
+          close.dataset.popoverClose = "";
+          close.setAttribute("aria-label", "Close popover");
+          header.append(heading, close);
+          root.querySelector("[data-popover-surface]")?.prepend(header);
+        }
+        const heading = header?.querySelector("strong");
+        if (heading) heading.textContent = value;
+        if (header && !value) header.remove();
+        createPopover(root)?.destroy();
+        createPopover(root);
+      }
+      if (option === "position") root.dataset.position = value;
+      createPopover(root)?.close();
+      return true;
+    }
+    if (component === "LoadingMask") {
+      const mask = preview.querySelector("[data-loading-mask]");
+      if (!mask) return true;
+      if (option === "visible") {
+        mask.hidden = !value;
+        mask.parentElement.setAttribute("aria-busy", String(value));
+      }
+      if (option === "text")
+        mask.querySelector(
+          ".cj-loading-mask__content span:last-child",
+        ).textContent = value;
+      return true;
+    }
+    if (component === "ProgressBar") {
+      const progress = preview.querySelector(".cj-progress");
+      if (!progress) return true;
+      const currentMax = Number(progress.getAttribute("aria-valuemax")) || 100;
+      const currentValue = Number(progress.getAttribute("aria-valuenow")) || 0;
+      const nextMax =
+        option === "max" ? Math.max(1, Number(value) || 100) : currentMax;
+      const nextValue = option === "value" ? Number(value) || 0 : currentValue;
+      const percent = Math.round(
+        (Math.min(nextMax, Math.max(0, nextValue)) / nextMax) * 100,
+      );
+      if (option === "label") progress.setAttribute("aria-label", value);
+      if (option === "max")
+        progress.setAttribute("aria-valuemax", String(nextMax));
+      if (option === "value")
+        progress.setAttribute("aria-valuenow", String(nextValue));
+      if (option === "text") progress.dataset.customText = value;
+      if (option === "indeterminate") {
+        progress.classList.toggle("cj-progress--indeterminate", value);
+        if (value) progress.removeAttribute("aria-valuenow");
+        else progress.setAttribute("aria-valuenow", String(nextValue));
+      }
+      progress.style.setProperty("--cj-progress-value", `${percent}%`);
+      progress.querySelector(".cj-progress__text").textContent =
+        progress.dataset.customText ||
+        (progress.classList.contains("cj-progress--indeterminate")
+          ? ""
+          : `${percent}%`);
+      return true;
+    }
+    if (component === "Window" || component === "MessageBox") {
+      const dialog = preview.querySelector("[data-cj-window]");
+      if (!dialog) return true;
+      if (option === "id" && value) {
+        const previous = dialog.id;
+        dialog.id = value;
+        preview.querySelectorAll("[data-cj-window-open]").forEach((button) => {
+          if (button.dataset.cjWindowOpen === previous)
+            button.dataset.cjWindowOpen = value;
+        });
+      }
+      if (option === "title")
+        dialog.querySelector(".cj-window__title").textContent = value;
+      if (option === "message")
+        dialog.querySelector(".cj-message-box__content p").textContent = value;
+      if (option === "open")
+        value ? createWindow(dialog)?.open() : createWindow(dialog)?.close();
+      if (option === "modal") dialog.toggleAttribute("data-modal", value);
+      if (option === "draggable")
+        dialog.toggleAttribute("data-draggable", value);
+      if (option === "resizable")
+        dialog.classList.toggle("cj-window--resizable", value);
+      if (option === "closable") {
+        const close = dialog.querySelector(".cj-window__close");
+        if (close) close.hidden = !value;
+      }
+      if (option === "width" || option === "height")
+        dialog.style[option] = /^\d+(\.\d+)?$/.test(value)
+          ? `${value}px`
+          : value;
+      if (option === "type") {
+        const icon = dialog.querySelector(".cj-message-box__icon");
+        if (icon) {
+          [...icon.classList]
+            .filter((name) => name.startsWith("cj-message-box__icon--"))
+            .forEach((name) => icon.classList.remove(name));
+          icon.classList.add(`cj-message-box__icon--${value}`);
+        }
+      }
+      if (option === "buttons") {
+        const footer = dialog.querySelector(".cj-window__footer");
+        const labels = {
+          ok: [["OK", "ok"]],
+          "ok-cancel": [
+            ["OK", "ok"],
+            ["Cancel", "cancel"],
+          ],
+          "yes-no": [
+            ["Yes", "yes"],
+            ["No", "no"],
+          ],
+          "yes-no-cancel": [
+            ["Yes", "yes"],
+            ["No", "no"],
+            ["Cancel", "cancel"],
+          ],
+        }[value];
+        if (footer && labels) {
+          footer.replaceChildren(
+            ...labels.map(([label, response]) => {
+              const button = doc.createElement("button");
+              button.type = "button";
+              button.value = response;
+              button.className = "cj-button cj-button--small";
+              button.dataset.cjWindowClose = "";
+              button.textContent = label;
+              return button;
+            }),
+          );
+          createWindow(dialog)?.destroy();
+          createWindow(dialog);
+        }
+      }
+      return true;
+    }
+    if (component === "ToastRegion") {
+      const region = preview.querySelector(".cj-toast-region");
+      if (!region) return true;
+      if (option === "label") region.setAttribute("aria-label", value);
+      if (option === "position") {
+        [...region.classList]
+          .filter((name) => name.startsWith("cj-toast-region--"))
+          .forEach((name) => region.classList.remove(name));
+        region.classList.add(`cj-toast-region--${value}`);
+      }
+      return true;
+    }
+    if (component === "Toast") {
+      const toast = preview.querySelector(".cj-toast");
+      if (!toast) return true;
+      if (option === "title")
+        toast.querySelector(".cj-toast__header strong").textContent = value;
+      if (option === "status") {
+        [...toast.classList]
+          .filter((name) => name.startsWith("cj-toast--"))
+          .forEach((name) => toast.classList.remove(name));
+        toast.classList.add(`cj-toast--${value}`);
+      }
+      if (option === "duration") {
+        toast.dataset.duration = value;
+        createToast(toast)?.refresh();
+      }
+      return true;
+    }
+    if (component === "Breadcrumb") {
+      preview
+        .querySelector(".cj-breadcrumb")
+        ?.setAttribute("aria-label", value);
+      return true;
+    }
+    if (component === "BreadcrumbItem") {
+      const item = preview.querySelector(".cj-breadcrumb__link");
+      if (!item) return true;
+      if (option === "href") item.setAttribute("href", value);
+      if (option === "current") {
+        item
+          .closest(".cj-breadcrumb__item")
+          ?.classList.toggle("cj-breadcrumb__item--current", value);
+        if (value) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      }
+      if (option === "disabled")
+        item.setAttribute("aria-disabled", String(value));
+      return true;
+    }
+    if (component === "StatusBar") {
+      const bar = preview.querySelector(".cj-status-bar");
+      if (!bar) return true;
+      if (option === "label") bar.setAttribute("aria-label", value);
+      if (option === "status") {
+        for (const name of ["ready", "busy", "success", "warning", "error"])
+          bar.classList.remove(`cj-status-bar--${name}`);
+        bar.classList.add(`cj-status-bar--${value}`);
+      }
+      return true;
+    }
+    if (["CheckMenuItem", "RadioMenuItem", "Submenu"].includes(component)) {
+      const selector =
+        component === "CheckMenuItem"
+          ? '[role="menuitemcheckbox"]'
+          : component === "RadioMenuItem"
+            ? '[role="menuitemradio"]'
+            : "[data-submenu-trigger]";
+      const item = preview.querySelector(selector);
+      if (!item) return true;
+      if (option === "checked")
+        item.setAttribute("aria-checked", String(value));
+      if (option === "disabled") item.toggleAttribute("disabled", value);
+      if (option === "group") item.dataset.menuGroup = value;
+      if (option === "label")
+        item.querySelector(".cj-menu-item__label").textContent = value;
       return true;
     }
     if (component === "Button" && option === "type") {

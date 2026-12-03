@@ -31,6 +31,7 @@ export declare function initTabs(root?: ParentNode): () => void;
 
 export interface TreeSearchController {
   refresh(): void;
+  syncCurrent(href?: string | URL): HTMLAnchorElement | null;
   destroy(): void;
 }
 export declare function createTreeSearch(
@@ -104,3 +105,55 @@ export declare function createColorField(
   root: HTMLElement,
 ): ColorFieldController | undefined;
 export declare function initColorFields(root?: ParentNode): () => void;
+export interface ToolbarController {
+  refresh(): void;
+  destroy(): void;
+}
+export declare function createToolbar(
+  root: HTMLElement,
+): ToolbarController | null;
+export declare function initToolbars(root?: ParentNode): () => void;
+export interface TooltipController {
+  show(options?: { point?: { x: number; y: number } }): void;
+  hide(): void;
+  refresh(): void;
+  destroy(): void;
+}
+export declare function createTooltip(
+  root: HTMLElement,
+): TooltipController | null;
+export declare function initTooltips(root?: ParentNode): () => void;
+export interface PopoverController {
+  open(): void;
+  close(options?: { focus?: boolean }): void;
+  toggle(): void;
+  destroy(): void;
+}
+export declare function createPopover(
+  root: HTMLElement,
+): PopoverController | null;
+export declare function initPopovers(root?: ParentNode): () => void;
+export interface WindowController {
+  open(): void;
+  close(value?: string): void;
+  destroy(): void;
+}
+export declare function createWindow(
+  root: HTMLElement,
+): WindowController | null;
+export declare function initWindows(root?: ParentNode): () => void;
+export interface ToastOptions {
+  title?: string;
+  message?: string;
+  status?: "info" | "success" | "warning" | "error";
+  duration?: number;
+  region?: HTMLElement;
+}
+export interface ToastController {
+  close(): void;
+  refresh(): void;
+  destroy(): void;
+}
+export declare function createToast(toast: HTMLElement): ToastController | null;
+export declare function showToast(options?: ToastOptions): HTMLElement;
+export declare function initToasts(root?: ParentNode): () => void;

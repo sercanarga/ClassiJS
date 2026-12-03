@@ -1,0 +1,12 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 4 } = Astro.props;
+---
+
+<span
+  class="cj-toolbar__spacer"
+  aria-hidden="true"
+  style={`--cj-toolbar-spacer: ${size}px`}
+></span>

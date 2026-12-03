@@ -331,11 +331,302 @@ const segmentedButton = {
     ["disabled", "boolean", "false", "Disables the complete group."],
   ],
 };
+const toolbar = {
+  component: "Toolbar",
+  note: "Place buttons, menu buttons and toolbar utilities in the default slot. Overflow and reordering initialize automatically.",
+  options: [
+    ["label", "string", "required", "Provides the accessible toolbar name."],
+    [
+      "orientation",
+      '"horizontal" | "vertical"',
+      '"horizontal"',
+      "Arranges commands in a row or column.",
+    ],
+    [
+      "dock",
+      '"top" | "right" | "bottom" | "left"',
+      "None",
+      "Removes the outer border on the attached edge.",
+    ],
+    [
+      "overflow",
+      "boolean",
+      "false",
+      "Moves commands into a menu when space runs out.",
+    ],
+    ["reorderable", "boolean", "false", "Allows drag and keyboard reordering."],
+  ],
+};
+const breadcrumb = {
+  component: "Breadcrumb",
+  options: [
+    [
+      "label",
+      "string",
+      '"Breadcrumb"',
+      "Provides the accessible navigation name.",
+    ],
+  ],
+};
+const breadcrumbItem = {
+  component: "BreadcrumbItem",
+  options: [
+    ["href", "string", "None", "Links to a location."],
+    ["current", "boolean", "false", "Marks the current location."],
+    ["disabled", "boolean", "false", "Prevents navigation."],
+  ],
+};
+const statusBar = {
+  component: "StatusBar",
+  note: "Use the status slot for the message and the actions slot for secondary controls.",
+  options: [
+    ["label", "string", '"Status"', "Provides the accessible region name."],
+    [
+      "status",
+      '"ready" | "busy" | "success" | "warning" | "error"',
+      '"ready"',
+      "Selects the status indicator.",
+    ],
+  ],
+};
 /**
  * @param {string} page
  * @returns {{ component: string, note?: string, options: string[][] }[]}
  */
 export function componentOptions(page) {
+  if (
+    [
+      "anchored-tooltips",
+      "pointer-tooltips",
+      "rich-tooltips",
+      "closable-tooltips",
+    ].includes(page)
+  )
+    return [
+      {
+        component: "Tooltip",
+        note: "The default slot is the target. Use the content slot for structured tooltip content.",
+        options: [
+          ["content", "string", "None", "Provides plain tooltip content."],
+          ["title", "string", "None", "Adds a tooltip heading."],
+          [
+            "position",
+            '"top" | "right" | "bottom" | "left"',
+            '"top"',
+            "Chooses the preferred placement.",
+          ],
+          [
+            "followPointer",
+            "boolean",
+            "false",
+            "Positions the tooltip near pointer movement.",
+          ],
+          [
+            "closable",
+            "boolean",
+            "false",
+            "Keeps the tooltip open until dismissed.",
+          ],
+          ["open", "boolean", "false", "Shows the tooltip initially."],
+          [
+            "showDelay",
+            "number",
+            "250",
+            "Sets the hover delay in milliseconds.",
+          ],
+          ["hideDelay", "number", "80", "Sets the hide delay in milliseconds."],
+          ["width", "number | string", "None", "Sets the tooltip width."],
+        ],
+      },
+    ];
+  if (page === "popovers")
+    return [
+      {
+        component: "Popover",
+        note: "Place the trigger in the trigger slot and interactive content in the default slot.",
+        options: [
+          [
+            "label",
+            "string",
+            "required",
+            "Provides the accessible dialog name.",
+          ],
+          ["title", "string", "None", "Displays a popover heading."],
+          [
+            "position",
+            '"top" | "right" | "bottom" | "left"',
+            '"bottom"',
+            "Chooses the preferred placement.",
+          ],
+        ],
+      },
+    ];
+  if (page === "loading-mask")
+    return [
+      {
+        component: "LoadingMask",
+        options: [
+          ["visible", "boolean", "false", "Shows the loading layer."],
+          ["text", "string", '"Loading..."', "Sets the status message."],
+        ],
+      },
+    ];
+  if (page === "progress-bar")
+    return [
+      {
+        component: "ProgressBar",
+        options: [
+          ["value", "number", "0", "Sets the current value."],
+          ["max", "number", "100", "Sets the maximum value."],
+          ["label", "string", '"Progress"', "Provides the accessible name."],
+          ["text", "string", "percentage", "Overrides the visible text."],
+          [
+            "indeterminate",
+            "boolean",
+            "false",
+            "Shows activity without a known value.",
+          ],
+        ],
+      },
+    ];
+  if (page === "windows")
+    return [
+      {
+        component: "Window",
+        note: "Buttons with data-cj-window-open and data-cj-window-close connect to a window without manual initialization.",
+        options: [
+          [
+            "id",
+            "string",
+            "required",
+            "Identifies the window for declarative controls.",
+          ],
+          ["title", "string", "required", "Displays the window title."],
+          ["open", "boolean", "false", "Shows the window initially."],
+          ["modal", "boolean", "false", "Blocks background interaction."],
+          ["closable", "boolean", "true", "Displays the header close control."],
+          ["draggable", "boolean", "false", "Allows movement from the header."],
+          [
+            "resizable",
+            "boolean",
+            "false",
+            "Allows pointer resizing on desktop.",
+          ],
+          ["width", "number | string", "None", "Sets the initial width."],
+          ["height", "number | string", "None", "Sets the initial height."],
+        ],
+      },
+    ];
+  if (page === "message-boxes")
+    return [
+      {
+        component: "MessageBox",
+        options: [
+          [
+            "id",
+            "string",
+            "required",
+            "Identifies the dialog for declarative controls.",
+          ],
+          ["title", "string", '"Message"', "Displays the dialog title."],
+          ["message", "string", "required", "Displays the main message."],
+          [
+            "type",
+            '"none" | "info" | "question" | "warning" | "error"',
+            '"none"',
+            "Selects the message icon.",
+          ],
+          [
+            "buttons",
+            '"ok" | "ok-cancel" | "yes-no" | "yes-no-cancel"',
+            '"ok"',
+            "Selects the available responses.",
+          ],
+          ["open", "boolean", "false", "Shows the dialog initially."],
+          ["width", "number | string", "250", "Sets the dialog width."],
+        ],
+      },
+    ];
+  if (page === "toasts")
+    return [
+      {
+        component: "ToastRegion",
+        options: [
+          [
+            "label",
+            "string",
+            '"Notifications"',
+            "Provides the accessible region name.",
+          ],
+          [
+            "position",
+            '"top-left" | "top-right" | "bottom-left" | "bottom-right"',
+            '"top-right"',
+            "Places notifications at a viewport corner.",
+          ],
+        ],
+      },
+      {
+        component: "Toast",
+        options: [
+          [
+            "title",
+            "string",
+            '"Notification"',
+            "Displays the notification heading.",
+          ],
+          [
+            "status",
+            '"info" | "success" | "warning" | "error"',
+            '"info"',
+            "Sets the notification state.",
+          ],
+          [
+            "duration",
+            "number",
+            "4000",
+            "Sets auto-dismiss time; zero keeps it open.",
+          ],
+        ],
+      },
+    ];
+  if (["basic-toolbar", "docked-toolbars", "toolbar-overflow"].includes(page))
+    return [toolbar];
+  if (page === "breadcrumb-toolbar") return [breadcrumb, breadcrumbItem];
+  if (page === "status-bar") return [statusBar];
+  if (page === "toolbar-menus")
+    return [
+      toolbar,
+      menuButton,
+      menuItem,
+      {
+        component: "CheckMenuItem",
+        options: [
+          ["checked", "boolean", "false", "Sets the checked state."],
+          ["disabled", "boolean", "false", "Prevents activation."],
+        ],
+      },
+      {
+        component: "RadioMenuItem",
+        options: [
+          ["group", "string", "required", "Groups exclusive choices."],
+          ["checked", "boolean", "false", "Sets the selected choice."],
+          ["disabled", "boolean", "false", "Prevents activation."],
+        ],
+      },
+      {
+        component: "Submenu",
+        options: [
+          ["label", "string", "required", "Labels the nested menu."],
+          [
+            "disabled",
+            "boolean",
+            "false",
+            "Prevents the submenu from opening.",
+          ],
+        ],
+      },
+    ];
   if (["basic-trees", "json-tree"].includes(page))
     return [
       {

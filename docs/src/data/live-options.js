@@ -10,6 +10,139 @@ const size = () =>
   ]);
 /** @returns {Record<string, {kind: 'boolean' | 'text' | 'select', value: string | boolean, choices?: string[][]}>} */
 function configuredOptions(page, component) {
+  if (component === "Tooltip")
+    return {
+      content: text(
+        page.id === "anchored-tooltips"
+          ? "More information"
+          : "A simple tooltip",
+      ),
+      title: text(page.id === "rich-tooltips" ? "Account status" : ""),
+      position: select("top", [
+        ["top", "Top"],
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+        ["left", "Left"],
+      ]),
+      followPointer: toggle(page.id === "pointer-tooltips"),
+      closable: toggle(page.id === "closable-tooltips"),
+      open: toggle(true),
+      showDelay: { kind: "number", value: "250" },
+      hideDelay: { kind: "number", value: "80" },
+      width: text(page.id === "anchored-tooltips" ? "155" : ""),
+    };
+  if (component === "Popover")
+    return {
+      label: text("Record details"),
+      title: text("Record details"),
+      position: select("bottom", [
+        ["top", "Top"],
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+        ["left", "Left"],
+      ]),
+    };
+  if (component === "LoadingMask")
+    return { visible: toggle(true), text: text("Loading...") };
+  if (component === "ProgressBar")
+    return {
+      value: { kind: "number", value: "60" },
+      max: { kind: "number", value: "100" },
+      label: text("Progress"),
+      text: text(),
+      indeterminate: toggle(),
+    };
+  if (component === "Window")
+    return {
+      id: text("basic-demo-window"),
+      title: text("Details"),
+      open: toggle(),
+      modal: toggle(),
+      closable: toggle(true),
+      draggable: toggle(true),
+      resizable: toggle(true),
+      width: text("260"),
+      height: text("135"),
+    };
+  if (component === "MessageBox")
+    return {
+      id: text("confirm-message"),
+      title: text("Confirm"),
+      message: text("Save changes?"),
+      type: select("none", [
+        ["none", "None"],
+        ["info", "Info"],
+        ["question", "Question"],
+        ["warning", "Warning"],
+        ["error", "Error"],
+      ]),
+      buttons: select("ok-cancel", [
+        ["ok", "OK"],
+        ["ok-cancel", "OK / Cancel"],
+        ["yes-no", "Yes / No"],
+        ["yes-no-cancel", "Yes / No / Cancel"],
+      ]),
+      open: toggle(),
+      width: text("250"),
+    };
+  if (component === "ToastRegion")
+    return {
+      label: text("Notifications"),
+      position: select("bottom-right", [
+        ["top-left", "Top left"],
+        ["top-right", "Top right"],
+        ["bottom-left", "Bottom left"],
+        ["bottom-right", "Bottom right"],
+      ]),
+    };
+  if (component === "Toast")
+    return {
+      title: text("Saved"),
+      status: select("success", [
+        ["info", "Info"],
+        ["success", "Success"],
+        ["warning", "Warning"],
+        ["error", "Error"],
+      ]),
+      duration: { kind: "number", value: "0" },
+    };
+  if (component === "Toolbar")
+    return {
+      label: text("Document commands"),
+      orientation: select("horizontal", [
+        ["horizontal", "Horizontal"],
+        ["vertical", "Vertical"],
+      ]),
+      dock: select("", [
+        ["", "None"],
+        ["top", "Top"],
+        ["right", "Right"],
+        ["bottom", "Bottom"],
+        ["left", "Left"],
+      ]),
+      overflow: toggle(page.id === "toolbar-overflow"),
+      reorderable: toggle(page.id === "basic-toolbar"),
+    };
+  if (component === "Breadcrumb") return { label: text("Project location") };
+  if (component === "BreadcrumbItem")
+    return { href: text("#workspace"), current: toggle(), disabled: toggle() };
+  if (component === "StatusBar")
+    return {
+      label: text("Status"),
+      status: select("ready", [
+        ["ready", "Ready"],
+        ["busy", "Busy"],
+        ["success", "Success"],
+        ["warning", "Warning"],
+        ["error", "Error"],
+      ]),
+    };
+  if (component === "CheckMenuItem")
+    return { checked: toggle(true), disabled: toggle() };
+  if (component === "RadioMenuItem")
+    return { group: text("density"), checked: toggle(), disabled: toggle() };
+  if (component === "Submenu")
+    return { label: text("Zoom"), disabled: toggle() };
   if (component === "Tree")
     return {
       label: text(

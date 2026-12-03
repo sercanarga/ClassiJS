@@ -9,6 +9,7 @@ import GithubStar from "@docs/components/GithubStar.astro";
 import Button from "@classijs/astro/Button.astro";
 import DocumentHead from "@docs/components/DocumentHead.astro";
 import { sitePath } from "@docs/lib/site-path.js";
+import { ClientRouter } from "astro:transitions";
 const {
   current = "overview",
   title = "Overview",
@@ -23,9 +24,14 @@ const {
 <html lang="en">
   <head>
     <DocumentHead title={title} description={description} />
+    <ClientRouter fallback="swap" />
   </head>
   <body>
-    <Toolbar class="gallery-header" label="ClassiJS">
+    <Toolbar
+      class="gallery-header"
+      label="ClassiJS"
+      transition:persist="gallery-header"
+    >
       <Button
         class="gallery-nav-toggle"
         aria-label="Open navigation"
@@ -49,8 +55,8 @@ const {
       <GithubStar />
     </Toolbar>
     <div class="gallery-layout">
-      <Sidebar current={current} />
-      <Splitter />
+      <Sidebar current={current} transition:persist="gallery-navigation" />
+      <Splitter transition:persist="gallery-splitter" />
       <Panel title={panelTitle} class="gallery-main">
         <main class:list={["gallery-content", contentClass]} id="main-content">
           <slot />

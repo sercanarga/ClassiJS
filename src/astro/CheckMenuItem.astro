@@ -1,0 +1,18 @@
+---
+import MenuItem from "./MenuItem.astro";
+interface Props {
+  checked?: boolean;
+  disabled?: boolean;
+}
+const { checked = false, disabled = false, ...attributes } = Astro.props;
+---
+
+<MenuItem checked={checked} disabled={disabled} {...attributes}>
+  <slot />
+  <Fragment slot="icon">
+    <slot name="icon" />
+  </Fragment>
+  <Fragment slot="shortcut">
+    <slot name="shortcut" />
+  </Fragment>
+</MenuItem>

@@ -66,6 +66,34 @@ export function createTreeSearch(root) {
       .forEach((selected) => selected.removeAttribute("data-cj-selected"));
     row.setAttribute("data-cj-selected", "");
   };
+  const syncCurrent = (href = root.ownerDocument.defaultView.location.href) => {
+    const current = new URL(href, root.ownerDocument.baseURI);
+    const normalizePath = (path) =>
+      path === "/" ? path : path.replace(/\/+$/, "");
+    let activeLink = null;
+
+    root
+      .querySelectorAll("[data-cj-tree-row][data-cj-selected]")
+      .forEach((row) => row.removeAttribute("data-cj-selected"));
+    root.querySelectorAll("a[href]").forEach((link) => {
+      const target = new URL(link.href, root.ownerDocument.baseURI);
+      const active =
+        target.origin === current.origin &&
+        normalizePath(target.pathname) === normalizePath(current.pathname) &&
+        target.search === current.search &&
+        target.hash === current.hash;
+      if (active) {
+        link.setAttribute("aria-current", "page");
+        activeLink ??= link;
+        link
+          .closest("[data-cj-tree-row]")
+          ?.setAttribute("data-cj-selected", "");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+    return activeLink;
+  };
 
   function filterGroup(group, term, parentMatches = false) {
     const summary = rowFor(group);
@@ -158,7 +186,7 @@ export function createTreeSearch(root) {
         clearTimeout(navigationTimer);
         navigationTimer = setTimeout(() => {
           if (link.href !== root.ownerDocument.defaultView.location.href)
-            root.ownerDocument.defaultView.location.assign(link.href);
+            link.click();
         }, 240);
       },
       { signal: abort.signal },
@@ -219,6 +247,7 @@ export function createTreeSearch(root) {
   );
   const instance = {
     refresh,
+    syncCurrent,
     destroy() {
       clearTimeout(navigationTimer);
       abort.abort();
@@ -227,6 +256,7 @@ export function createTreeSearch(root) {
   };
   searchInstances.set(root, instance);
   refresh();
+  syncCurrent();
   return instance;
 }
 

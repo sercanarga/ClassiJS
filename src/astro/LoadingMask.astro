@@ -1,0 +1,31 @@
+---
+interface Props {
+  visible?: boolean;
+  text?: string;
+  class?: string;
+}
+const {
+  visible = false,
+  text = "Loading...",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  class:list={["cj-mask-container", className]}
+  aria-busy={visible ? "true" : "false"}
+  {...attributes}
+>
+  <slot />
+  <div class="cj-loading-mask" hidden={!visible} data-loading-mask>
+    <div class="cj-loading-mask__message" role="status" aria-live="polite">
+      <div class="cj-loading-mask__inner">
+        <div class="cj-loading-mask__content">
+          <span class="cj-loading-mask__spinner" aria-hidden="true"></span>
+          <span>{text}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

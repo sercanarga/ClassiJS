@@ -19,6 +19,17 @@ import {
   initColorSelectors,
   initColorFields,
   initTrees,
+  createToolbar,
+  initToolbars,
+  createTooltip,
+  initTooltips,
+  createPopover,
+  initPopovers,
+  createWindow,
+  initWindows,
+  createToast,
+  showToast,
+  initToasts,
 } from "classijs/core";
 import type { TreeNodeData } from "classijs";
 
@@ -52,4 +63,15 @@ createColorField(root)?.setValue("#3366FF");
 initColorPickers(root)();
 initColorSelectors(root)();
 initColorFields(root)();
+createToolbar(root)?.refresh();
+initToolbars(root)();
+createTooltip(root)?.show();
+initTooltips(root)();
+createPopover(root)?.open();
+initPopovers(root)();
+createWindow(root)?.open();
+initWindows(root)();
+createToast(root)?.refresh();
+showToast({ title: "Saved", status: "success", duration: 0 });
+initToasts(root)();
 cleanup();

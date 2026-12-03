@@ -124,6 +124,79 @@ assert.equal(
   2,
 );
 assert.equal(
+  document.querySelector("#fixture-toolbar")?.getAttribute("role"),
+  "toolbar",
+);
+assert.ok(document.querySelector("#fixture-toolbar [data-toolbar-items]"));
+assert.ok(
+  document.querySelector(
+    '#fixture-toolbar [role="menuitemcheckbox"][aria-checked="true"]',
+  ),
+);
+assert.equal(
+  document.querySelectorAll(
+    '#fixture-toolbar [role="menuitemradio"][data-menu-group="density"]',
+  ).length,
+  2,
+);
+assert.equal(
+  document
+    .querySelector("#fixture-breadcrumb [aria-current=page]")
+    ?.textContent.trim(),
+  "Form",
+);
+assert.equal(
+  document
+    .querySelector("#fixture-status")
+    ?.classList.contains("cj-status-bar--success"),
+  true,
+);
+assert.equal(
+  document.querySelector("[data-cj-tooltip] [role=tooltip]")?.hidden,
+  false,
+);
+assert.equal(
+  document
+    .querySelector("#fixture-tooltip-button")
+    ?.closest("[data-tooltip-target]")
+    ?.getAttribute("aria-describedby")
+    ?.startsWith("cj-tooltip-"),
+  true,
+);
+assert.equal(
+  document
+    .querySelector("[data-cj-popover] [data-popover-surface]")
+    ?.getAttribute("aria-label"),
+  "Fixture popover",
+);
+assert.equal(
+  document.querySelector("[data-loading-mask]")?.textContent.trim(),
+  "Loading fixture",
+);
+assert.equal(
+  document.querySelector("#fixture-progress")?.getAttribute("aria-valuenow"),
+  "60",
+);
+assert.equal(
+  document.querySelector("#fixture-progress .cj-progress__text")?.textContent,
+  "60%",
+);
+assert.equal(
+  document.querySelector("#fixture-window")?.getAttribute("data-draggable"),
+  "",
+);
+assert.equal(
+  document.querySelectorAll("#fixture-message [data-cj-window-close]").length,
+  3,
+);
+assert.equal(
+  document
+    .querySelector(".cj-toast-region--bottom-right .cj-toast")
+    ?.textContent.replace(/\s+/g, " ")
+    .trim(),
+  "Saved Done",
+);
+assert.equal(
   document
     .querySelector("#fixture-tools-panel .cj-panel-tool--save")
     ?.getAttribute("aria-label"),

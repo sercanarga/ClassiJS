@@ -6,6 +6,8 @@ import panelSource from "@classijs/styles/_panel.scss?raw";
 import pickerSource from "@classijs/styles/_picker.scss?raw";
 import thumbnailSource from "@classijs/styles/_thumbnail.scss?raw";
 import treeSource from "@classijs/styles/_tree.scss?raw";
+import toolbarSource from "@classijs/styles/_toolbar.scss?raw";
+import overlaySource from "@classijs/styles/_overlay.scss?raw";
 
 const styles = {
   button: {
@@ -127,6 +129,31 @@ const styles = {
       ["Hover", "--cj-tree-hover-background", "#efefef"],
       ["Selected", "--cj-tree-selected-background", "#dfe8f6"],
       ["Selected border", "--cj-tree-selected-border-color", "#8aaad0"],
+    ],
+  },
+  toolbar: {
+    title: "Toolbar styles",
+    filename: "_toolbar.scss / _button.scss",
+    source: `${toolbarSource}\n${buttonSource}`,
+    tokens: [
+      ["Background", "--cj-toolbar-background", "#d3e1f1"],
+      ["Border", "--cj-toolbar-border-color", "#99bce8"],
+      ["Menu background", "--cj-menu-background", "#f0f0f0"],
+      ["Menu border", "--cj-menu-border-color", "#99bce8"],
+    ],
+  },
+  overlay: {
+    title: "Overlay styles",
+    filename: "_overlay.scss",
+    source: overlaySource,
+    tokens: [
+      ["Surface", "--cj-overlay-background", "#e9f2ff"],
+      ["Text", "--cj-overlay-color", "#333333"],
+      ["Border", "--cj-overlay-border-color", "#8eaace"],
+      ["Progress background", "--cj-progress-background", "#e0edfc"],
+      ["Progress border", "--cj-progress-border-color", "#6593cf"],
+      ["Window background", "--cj-window-background", "#dfe9f6"],
+      ["Window border", "--cj-window-border-color", "#99bce8"],
     ],
   },
   colorPicker: {

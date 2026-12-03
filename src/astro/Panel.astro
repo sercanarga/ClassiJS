@@ -18,6 +18,7 @@ const {
   collapsed = false,
   framed = false,
   headerPosition = "top",
+  ...attributes
 } = Astro.props;
 const Root = collapsible ? "details" : "section";
 const Header = collapsible ? "summary" : "header";
@@ -27,6 +28,7 @@ const hasTools = Astro.slots.has("tools");
 ---
 
 <Root
+  {...attributes}
   class:list={[
     "cj-panel",
     collapsible && "cj-panel--collapsible",
