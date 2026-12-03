@@ -1,0 +1,65 @@
+---
+interface Props {
+  label?: string;
+  name?: string;
+  values?: string[];
+  minSelections?: number;
+  maxSelections?: number;
+  required?: boolean;
+  disabled?: boolean;
+  reorderable?: boolean;
+  height?: number;
+  class?: string;
+  id?: string;
+}
+const {
+  label,
+  name,
+  values = [],
+  minSelections = 0,
+  maxSelections,
+  required = false,
+  disabled = false,
+  reorderable = false,
+  height = 100,
+  class: className = "",
+  id = `cj-multi-select-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+---
+
+<div class:list={["cj-field", "cj-multi-select-field", className]}>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <div
+    class="cj-multi-select"
+    data-cj-multi-select
+    data-cj-values={JSON.stringify(values)}
+    data-cj-min-selections={
+      required ? Math.max(1, minSelections) : minSelections
+    }
+    data-cj-max-selections={maxSelections}
+    data-cj-reorderable={reorderable ? "true" : "false"}
+    style={`--cj-multi-select-height: ${Math.max(44, height)}px`}
+  >
+    <select
+      id={id}
+      class="cj-multi-select__native"
+      name={name}
+      multiple
+      required={required}
+      disabled={disabled}
+      {...attributes}
+    >
+      <slot />
+    </select>
+  </div>
+</div>
+<script>
+  import { initMultiSelects } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initMultiSelects);
+</script>

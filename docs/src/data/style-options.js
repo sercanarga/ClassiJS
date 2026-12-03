@@ -178,6 +178,32 @@ const styles = {
 };
 /** @param {{ id: string, kind: keyof typeof styles }} page */
 export function styleOptions(page) {
+  if (
+    [
+      "multi-select",
+      "slider-field",
+      "rating-field",
+      "form-validation",
+      "repeatable-fields",
+      "upload-progress",
+      "form-examples",
+    ].includes(page.id)
+  )
+    return {
+      title: "Advanced form styles",
+      filename: "_forms.scss",
+      source: formSource,
+      tokens: [
+        ...styles.field.tokens,
+        [
+          "Selected list item",
+          "--cj-multi-select-selected-background",
+          "#cbdaf0",
+        ],
+        ["Rating", "--cj-rating-selected-color", "#f5b400"],
+        ["Rating hover", "--cj-rating-hover-color", "#f28b00"],
+      ],
+    };
   if (page.id === "date-month-picker") return styles.picker;
   if (page.id === "forms-fieldsets")
     return {

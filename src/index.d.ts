@@ -91,6 +91,60 @@ export declare function createTagField(
   root: HTMLElement,
 ): TagFieldController | undefined;
 export declare function initTagFields(root?: ParentNode): () => void;
+export interface MultiSelectController {
+  values(): string[];
+  setValues(values: string | string[], options?: { notify?: boolean }): void;
+  clear(): void;
+  validate(): boolean;
+  destroy(): void;
+}
+export declare function createMultiSelect(
+  root: HTMLElement,
+): MultiSelectController | null;
+export declare function initMultiSelects(root?: ParentNode): () => void;
+export interface SliderController {
+  value(): number;
+  setValue(value: number, options?: { notify?: boolean }): void;
+  destroy(): void;
+}
+export declare function createSlider(
+  root: HTMLElement,
+): SliderController | null;
+export declare function initSliders(root?: ParentNode): () => void;
+export interface RatingController extends SliderController {}
+export declare function createRating(
+  root: HTMLElement,
+): RatingController | null;
+export declare function initRatings(root?: ParentNode): () => void;
+export interface RepeatableFieldController {
+  values(): string[];
+  add(value?: string): boolean;
+  remove(index: number): boolean;
+  destroy(): void;
+}
+export declare function createRepeatableField(
+  root: HTMLElement,
+): RepeatableFieldController | null;
+export declare function initRepeatableFields(root?: ParentNode): () => void;
+export interface UploadFieldController {
+  progress(): number;
+  setProgress(value: number, options?: { notify?: boolean }): void;
+  reset(): void;
+  destroy(): void;
+}
+export declare function createUploadField(
+  root: HTMLElement,
+): UploadFieldController | null;
+export declare function initUploadFields(root?: ParentNode): () => void;
+export interface ValidationSummaryController {
+  validate(): boolean;
+  setForm(id: string): boolean;
+  destroy(): void;
+}
+export declare function createValidationSummary(
+  root: HTMLElement,
+): ValidationSummaryController | null;
+export declare function initValidationSummaries(root?: ParentNode): () => void;
 export declare function createNumberField(
   root: HTMLElement,
 ): { destroy(): void } | undefined;

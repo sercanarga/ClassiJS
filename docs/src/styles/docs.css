@@ -613,6 +613,25 @@ body {
   max-width: 100%;
   gap: 5px;
 }
+.advanced-form-demo,
+.advanced-form-panel {
+  width: min(100%, 500px);
+}
+.advanced-form-panel > .cj-panel__body {
+  padding: 10px;
+}
+.advanced-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 8px;
+}
+@media (max-width: 520px) {
+  .advanced-form-demo,
+  .advanced-form-panel {
+    width: 100%;
+  }
+}
 .tag-field-examples > .cj-field {
   gap: 5px;
 }

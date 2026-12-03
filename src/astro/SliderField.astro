@@ -1,0 +1,65 @@
+---
+interface Props {
+  label?: string;
+  name?: string;
+  value?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  disabled?: boolean;
+  showValue?: boolean;
+  class?: string;
+  id?: string;
+}
+const {
+  label,
+  name,
+  value = 0,
+  min = 0,
+  max = 100,
+  step = 1,
+  disabled = false,
+  showValue = false,
+  class: className = "",
+  id = `cj-slider-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+const bounded = Math.min(max, Math.max(min, value));
+const percent = max === min ? 0 : ((bounded - min) / (max - min)) * 100;
+---
+
+<div class:list={["cj-field", "cj-slider-field", className]}>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <span
+    class="cj-slider"
+    data-cj-slider
+    style={`--cj-slider-value: ${percent}%`}
+  >
+    <input
+      id={id}
+      class="cj-slider__input"
+      type="range"
+      name={name}
+      value={bounded}
+      min={min}
+      max={max}
+      step={step}
+      disabled={disabled}
+      {...attributes}
+    />
+    {showValue && (
+      <output class="cj-slider__value" for={id}>
+        {bounded}
+      </output>
+    )}
+  </span>
+</div>
+<script>
+  import { initSliders } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initSliders);
+</script>

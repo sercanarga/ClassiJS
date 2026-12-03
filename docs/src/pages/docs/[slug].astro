@@ -13,6 +13,7 @@ import FormDemo from "@docs/components/FormDemo.astro";
 import FieldGroupDemo from "@docs/components/FieldGroupDemo.astro";
 import ComboBoxDemo from "@docs/components/ComboBoxDemo.astro";
 import TagFieldDemo from "@docs/components/TagFieldDemo.astro";
+import AdvancedFormDemo from "@docs/components/AdvancedFormDemo.astro";
 import PickerDemo from "@docs/components/PickerDemo.astro";
 import PanelDemo from "@docs/components/PanelDemo.astro";
 import CategoryPage from "@docs/components/CategoryPage.astro";
@@ -38,6 +39,7 @@ import {
   treeExampleCode,
   toolbarExampleCode,
   overlayExampleCode,
+  advancedFormExampleCode,
 } from "@docs/data/snippets.js";
 import { tabExampleCode } from "@docs/data/tab-examples.js";
 
@@ -73,6 +75,7 @@ const isForm = page.id === "forms-fieldsets";
 const isFieldGroup = page.id === "field-groups";
 const isComboBox = page.id === "combo-box";
 const isTagField = page.id === "tag-field";
+const isAdvancedForm = page.kind === "advanced-form";
 const category = page.category;
 const guideDescriptions = {
   overview:
@@ -90,33 +93,35 @@ const description =
   `${page.label} documentation and examples for ClassiJS.`;
 const code = isTab
   ? tabExampleCode(page.id)
-  : isOverlay
-    ? overlayExampleCode(page.id)
-    : isToolbar
-      ? toolbarExampleCode(page.id)
-      : isPanel
-        ? panelExampleCode(page.id)
-        : isTree
-          ? treeExampleCode(page.id)
-          : isCode
-            ? codeBlockExample(page.id)
-            : isCheckbox
-              ? checkboxExampleCode
-              : isRadio
-                ? radioExampleCode
-                : isField
-                  ? fieldExampleCode(page.id)
-                  : isForm
-                    ? formExampleCode
-                    : isFieldGroup
-                      ? fieldGroupExampleCode
-                      : isComboBox
-                        ? comboBoxExampleCode
-                        : isTagField
-                          ? tagFieldExampleCode
-                          : isThumbnail
-                            ? thumbnailExampleCode
-                            : buttonExampleCode(page.id);
+  : isAdvancedForm
+    ? advancedFormExampleCode(page.id)
+    : isOverlay
+      ? overlayExampleCode(page.id)
+      : isToolbar
+        ? toolbarExampleCode(page.id)
+        : isPanel
+          ? panelExampleCode(page.id)
+          : isTree
+            ? treeExampleCode(page.id)
+            : isCode
+              ? codeBlockExample(page.id)
+              : isCheckbox
+                ? checkboxExampleCode
+                : isRadio
+                  ? radioExampleCode
+                  : isField
+                    ? fieldExampleCode(page.id)
+                    : isForm
+                      ? formExampleCode
+                      : isFieldGroup
+                        ? fieldGroupExampleCode
+                        : isComboBox
+                          ? comboBoxExampleCode
+                          : isTagField
+                            ? tagFieldExampleCode
+                            : isThumbnail
+                              ? thumbnailExampleCode
+                              : buttonExampleCode(page.id);
 ---
 
 <DocsLayout
@@ -177,6 +182,8 @@ const code = isTab
           <ComboBoxDemo />
         ) : isTagField ? (
           <TagFieldDemo />
+        ) : isAdvancedForm ? (
+          <AdvancedFormDemo page={page.id} />
         ) : isThumbnail ? (
           <ThumbnailViewDemo />
         ) : (

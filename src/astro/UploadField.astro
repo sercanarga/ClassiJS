@@ -1,0 +1,82 @@
+---
+interface Props {
+  label?: string;
+  name?: string;
+  buttonLabel?: string;
+  emptyText?: string;
+  progress?: number;
+  disabled?: boolean;
+  accept?: string;
+  multiple?: boolean;
+  required?: boolean;
+  class?: string;
+  id?: string;
+}
+const {
+  label,
+  name,
+  buttonLabel = "Browse",
+  emptyText = "Select a file",
+  progress = 0,
+  disabled = false,
+  class: className = "",
+  id = `cj-upload-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  class:list={["cj-field", "cj-upload-field", className]}
+  data-cj-upload
+  data-cj-progress={progress}
+  data-cj-empty-text={emptyText}
+>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <span class="cj-upload-field__body">
+    <span class="cj-file-field__control">
+      <span class="cj-file-field__name" data-upload-name>
+        {emptyText}
+      </span>
+      <label
+        class:list={[
+          "cj-button",
+          "cj-button--small",
+          "cj-file-field__button",
+          disabled && "cj-button--disabled",
+        ]}
+        aria-disabled={disabled ? "true" : undefined}
+      >
+        <span class="cj-button__content">{buttonLabel}</span>
+        <input
+          id={id}
+          class="cj-file-field__input"
+          type="file"
+          name={name}
+          disabled={disabled}
+          {...attributes}
+        />
+      </label>
+    </span>
+    <span
+      class="cj-upload-field__progress"
+      role="progressbar"
+      aria-label="Upload progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow={progress}
+      style={`--cj-progress-value: ${progress}%`}
+    >
+      <span class="cj-upload-field__bar"></span>
+      <span class="cj-upload-field__text">{progress}%</span>
+    </span>
+  </span>
+</div>
+<script>
+  import { initUploadFields } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initUploadFields);
+</script>

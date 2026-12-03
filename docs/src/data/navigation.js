@@ -360,6 +360,52 @@ export const groups = [
     ],
   },
   {
+    id: "advanced-forms",
+    href: sitePath("/docs/advanced-forms/"),
+    label: "Advanced Forms",
+    description:
+      "Build multi-value, rated, validated and repeatable form workflows.",
+    kind: "advanced-form",
+    icon: "field",
+    items: [
+      item(
+        "multi-select",
+        "Multi-select",
+        "Select, validate and reorder multiple values in a list.",
+      ),
+      item(
+        "slider-field",
+        "Slider Field",
+        "Choose numeric values with keyboard and pointer input.",
+      ),
+      item(
+        "rating-field",
+        "Rating Field",
+        "Set an accessible rating with pointer or keyboard controls.",
+      ),
+      item(
+        "form-validation",
+        "Form Validation",
+        "Combine native constraints with a linked validation summary.",
+      ),
+      item(
+        "repeatable-fields",
+        "Repeatable Fields",
+        "Add and remove repeated form values without manual DOM code.",
+      ),
+      item(
+        "upload-progress",
+        "Upload Progress",
+        "Pair file selection with externally controlled progress.",
+      ),
+      item(
+        "form-examples",
+        "Form Examples",
+        "Compose complete forms from ClassiJS components.",
+      ),
+    ],
+  },
+  {
     id: "code-blocks",
     href: sitePath("/docs/code-blocks/"),
     label: "Code Block",

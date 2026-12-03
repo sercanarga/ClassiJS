@@ -14,37 +14,25 @@ const availableComponents = [
   "Thumbnail views",
   "Code blocks",
   "Toolbars and feedback",
+  "Advanced forms",
 ];
 
 const nextGroup = {
-  id: "form-composition",
-  title: "Advanced forms",
+  id: "layouts",
+  title: "Layouts",
   items: [
-    "Multi-select",
-    "Slider",
-    "Rating",
-    "Validation",
-    "Repeatable fields",
-    "Upload progress",
-    "Form examples",
+    "Stack and card layout",
+    "Accordion",
+    "Center and fit containers",
+    "Horizontal and vertical box layouts",
+    "Responsive column layout",
+    "Border layout with collapsible regions",
+    "Table-style layout",
+    "Resizable regions and splitters",
   ],
 };
 
 const plannedGroups = [
-  {
-    id: "layouts",
-    title: "Layouts",
-    items: [
-      "Stack and card layout",
-      "Accordion",
-      "Center and fit containers",
-      "Horizontal and vertical box layouts",
-      "Responsive column layout",
-      "Border layout with collapsible regions",
-      "Table-style layout",
-      "Resizable regions and splitters",
-    ],
-  },
   {
     id: "data-views",
     title: "Data views",

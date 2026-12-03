@@ -1,0 +1,30 @@
+---
+interface Props {
+  for: string;
+  title?: string;
+  class?: string;
+}
+const {
+  for: formId,
+  title = "Check the highlighted fields",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<section
+  class:list={["cj-validation-summary", className]}
+  data-cj-validation-summary
+  data-cj-form={formId}
+  role="alert"
+  hidden
+  {...attributes}
+>
+  <strong>{title}</strong>
+  <ul data-validation-errors></ul>
+</section>
+<script>
+  import { initValidationSummaries } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initValidationSummaries);
+</script>

@@ -393,6 +393,64 @@ import 'classijs/styles.css';
   </Toast>
 </ToastRegion>`;
 }
+export function advancedFormExampleCode(page) {
+  if (page === "multi-select")
+    return `---
+import { MultiSelect, MultiSelectOption } from 'classijs';
+import 'classijs/styles.css';
+---
+<MultiSelect label="Numbers" name="numbers" values={['3', '4']} minSelections={1} reorderable>
+  <MultiSelectOption value="1">One</MultiSelectOption>
+  <MultiSelectOption value="2">Two</MultiSelectOption>
+  <MultiSelectOption value="3">Three</MultiSelectOption>
+  <MultiSelectOption value="4">Four</MultiSelectOption>
+</MultiSelect>`;
+  if (page === "slider-field")
+    return `---
+import { SliderField } from 'classijs';
+import 'classijs/styles.css';
+---
+<SliderField label="Volume" name="volume" value={50} min={0} max={100} showValue />`;
+  if (page === "rating-field")
+    return `---
+import { RatingField } from 'classijs';
+import 'classijs/styles.css';
+---
+<RatingField label="Rating" name="rating" value={3} max={5} />`;
+  if (page === "repeatable-fields")
+    return `---
+import { RepeatableField } from 'classijs';
+import 'classijs/styles.css';
+---
+<RepeatableField label="Send to" name="recipients" values={['']} type="email" min={1} max={6} />`;
+  if (page === "upload-progress")
+    return `---
+import { UploadField } from 'classijs';
+import 'classijs/styles.css';
+---
+<UploadField label="Photo" name="photo" accept="image/*" />`;
+  if (page === "form-validation")
+    return `---
+import { TextField, ValidationSummary } from 'classijs';
+import 'classijs/styles.css';
+---
+<form id="account-form" class="cj-form" novalidate>
+  <ValidationSummary for="account-form" />
+  <TextField label="Email" name="email" type="email" required />
+  <button type="submit">Save</button>
+</form>`;
+  return `---
+import { Button, Fieldset, TextField } from 'classijs';
+import 'classijs/styles.css';
+---
+<form class="cj-form">
+  <Fieldset legend="Account">
+    <TextField label="Email" name="email" type="email" required />
+    <TextField label="Password" name="password" type="password" required />
+  </Fieldset>
+  <Button type="submit">Create account</Button>
+</form>`;
+}
 export const astroExample = `---
 import { Button, Tabs, Tab, TabPanel } from 'classijs';
 import 'classijs/styles.css';

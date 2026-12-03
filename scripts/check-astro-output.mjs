@@ -47,6 +47,29 @@ assert.deepEqual(
   ),
   ["ca", "co"],
 );
+assert.deepEqual(
+  [...document.querySelectorAll("#fixture-multi-select option:checked")].map(
+    (option) => option.value,
+  ),
+  ["one", "three"],
+);
+assert.equal(document.querySelector("#fixture-slider")?.value, "45");
+assert.equal(
+  document.querySelector("[data-cj-rating] [data-rating-value]")?.value,
+  "3",
+);
+assert.equal(
+  document.querySelector("[data-cj-repeatable]")?.dataset.cjName,
+  "recipients",
+);
+assert.equal(
+  document.querySelector("[data-cj-upload]")?.dataset.cjProgress,
+  "25",
+);
+assert.equal(
+  document.querySelector("[data-cj-validation-summary]")?.dataset.cjForm,
+  "fixture-responsive-form",
+);
 const decorativeIcon = document.getElementById("fixture-decorative-icon");
 assert.equal(decorativeIcon.getAttribute("viewBox"), "0 0 16 16");
 assert.equal(decorativeIcon.getAttribute("width"), "20");

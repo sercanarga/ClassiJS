@@ -1,0 +1,53 @@
+---
+interface Props {
+  label?: string;
+  name: string;
+  values?: string[];
+  placeholder?: string;
+  type?: string;
+  min?: number;
+  max?: number;
+  disabled?: boolean;
+  class?: string;
+  id?: string;
+}
+const {
+  label,
+  name,
+  values = [""],
+  placeholder = "",
+  type = "text",
+  min = 1,
+  max,
+  disabled = false,
+  class: className = "",
+  id = `cj-repeatable-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+---
+
+<div class:list={["cj-field", "cj-repeatable-field", className]}>
+  {label && (
+    <span class="cj-field__label" id={`${id}-label`}>
+      {label}
+    </span>
+  )}
+  <div
+    class="cj-repeatable"
+    data-cj-repeatable
+    data-cj-name={name}
+    data-cj-values={JSON.stringify(values)}
+    data-cj-placeholder={placeholder}
+    data-cj-type={type}
+    data-cj-min={min}
+    data-cj-max={max}
+    data-cj-disabled={disabled ? "true" : "false"}
+    aria-labelledby={label ? `${id}-label` : undefined}
+    {...attributes}
+  ></div>
+</div>
+<script>
+  import { initRepeatableFields } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initRepeatableFields);
+</script>

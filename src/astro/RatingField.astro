@@ -1,0 +1,80 @@
+---
+interface Props {
+  label?: string;
+  name?: string;
+  value?: number;
+  max?: number;
+  disabled?: boolean;
+  allowClear?: boolean;
+  class?: string;
+  id?: string;
+}
+const {
+  label,
+  name,
+  value = 0,
+  max = 5,
+  disabled = false,
+  allowClear = true,
+  class: className = "",
+  id = `cj-rating-${crypto.randomUUID()}`,
+  ...attributes
+} = Astro.props;
+const count = Math.max(1, Math.floor(max));
+---
+
+<div class:list={["cj-field", "cj-rating-field", className]}>
+  {label && (
+    <span class="cj-field__label" id={`${id}-label`}>
+      {label}
+    </span>
+  )}
+  <span
+    class="cj-rating"
+    data-cj-rating
+    data-cj-value={value}
+    data-cj-max={count}
+    data-cj-allow-clear={allowClear ? "true" : "false"}
+    aria-labelledby={label ? `${id}-label` : undefined}
+    {...attributes}
+  >
+    <input type="hidden" name={name} value={value} data-rating-value />
+    <span
+      class="cj-rating__items"
+      role="radiogroup"
+      aria-disabled={disabled ? "true" : undefined}
+      data-rating-glyphs={"☆".repeat(count)}
+      data-rating-selected-glyphs={"★".repeat(count)}
+      style={`width: ${count * 15}px; --cj-rating-percent: ${(Math.min(count, Math.max(0, value)) / count) * 100}%`}
+    >
+      <span class="cj-rating__base" aria-hidden="true">
+        {"☆".repeat(count)}
+      </span>
+      <span
+        class="cj-rating__value"
+        aria-hidden="true"
+        style={`width: ${(Math.min(count, Math.max(0, value)) / count) * 100}%`}
+      >
+        {"★".repeat(count)}
+      </span>
+      {Array.from({ length: count }, (_, index) => (
+        <button
+          class="cj-rating__item"
+          type="button"
+          role="radio"
+          aria-checked={index + 1 === value ? "true" : "false"}
+          aria-label={`${index + 1} of ${count}`}
+          data-rating={index + 1}
+          disabled={disabled}
+        >
+          {index + 1 <= value ? "★" : "☆"}
+        </button>
+      ))}
+    </span>
+  </span>
+</div>
+<script>
+  import { initRatings } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initRatings);
+</script>

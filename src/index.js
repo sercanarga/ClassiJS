@@ -5,6 +5,18 @@ export { createSplitter } from "./splitter.js";
 export { createSelectField, initSelectFields } from "./select-field.js";
 export { createComboBox, initComboBoxes } from "./combo-box.js";
 export { createTagField, initTagFields } from "./tag-field.js";
+export { createMultiSelect, initMultiSelects } from "./multi-select.js";
+export { createSlider, initSliders } from "./slider.js";
+export { createRating, initRatings } from "./rating.js";
+export {
+  createRepeatableField,
+  initRepeatableFields,
+} from "./repeatable-field.js";
+export { createUploadField, initUploadFields } from "./upload-field.js";
+export {
+  createValidationSummary,
+  initValidationSummaries,
+} from "./validation-summary.js";
 export { createNumberField, initNumberFields } from "./number-field.js";
 export { createFileField, initFileFields } from "./file-field.js";
 export { createFieldset, initFieldsets } from "./fieldset.js";

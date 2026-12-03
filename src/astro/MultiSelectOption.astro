@@ -1,0 +1,17 @@
+---
+interface Props {
+  value: string;
+  selected?: boolean;
+  disabled?: boolean;
+}
+const {
+  value,
+  selected = false,
+  disabled = false,
+  ...attributes
+} = Astro.props;
+---
+
+<option value={value} selected={selected} disabled={disabled} {...attributes}>
+  <slot />
+</option>

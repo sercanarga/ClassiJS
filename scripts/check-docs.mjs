@@ -102,7 +102,7 @@ assert.equal(
   ).length,
   4,
 );
-assert.match(workList.body.textContent, /Next: Advanced forms/);
+assert.match(workList.body.textContent, /Next: Layouts/);
 assert.match(workList.body.textContent, /Basic data grid/);
 assert.deepEqual(
   [...installation.querySelectorAll(".code-examples [role=tab]")].map((tab) =>

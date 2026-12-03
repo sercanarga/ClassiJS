@@ -25,6 +25,13 @@ import {
   ComboBoxOption,
   TagField,
   TagFieldOption,
+  MultiSelect,
+  MultiSelectOption,
+  SliderField,
+  RatingField,
+  RepeatableField,
+  UploadField,
+  ValidationSummary,
   Form,
   Icon,
   NumberField,
@@ -119,7 +126,49 @@ const fixtureIcon = {
         </TagFieldOption>
         <TagFieldOption value="ny">New York</TagFieldOption>
       </TagField>
+      <MultiSelect
+        id="fixture-multi-select"
+        label="Numbers:"
+        name="numbers"
+        values={["one", "three"]}
+        minSelections={1}
+        reorderable
+      >
+        <MultiSelectOption value="one" selected>
+          One
+        </MultiSelectOption>
+        <MultiSelectOption value="two">Two</MultiSelectOption>
+        <MultiSelectOption value="three" selected>
+          Three
+        </MultiSelectOption>
+      </MultiSelect>
+      <SliderField
+        id="fixture-slider"
+        label="Volume:"
+        name="volume"
+        value={45}
+        showValue
+      />
+      <RatingField
+        id="fixture-rating"
+        label="Rating:"
+        name="rating"
+        value={3}
+      />
+      <RepeatableField
+        id="fixture-repeatable"
+        label="Recipients:"
+        name="recipients"
+        values={["team@example.com"]}
+      />
+      <UploadField
+        id="fixture-upload"
+        label="Photo:"
+        name="photo"
+        progress={25}
+      />
     </Form>
+    <ValidationSummary for="fixture-responsive-form" title="Check fields" />
     <Button>Save</Button>
     <Icon
       id="fixture-decorative-icon"

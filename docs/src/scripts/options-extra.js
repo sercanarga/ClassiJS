@@ -236,8 +236,122 @@ export function createExtraOptions({
     )
       return true;
     const value = field.type === "checkbox" ? field.checked : field.value;
+    const setFieldLabel = (target) => {
+      const label = target
+        .closest(".cj-field")
+        ?.querySelector(".cj-field__label");
+      if (label) label.textContent = String(value);
+    };
     if (component === "CodeBlock") {
       code.update(option, value, field);
+      return true;
+    }
+    if (component === "MultiSelect") {
+      const target = preview.querySelector(
+        ".advanced-form-options-target [data-cj-multi-select], [data-cj-multi-select].advanced-form-options-target",
+      );
+      if (!target) return true;
+      if (option === "label") setFieldLabel(target);
+      else if (option === "name") target.querySelector("select").name = value;
+      else if (option === "height")
+        target.style.setProperty("--cj-multi-select-height", `${value}px`);
+      else
+        target.dispatchEvent(
+          new doc.defaultView.CustomEvent("cj-multi-select-options", {
+            detail: { [option]: value },
+          }),
+        );
+      return true;
+    }
+    if (component === "MultiSelectOption") {
+      const optionElement = preview.querySelector(
+        "[data-cj-multi-select] option",
+      );
+      if (!optionElement) return true;
+      if (option === "value") optionElement.value = value;
+      else optionElement[option] = Boolean(value);
+      optionElement
+        .closest("select")
+        .dispatchEvent(new doc.defaultView.Event("change"));
+      return true;
+    }
+    if (component === "SliderField") {
+      const target = preview.querySelector(
+        ".advanced-form-options-target [data-cj-slider], [data-cj-slider].advanced-form-options-target, [data-cj-slider]",
+      );
+      if (!target) return true;
+      const input = target.querySelector("input");
+      if (option === "label") setFieldLabel(target);
+      else if (option === "name") input.name = value;
+      else if (option === "showValue")
+        target.querySelector("output")?.toggleAttribute("hidden", !value);
+      else
+        target.dispatchEvent(
+          new doc.defaultView.CustomEvent("cj-slider-options", {
+            detail: { [option]: value },
+          }),
+        );
+      return true;
+    }
+    if (component === "RatingField") {
+      const target = preview.querySelector(
+        ".advanced-form-options-target [data-cj-rating], [data-cj-rating].advanced-form-options-target, [data-cj-rating]",
+      );
+      if (!target) return true;
+      if (option === "label") setFieldLabel(target);
+      else if (option === "name") target.querySelector("input").name = value;
+      else
+        target.dispatchEvent(
+          new doc.defaultView.CustomEvent("cj-rating-options", {
+            detail: { [option]: value },
+          }),
+        );
+      return true;
+    }
+    if (component === "RepeatableField") {
+      const target = preview.querySelector("[data-cj-repeatable]");
+      if (!target) return true;
+      if (option === "label") setFieldLabel(target);
+      else if (["name", "placeholder", "type"].includes(option)) {
+        target.dataset[`cj${option[0].toUpperCase()}${option.slice(1)}`] =
+          value;
+        target.dispatchEvent(
+          new doc.defaultView.CustomEvent("cj-repeatable-options", {
+            detail: {},
+          }),
+        );
+      } else
+        target.dispatchEvent(
+          new doc.defaultView.CustomEvent("cj-repeatable-options", {
+            detail: { [option]: value },
+          }),
+        );
+      return true;
+    }
+    if (component === "UploadField") {
+      const target = preview.querySelector("[data-cj-upload]");
+      if (!target) return true;
+      if (option === "label")
+        target.querySelector(".cj-field__label").textContent = value;
+      else if (option === "name") target.querySelector("input").name = value;
+      else if (option === "buttonLabel")
+        target.querySelector(".cj-button__content").textContent = value;
+      else
+        target.dispatchEvent(
+          new doc.defaultView.CustomEvent("cj-upload-options", {
+            detail: { [option]: value },
+          }),
+        );
+      return true;
+    }
+    if (component === "ValidationSummary") {
+      const target = preview.querySelector("[data-cj-validation-summary]");
+      if (!target) return true;
+      target.dispatchEvent(
+        new doc.defaultView.CustomEvent("cj-validation-summary-options", {
+          detail: { [option]: value },
+        }),
+      );
       return true;
     }
     if (component === "Toolbar") {

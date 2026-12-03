@@ -394,6 +394,130 @@ const statusBar = {
  * @returns {{ component: string, note?: string, options: string[][] }[]}
  */
 export function componentOptions(page) {
+  if (page === "multi-select")
+    return [
+      {
+        component: "MultiSelect",
+        note: "Place MultiSelectOption components in the default slot. Native repeated form values are preserved.",
+        options: [
+          ["label", "string", "None", "Displays the field label."],
+          ["name", "string", "None", "Names the submitted values."],
+          ["values", "string[]", "[]", "Selects initial values."],
+          ["minSelections", "number", "0", "Sets the minimum selection count."],
+          [
+            "maxSelections",
+            "number",
+            "None",
+            "Sets the maximum selection count.",
+          ],
+          [
+            "reorderable",
+            "boolean",
+            "false",
+            "Allows pointer and keyboard reordering.",
+          ],
+          ["required", "boolean", "false", "Requires at least one selection."],
+          ["disabled", "boolean", "false", "Disables the list."],
+          ["height", "number", "100", "Sets the list height in pixels."],
+        ],
+      },
+      {
+        component: "MultiSelectOption",
+        options: [
+          ["value", "string", "required", "Sets the submitted value."],
+          ["selected", "boolean", "false", "Selects the option initially."],
+          ["disabled", "boolean", "false", "Prevents selection."],
+        ],
+      },
+    ];
+  if (page === "slider-field")
+    return [
+      {
+        component: "SliderField",
+        options: [
+          ["label", "string", "None", "Displays the field label."],
+          ["name", "string", "None", "Names the submitted value."],
+          ["value", "number", "0", "Sets the current value."],
+          ["min", "number", "0", "Sets the minimum value."],
+          ["max", "number", "100", "Sets the maximum value."],
+          ["step", "number", "1", "Sets the keyboard and pointer increment."],
+          ["showValue", "boolean", "false", "Displays the current value."],
+          ["disabled", "boolean", "false", "Disables the slider."],
+        ],
+      },
+    ];
+  if (page === "rating-field")
+    return [
+      {
+        component: "RatingField",
+        options: [
+          ["label", "string", "None", "Displays the field label."],
+          ["name", "string", "None", "Names the submitted value."],
+          ["value", "number", "0", "Sets the selected rating."],
+          ["max", "number", "5", "Sets the rating scale."],
+          ["allowClear", "boolean", "true", "Clears a rating selected twice."],
+          ["disabled", "boolean", "false", "Disables rating controls."],
+        ],
+      },
+    ];
+  if (page === "repeatable-fields")
+    return [
+      {
+        component: "RepeatableField",
+        options: [
+          ["label", "string", "None", "Displays the field label."],
+          ["name", "string", "required", "Names every repeated input."],
+          ["values", "string[]", "['']", "Sets the current rows."],
+          ["placeholder", "string", "None", "Sets the input hint."],
+          ["type", "string", "text", "Sets the native input type."],
+          ["min", "number", "1", "Sets the minimum row count."],
+          ["max", "number", "None", "Sets the maximum row count."],
+          ["disabled", "boolean", "false", "Disables every row."],
+        ],
+      },
+    ];
+  if (page === "upload-progress")
+    return [
+      {
+        component: "UploadField",
+        options: [
+          ["label", "string", "None", "Displays the field label."],
+          ["name", "string", "None", "Names the uploaded file."],
+          ["buttonLabel", "string", "Browse", "Sets the picker button text."],
+          [
+            "emptyText",
+            "string",
+            "Select a file",
+            "Sets the empty field text.",
+          ],
+          [
+            "progress",
+            "number",
+            "0",
+            "Sets controlled progress from zero to one hundred.",
+          ],
+          ["accept", "string", "None", "Filters selectable file types."],
+          ["multiple", "boolean", "false", "Allows multiple files."],
+          ["required", "boolean", "false", "Requires a selected file."],
+          ["disabled", "boolean", "false", "Disables file selection."],
+        ],
+      },
+    ];
+  if (page === "form-validation")
+    return [
+      {
+        component: "ValidationSummary",
+        options: [
+          ["for", "string", "required", "Targets a form ID."],
+          [
+            "title",
+            "string",
+            "Check the highlighted fields",
+            "Sets the summary heading.",
+          ],
+        ],
+      },
+    ];
   if (page === "field-groups")
     return [
       {

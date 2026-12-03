@@ -10,6 +10,68 @@ const size = () =>
   ]);
 /** @returns {Record<string, {kind: 'boolean' | 'text' | 'select', value: string | boolean, choices?: string[][]}>} */
 function configuredOptions(page, component) {
+  if (component === "MultiSelect")
+    return {
+      label: text("Numbers:"),
+      name: text("numbers"),
+      values: text("3,4,6"),
+      minSelections: { kind: "number", value: "1" },
+      maxSelections: { kind: "number", value: "5" },
+      reorderable: toggle(true),
+      required: toggle(),
+      disabled: toggle(),
+      height: { kind: "number", value: "100" },
+    };
+  if (component === "MultiSelectOption")
+    return { value: text("1"), selected: toggle(), disabled: toggle() };
+  if (component === "SliderField")
+    return {
+      label: text("Sound Effects"),
+      name: text("effects"),
+      value: { kind: "number", value: "50" },
+      min: { kind: "number", value: "0" },
+      max: { kind: "number", value: "100" },
+      step: { kind: "number", value: "1" },
+      showValue: toggle(true),
+      disabled: toggle(),
+    };
+  if (component === "RatingField")
+    return {
+      label: text("Current rating"),
+      name: text("rating"),
+      value: { kind: "number", value: "3" },
+      max: { kind: "number", value: "5" },
+      allowClear: toggle(true),
+      disabled: toggle(),
+    };
+  if (component === "RepeatableField")
+    return {
+      label: text("Send to"),
+      name: text("recipients"),
+      values: text("test@example.com"),
+      placeholder: text("name@example.com"),
+      type: text("email"),
+      min: { kind: "number", value: "1" },
+      max: { kind: "number", value: "6" },
+      disabled: toggle(),
+    };
+  if (component === "UploadField")
+    return {
+      label: text("Photo"),
+      name: text("photo"),
+      buttonLabel: text("Browse"),
+      emptyText: text("Select a file"),
+      accept: text("image/*"),
+      multiple: toggle(),
+      required: toggle(),
+      progress: { kind: "number", value: "0" },
+      disabled: toggle(),
+    };
+  if (component === "ValidationSummary")
+    return {
+      for: text("advanced-validation-form"),
+      title: text("Check the highlighted fields"),
+    };
   if (component === "Tooltip")
     return {
       content: text(

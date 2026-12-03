@@ -7,6 +7,12 @@ import {
   createFileField,
   createComboBox,
   createTagField,
+  createMultiSelect,
+  createSlider,
+  createRating,
+  createRepeatableField,
+  createUploadField,
+  createValidationSummary,
   createFieldContainer,
   createChoiceGroup,
   createDatePicker,
@@ -64,6 +70,12 @@ createNumberField(root)?.destroy();
 createFileField(root)?.destroy();
 createComboBox(root)?.query("cal");
 createTagField(root)?.setValues(["ca", "co"]);
+createMultiSelect(root)?.setValues(["one", "two"]);
+createSlider(root)?.setValue(50);
+createRating(root)?.setValue(4);
+createRepeatableField(root)?.add("team@example.com");
+createUploadField(root)?.setProgress(75);
+createValidationSummary(root)?.setForm("account-form");
 createFieldContainer(root)?.setDisabled(false);
 createChoiceGroup(root)?.setValue(["express"]);
 createTemporalField(root)?.destroy();

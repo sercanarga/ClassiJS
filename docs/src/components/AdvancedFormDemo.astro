@@ -1,0 +1,218 @@
+---
+import {
+  Button,
+  Checkbox,
+  Fieldset,
+  MultiSelect,
+  MultiSelectOption,
+  Panel,
+  RatingField,
+  RepeatableField,
+  SliderField,
+  TextAreaField,
+  TextField,
+  UploadField,
+  ValidationSummary,
+} from "@classijs/astro-index.js";
+
+const { page } = Astro.props;
+const numbers = [
+  ["1", "One"],
+  ["2", "Two"],
+  ["3", "Three"],
+  ["4", "Four"],
+  ["5", "Five"],
+  ["6", "Six"],
+  ["7", "Seven"],
+  ["8", "Eight"],
+];
+---
+
+{page === "multi-select" && (
+  <form class="cj-form advanced-form-demo" style="--cj-form-label-width: 97px">
+    <MultiSelect
+      label="Numbers:"
+      name="numbers"
+      values={["3", "4", "6"]}
+      minSelections={1}
+      maxSelections={5}
+      reorderable
+      class="advanced-form-options-target"
+    >
+      {numbers.map(([value, label]) => (
+        <MultiSelectOption value={value}>{label}</MultiSelectOption>
+      ))}
+    </MultiSelect>
+  </form>
+)}
+
+{page === "slider-field" && (
+  <Panel
+    title="Sound Settings"
+    class="advanced-form-panel advanced-form-options-target"
+  >
+    <form class="cj-form" style="--cj-form-label-width: 125px">
+      <SliderField label="Sound Effects" name="effects" value={50} showValue />
+      <SliderField label="Ambient Sounds" name="ambient" value={80} showValue />
+      <SliderField
+        label="Interface Sounds"
+        name="interface"
+        value={25}
+        showValue
+      />
+      <SliderField
+        label="Space Sounds"
+        name="space"
+        value={40}
+        disabled
+        showValue
+      />
+    </form>
+  </Panel>
+)}
+
+{page === "rating-field" && (
+  <form class="cj-form advanced-form-demo" style="--cj-form-label-width: 110px">
+    <RatingField
+      label="Current rating"
+      name="rating"
+      value={3}
+      class="advanced-form-options-target"
+    />
+    <RatingField label="Disabled" name="disabled-rating" value={4} disabled />
+  </form>
+)}
+
+{page === "form-validation" && (
+  <form
+    id="advanced-validation-form"
+    class="cj-form advanced-form-demo"
+    style="--cj-form-label-width: 130px"
+    novalidate
+  >
+    <ValidationSummary for="advanced-validation-form" />
+    <TextField label="Email" name="email" type="email" required />
+    <TextField
+      label="Password"
+      name="password"
+      type="password"
+      minlength="8"
+      required
+    />
+    <TextField
+      label="Confirm password"
+      name="confirmPassword"
+      type="password"
+      minlength="8"
+      required
+      data-match="password"
+    />
+    <div class="advanced-form-actions">
+      <Button type="submit">Validate</Button>
+    </div>
+  </form>
+)}
+
+{page === "repeatable-fields" && (
+  <Panel title="Compose message" framed class="advanced-form-panel">
+    <form class="cj-form" style="--cj-form-label-width: 80px">
+      <RepeatableField
+        label="Send to"
+        name="recipients"
+        values={["test@example.com", ""]}
+        type="email"
+        placeholder="name@example.com"
+        min={1}
+        max={6}
+        class="advanced-form-options-target"
+      />
+      <TextField label="Subject" name="subject" />
+      <TextAreaField
+        label="Message"
+        name="message"
+        placeholder="Message goes here"
+      />
+    </form>
+  </Panel>
+)}
+
+{page === "upload-progress" && (
+  <form
+    class="cj-form advanced-form-demo"
+    style="--cj-form-label-width: 80px"
+    data-upload-demo
+  >
+    <UploadField
+      label="Photo"
+      name="photo"
+      accept="image/*"
+      class="advanced-form-options-target"
+    />
+    <div class="advanced-form-actions">
+      <Button type="button" data-upload-start>
+        Start upload
+      </Button>
+    </div>
+  </form>
+)}
+
+{page === "form-examples" && (
+  <Panel title="Register" framed class="advanced-form-panel">
+    <form class="cj-form" style="--cj-form-label-width: 115px">
+      <Fieldset legend="User information">
+        <TextField label="User ID" name="user" required />
+        <TextField label="Password" name="password" type="password" required />
+        <TextField label="Email" name="email" type="email" required />
+      </Fieldset>
+      <Fieldset legend="Preferences">
+        <Checkbox name="newsletter">Send product updates</Checkbox>
+        <RatingField label="Experience" name="experience" value={4} />
+      </Fieldset>
+      <div class="advanced-form-actions">
+        <Button type="submit">Register</Button>
+        <Button type="reset">Reset</Button>
+      </div>
+    </form>
+  </Panel>
+)}
+
+<script>
+  const bindAdvancedForms = () => {
+    for (const form of document.querySelectorAll("[data-upload-demo]")) {
+      if (form.hasAttribute("data-upload-demo-ready")) continue;
+      form.setAttribute("data-upload-demo-ready", "true");
+      form
+        .querySelector("[data-upload-start]")
+        ?.addEventListener("click", () => {
+          const field = form.querySelector("[data-cj-upload]");
+          let progress = 0;
+          const timer = window.setInterval(() => {
+            progress = Math.min(100, progress + 10);
+            field?.dispatchEvent(
+              new CustomEvent("cj-upload-options", { detail: { progress } }),
+            );
+            if (progress >= 100) window.clearInterval(timer);
+          }, 80);
+        });
+    }
+    const validation = document.querySelector("#advanced-validation-form");
+    if (validation && !validation.hasAttribute("data-match-ready")) {
+      validation.setAttribute("data-match-ready", "true");
+      const password =
+        validation.querySelector<HTMLInputElement>('[name="password"]');
+      const confirmation = validation.querySelector<HTMLInputElement>(
+        '[name="confirmPassword"]',
+      );
+      const match = () =>
+        confirmation?.setCustomValidity(
+          confirmation.value && confirmation.value !== password?.value
+            ? "Passwords must match."
+            : "",
+        );
+      password?.addEventListener("input", match);
+      confirmation?.addEventListener("input", match);
+    }
+  };
+  document.addEventListener("astro:page-load", bindAdvancedForms);
+  bindAdvancedForms();
+</script>
