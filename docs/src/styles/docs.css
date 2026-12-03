@@ -820,7 +820,7 @@ body {
     display: inline-flex;
     flex: none;
   }
-  .gallery-sidebar {
+  .cj-panel.gallery-sidebar {
     display: none;
     position: absolute;
     inset: 0 auto 0 0;
@@ -828,7 +828,7 @@ body {
     width: min(280px, 85vw);
     box-shadow: 3px 0 8px #0003;
   }
-  .gallery-layout--nav-open .gallery-sidebar {
+  .gallery-layout--nav-open > .cj-panel.gallery-sidebar {
     display: flex;
   }
   .gallery-layout > .cj-splitter {

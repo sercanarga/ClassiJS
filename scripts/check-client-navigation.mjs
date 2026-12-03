@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { chromium } from "@playwright/test";
 
-const baseURL = process.env.VISUAL_BASE_URL || "http://127.0.0.1:5173";
+const baseURL = process.env.VISUAL_BASE_URL || "http://127.0.0.1:4173";
 let server;
 const running = await fetch(baseURL)
   .then((response) => response.ok)
@@ -12,11 +12,11 @@ if (!running && !process.env.VISUAL_BASE_URL)
     process.execPath,
     [
       "node_modules/astro/bin/astro.mjs",
-      "dev",
+      "preview",
       "--host",
       "127.0.0.1",
       "--port",
-      "5173",
+      "4173",
     ],
     { stdio: "ignore" },
   );
@@ -61,7 +61,10 @@ try {
       (count) => window.__classijsPageLoads > count,
       previous,
     );
-    await page.locator(`#${route}-preview`).waitFor();
+    await page
+      .locator(`#${route}-preview`)
+      .last()
+      .waitFor({ state: "attached" });
   };
   const waitForPlacement = async (selector) => {
     await page.waitForFunction(
@@ -211,6 +214,33 @@ try {
     await page.locator("[data-date-picker].cj-date-field__popup").isVisible(),
     true,
   );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${baseURL}/docs/work-list/`, { waitUntil: "networkidle" });
+  const mobileToggle = page.locator("[data-gallery-nav-toggle]");
+  const mobileSidebar = page.locator("#navigation");
+  const sidebarDisplay = () =>
+    mobileSidebar.evaluate((element) => getComputedStyle(element).display);
+  assert.equal(await sidebarDisplay(), "none");
+  await mobileToggle.click();
+  assert.equal(await mobileToggle.getAttribute("aria-expanded"), "true");
+  assert.equal(await sidebarDisplay(), "flex");
+  await mobileToggle.click();
+  assert.equal(await mobileToggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await sidebarDisplay(), "none");
+  await mobileToggle.click();
+  await mobileSidebar.locator('a[href="/docs/basic-buttons/"]').click();
+  await page.waitForURL("**/docs/basic-buttons/");
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector("[data-gallery-nav-toggle]")
+        ?.getAttribute("aria-expanded") === "false",
+  );
+  assert.equal(await mobileToggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await sidebarDisplay(), "none");
+  await mobileToggle.click();
+  assert.equal(await sidebarDisplay(), "flex");
 
   assert.deepEqual(errors, [], `browser errors: ${errors.join(", ")}`);
   console.log(

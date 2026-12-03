@@ -31,5 +31,7 @@ jobs:
         run: npm run test:astro
       - name: Test documentation routes
         run: npm run test:docs
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
       - name: Test client navigation
         run: npm run test:client-navigation

@@ -164,11 +164,13 @@ export const workListNodes = [
   {
     id: "planned",
     label: "Planned",
+    expanded: true,
     children: plannedNodes,
   },
   {
     id: "deferred",
     label: "Deferred",
+    expanded: true,
     children: deferredNodes,
   },
 ];

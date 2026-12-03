@@ -29,7 +29,7 @@
     "format:check": "prettier --plugin prettier-plugin-astro --check src docs/src scripts test .github/**/*.yml *.md astro.config.mjs vite.lib.config.js svgo.config.mjs package.json",
     "check": "npm run check:svg && npm run build:lib && npm run test:types && astro check",
     "test:docs": "npm run build:docs && node scripts/check-docs.mjs",
-    "test:client-navigation": "node scripts/check-client-navigation.mjs",
+    "test:client-navigation": "npm run build:docs && node scripts/check-client-navigation.mjs",
     "test:brand": "node scripts/generate-brand-assets.mjs --check",
     "test:readme": "node scripts/generate-readme-assets.mjs --check",
     "test:live-options": "node scripts/check-live-options.mjs"

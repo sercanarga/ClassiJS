@@ -19,30 +19,32 @@ if (location.pathname === "/" && allPages.some((page) => page.id === legacy)) {
   const splitter = document.querySelector("[data-cj-splitter]");
   const treeController = tree ? createTreeSearch(tree) : null;
   if (splitter) createSplitter(splitter, document.getElementById("navigation"));
-  const navigationToggle = document.querySelector("[data-gallery-nav-toggle]");
+  const navigationToggle = () =>
+    document.querySelector("[data-gallery-nav-toggle]");
   const initializedPages = new WeakSet();
   function closeMobileNavigation() {
     const layout = document.querySelector(".gallery-layout");
     layout.classList.remove("gallery-layout--nav-open");
-    navigationToggle?.setAttribute("aria-expanded", "false");
-    navigationToggle?.setAttribute("aria-label", "Open navigation");
+    navigationToggle()?.setAttribute("aria-expanded", "false");
+    navigationToggle()?.setAttribute("aria-label", "Open navigation");
   }
-  navigationToggle?.addEventListener("click", () => {
-    const layout = document.querySelector(".gallery-layout");
-    const open = layout.classList.toggle("gallery-layout--nav-open");
-    navigationToggle.setAttribute("aria-expanded", String(open));
-    navigationToggle.setAttribute(
-      "aria-label",
-      open ? "Close navigation" : "Open navigation",
-    );
-  });
   document.addEventListener("click", (event) => {
+    const toggle = event.target.closest("[data-gallery-nav-toggle]");
     const layout = document.querySelector(".gallery-layout");
     const sidebar = document.getElementById("navigation");
+    if (toggle) {
+      const open = layout.classList.toggle("gallery-layout--nav-open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation" : "Open navigation",
+      );
+      return;
+    }
     if (
       layout.classList.contains("gallery-layout--nav-open") &&
       !sidebar?.contains(event.target) &&
-      !navigationToggle?.contains(event.target)
+      !navigationToggle()?.contains(event.target)
     )
       closeMobileNavigation();
   });
@@ -53,7 +55,7 @@ if (location.pathname === "/" && allPages.some((page) => page.id === legacy)) {
       layout.classList.contains("gallery-layout--nav-open")
     ) {
       closeMobileNavigation();
-      navigationToggle?.focus();
+      navigationToggle()?.focus();
     }
   });
   window

@@ -80,6 +80,12 @@ const workList = new JSDOM(
 assert.equal(workList.querySelector("h1")?.textContent.trim(), "Work List");
 assert.equal(workList.querySelectorAll("[data-cj-tree-view]").length, 1);
 assert.equal(workList.querySelectorAll('[role="progressbar"]').length, 0);
+assert.equal(
+  workList.querySelectorAll(
+    "[data-cj-tree-view] > [data-cj-tree-id][data-cj-expanded]",
+  ).length,
+  4,
+);
 assert.match(workList.body.textContent, /Next: Advanced forms/);
 assert.match(workList.body.textContent, /Basic data grid/);
 assert.deepEqual(
