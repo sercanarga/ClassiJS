@@ -552,6 +552,19 @@ body {
 .number-fields-form .cj-field__label::after {
   content: ":";
 }
+.fieldset-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.fieldset-examples > .cj-form {
+  width: 260px;
+  max-width: 100%;
+}
+.fieldset-examples .cj-fieldset {
+  width: 100%;
+}
 .field-types-form
   :is(
     .cj-field__input,

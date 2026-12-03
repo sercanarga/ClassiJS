@@ -324,6 +324,17 @@ function configuredOptions(page, component) {
       label: text("Pin"),
       disabled: toggle(),
     };
+  if (component === "Form") return { labelWidth: text("97") };
+  if (component === "Fieldset")
+    return {
+      legend: text("Contact"),
+      collapsible: toggle(true),
+      collapsed: toggle(),
+      checkboxToggle: toggle(),
+      checkboxName: text("contactEnabled"),
+      checkboxValue: text("on"),
+      disabled: toggle(),
+    };
   if (component === "Checkbox" || component === "Radio")
     return {
       checked: toggle(),

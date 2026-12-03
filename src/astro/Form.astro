@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"form"> {
+  labelWidth?: number | string;
+}
+
+const {
+  labelWidth,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const normalizedLabelWidth =
+  typeof labelWidth === "number" ? `${labelWidth}px` : labelWidth;
+const formStyle = [
+  style,
+  normalizedLabelWidth && `--cj-form-label-width:${normalizedLabelWidth}`,
+]
+  .filter(Boolean)
+  .join(";");
+---
+
+<form
+  {...attributes}
+  class:list={["cj-form", className]}
+  style={formStyle || undefined}
+>
+  <slot />
+</form>

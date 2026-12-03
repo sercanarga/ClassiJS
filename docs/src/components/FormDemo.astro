@@ -1,0 +1,37 @@
+---
+import Form from "@classijs/astro/Form.astro";
+import Fieldset from "@classijs/astro/Fieldset.astro";
+import TextField from "@classijs/astro/TextField.astro";
+---
+
+<div class="fieldset-examples">
+  <Form labelWidth={97} class="fieldset-reference-form">
+    <Fieldset legend="Contact" collapsible class="fieldset-options-target">
+      <TextField label="Name:" name="name" />
+    </Fieldset>
+  </Form>
+
+  <Form labelWidth={97}>
+    <Fieldset legend="Address">
+      <TextField label="Street:" name="street" />
+      <TextField label="City:" name="city" />
+    </Fieldset>
+  </Form>
+
+  <Form labelWidth={97}>
+    <Fieldset
+      legend="Additional details"
+      checkboxToggle
+      checkboxName="includeDetails"
+      collapsed
+    >
+      <TextField label="Notes:" name="notes" />
+    </Fieldset>
+  </Form>
+
+  <Form labelWidth={97}>
+    <Fieldset legend="Unavailable" collapsible disabled>
+      <TextField label="Name:" name="disabled-name" />
+    </Fieldset>
+  </Form>
+</div>

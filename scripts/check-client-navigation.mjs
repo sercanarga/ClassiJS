@@ -160,6 +160,30 @@ try {
     assert.equal(await messageBox.getAttribute("open"), null);
   }
 
+  await clientNavigate("forms-fieldsets");
+  const fieldset = page.locator(
+    "#forms-fieldsets-preview .fieldset-options-target",
+  );
+  const fieldsetBody = fieldset.locator(":scope > .cj-fieldset__body");
+  const fieldsetToggle = fieldset.locator("[data-cj-fieldset-toggle]");
+  assert.deepEqual(
+    await fieldset.evaluate((element) => {
+      const icon = element.querySelector(".cj-fieldset__toggle-icon");
+      const style = getComputedStyle(icon);
+      const bounds = element.getBoundingClientRect();
+      return {
+        width: bounds.width,
+        height: bounds.height,
+        svg: style.backgroundImage.includes("data:image/svg+xml"),
+      };
+    }),
+    { width: 260, height: 45, svg: true },
+  );
+  await fieldsetToggle.click();
+  assert.equal(await fieldsetBody.isHidden(), true);
+  await fieldset.locator(".cj-fieldset__legend-text").click();
+  assert.equal(await fieldsetBody.isVisible(), true);
+
   const closeFirstToast = async () => {
     const toasts = page.locator("#toasts-preview [data-cj-toast]");
     assert.equal(await toasts.count(), 3);

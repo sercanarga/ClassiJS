@@ -179,6 +179,18 @@ const styles = {
 /** @param {{ id: string, kind: keyof typeof styles }} page */
 export function styleOptions(page) {
   if (page.id === "date-month-picker") return styles.picker;
+  if (page.id === "forms-fieldsets")
+    return {
+      title: "Form and fieldset styles",
+      filename: "_forms.scss",
+      source: formSource,
+      tokens: [
+        ["Fieldset border", "--cj-fieldset-border-color", "#b5b8c8"],
+        ["Legend text", "--cj-fieldset-legend-color", "#244f91"],
+        ["Fieldset background", "--cj-fieldset-background", "#ffffff"],
+        ...styles.field.tokens,
+      ],
+    };
   if (page.id === "color-field")
     return {
       title: "Color field styles",

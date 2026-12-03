@@ -64,6 +64,14 @@ export declare function createFileField(
   root: HTMLElement,
 ): { destroy(): void } | undefined;
 export declare function initFileFields(root?: ParentNode): () => void;
+export interface FieldsetController {
+  setCollapsed(collapsed: boolean, options?: { notify?: boolean }): boolean;
+  destroy(): void;
+}
+export declare function createFieldset(
+  root: HTMLFieldSetElement,
+): FieldsetController | undefined;
+export declare function initFieldsets(root?: ParentNode): () => void;
 export declare function createTemporalField(
   root: HTMLElement,
 ): { destroy(): void } | undefined;

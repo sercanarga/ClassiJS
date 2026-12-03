@@ -203,6 +203,47 @@ export function initOptions(createTabs, createExtraOptions) {
         );
         panel.classList.add(`cj-panel--header-${field.value}`);
       }
+    } else if (form.dataset.page === "forms-fieldsets") {
+      const updateClass = (element) => {
+        const previous = element.dataset.cjLiveOptionClass || "";
+        previous
+          .split(/\s+/)
+          .filter(Boolean)
+          .forEach((name) => element.classList.remove(name));
+        field.value
+          .split(/\s+/)
+          .filter(Boolean)
+          .forEach((name) => element.classList.add(name));
+        element.dataset.cjLiveOptionClass = field.value;
+      };
+      if (field.dataset.component === "Form" && option === "labelWidth") {
+        const value = field.value.trim();
+        preview
+          .querySelector(".fieldset-reference-form")
+          ?.style.setProperty(
+            "--cj-form-label-width",
+            /^\d+(?:\.\d+)?$/.test(value) ? `${value}px` : value,
+          );
+      }
+      if (field.dataset.component === "Form" && option === "class")
+        updateClass(preview.querySelector(".fieldset-reference-form"));
+      if (field.dataset.component === "Fieldset") {
+        const fieldset = preview.querySelector(".fieldset-options-target");
+        if (option === "class") {
+          updateClass(fieldset);
+          return;
+        }
+        fieldset?.dispatchEvent(
+          new preview.ownerDocument.defaultView.CustomEvent(
+            "cj-fieldset-options",
+            {
+              detail: {
+                [option]: field.type === "checkbox" ? checked : field.value,
+              },
+            },
+          ),
+        );
+      }
     } else if (form.dataset.kind === "thumbnail") {
       const view = preview.querySelector(".cj-thumbnail-view");
       const item = view?.querySelector(".cj-thumbnail-item");

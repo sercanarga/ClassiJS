@@ -5,6 +5,16 @@ import { JSDOM } from "jsdom";
 const html = await readFile("/tmp/classijs-astro-build/index.html", "utf8");
 const document = new JSDOM(html).window.document;
 assert.ok(document.querySelector(".cj-button"));
+const fixtureForm = document.getElementById("fixture-responsive-form");
+assert.match(fixtureForm.getAttribute("style"), /--cj-form-label-width:98px/);
+const fixtureFieldset = document.getElementById("fixture-fieldset");
+assert.equal(fixtureFieldset.tagName, "FIELDSET");
+assert.equal(
+  fixtureFieldset.querySelector(".cj-fieldset__legend-text").textContent,
+  "Contact",
+);
+assert.equal(fixtureFieldset.dataset.cjCollapsed, "true");
+assert.equal(fixtureFieldset.querySelector(".cj-fieldset__body").hidden, true);
 const decorativeIcon = document.getElementById("fixture-decorative-icon");
 assert.equal(decorativeIcon.getAttribute("viewBox"), "0 0 16 16");
 assert.equal(decorativeIcon.getAttribute("width"), "20");

@@ -8,6 +8,8 @@ export { default as DatePicker } from "./astro/DatePicker.astro";
 export { default as DisplayField } from "./astro/DisplayField.astro";
 export { default as FileField } from "./astro/FileField.astro";
 export { default as FieldRow } from "./astro/FieldRow.astro";
+export { default as Fieldset } from "./astro/Fieldset.astro";
+export { default as Form } from "./astro/Form.astro";
 export { default as Checkbox } from "./astro/Checkbox.astro";
 export { default as CodeBlock } from "./astro/CodeBlock.astro";
 export { default as Disclosure } from "./astro/Disclosure.astro";

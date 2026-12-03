@@ -284,6 +284,11 @@ export const groups = [
     icon: "field",
     items: [
       item(
+        "forms-fieldsets",
+        "Forms and Fieldsets",
+        "Group labeled fields in responsive forms and collapsible fieldsets.",
+      ),
+      item(
         "number-field",
         "Number Field",
         "Enter bounded values with optional spinner controls.",

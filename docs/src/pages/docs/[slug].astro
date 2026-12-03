@@ -9,6 +9,7 @@ import CodeBlockDemo from "@docs/components/CodeBlockDemo.astro";
 import CheckboxDemo from "@docs/components/CheckboxDemo.astro";
 import RadioDemo from "@docs/components/RadioDemo.astro";
 import FieldDemo from "@docs/components/FieldDemo.astro";
+import FormDemo from "@docs/components/FormDemo.astro";
 import PickerDemo from "@docs/components/PickerDemo.astro";
 import PanelDemo from "@docs/components/PanelDemo.astro";
 import CategoryPage from "@docs/components/CategoryPage.astro";
@@ -25,6 +26,7 @@ import {
   checkboxExampleCode,
   radioExampleCode,
   fieldExampleCode,
+  formExampleCode,
   panelExampleCode,
   thumbnailExampleCode,
   treeExampleCode,
@@ -61,6 +63,7 @@ const isField = [
   "select-field",
   "color-field",
 ].includes(page.id);
+const isForm = page.id === "forms-fieldsets";
 const category = page.category;
 const guideDescriptions = {
   overview:
@@ -94,9 +97,11 @@ const code = isTab
                 ? radioExampleCode
                 : isField
                   ? fieldExampleCode(page.id)
-                  : isThumbnail
-                    ? thumbnailExampleCode
-                    : buttonExampleCode(page.id);
+                  : isForm
+                    ? formExampleCode
+                    : isThumbnail
+                      ? thumbnailExampleCode
+                      : buttonExampleCode(page.id);
 ---
 
 <DocsLayout
@@ -149,6 +154,8 @@ const code = isTab
           <PickerDemo />
         ) : isField ? (
           <FieldDemo page={page.id} />
+        ) : isForm ? (
+          <FormDemo />
         ) : isThumbnail ? (
           <ThumbnailViewDemo />
         ) : (

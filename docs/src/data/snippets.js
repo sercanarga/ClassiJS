@@ -49,6 +49,15 @@ import 'classijs/styles.css';
 <Radio name="delivery" value="express" checked>Express</Radio>
 <Radio name="unavailable" value="first" disabled>Disabled</Radio>
 <Radio name="unavailable" value="second" checked disabled>Selected and disabled</Radio>`;
+export const formExampleCode = `---
+import { Fieldset, Form, TextField } from 'classijs';
+import 'classijs/styles.css';
+---
+<Form labelWidth={97}>
+  <Fieldset legend="Contact" collapsible>
+    <TextField label="Name:" name="name" />
+  </Fieldset>
+</Form>`;
 export const thumbnailExampleCode = `---
 import { ThumbnailItem, ThumbnailView } from 'classijs';
 import { faCalendarDays, faFont, faPalette } from '@fortawesome/free-solid-svg-icons';

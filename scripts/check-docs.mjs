@@ -283,13 +283,34 @@ const category = new JSDOM(
 ).window.document;
 assert.equal(
   category.querySelectorAll("[data-category-view] .cj-thumbnail-item").length,
-  9,
+  10,
 );
 assert.equal(
   category
     .querySelector('.cj-tree__row [aria-current="page"]')
     ?.textContent.trim(),
   "Form Fields",
+);
+const forms = new JSDOM(
+  await readFile("dist/docs/forms-fieldsets/index.html", "utf8"),
+).window.document;
+assert.equal(
+  forms.querySelectorAll("#forms-fieldsets-preview .cj-form").length,
+  4,
+);
+assert.equal(
+  forms.querySelector(".fieldset-options-target")?.dataset.cjCollapsible,
+  "true",
+);
+assert.equal(
+  forms.querySelector(".fieldset-options-target .cj-fieldset__legend-text")
+    ?.textContent,
+  "Contact",
+);
+assert.ok(
+  forms.querySelector(
+    ".cj-fieldset__checkbox.cj-checkbox > input[data-cj-fieldset-checkbox]",
+  ),
 );
 console.log(
   "Documentation routes, Astro guide and component examples verified.",

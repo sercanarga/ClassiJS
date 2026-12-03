@@ -314,6 +314,50 @@ try {
     "auto",
   );
   await page.emulateMedia({ forcedColors: "none" });
+  await open("forms-fieldsets");
+  assert.deepEqual(await optionsTabs.getByRole("tab").allTextContents(), [
+    "Form",
+    "Fieldset",
+  ]);
+  const formTarget = page.locator(
+    "#forms-fieldsets-preview .fieldset-reference-form",
+  );
+  const fieldsetTarget = formTarget.locator(".fieldset-options-target");
+  await commit(option("Form", "labelWidth"), "90");
+  assert.equal(
+    await formTarget.evaluate((element) =>
+      element.style.getPropertyValue("--cj-form-label-width"),
+    ),
+    "90px",
+  );
+  await optionTab("Fieldset").click();
+  await commit(option("Fieldset", "legend"), "Customer");
+  assert.equal(
+    await fieldsetTarget.locator(".cj-fieldset__legend-text").innerText(),
+    "Customer",
+  );
+  await option("Fieldset", "collapsed").check();
+  assert.equal(
+    await fieldsetTarget.locator(":scope > .cj-fieldset__body").isHidden(),
+    true,
+  );
+  await option("Fieldset", "collapsed").uncheck();
+  await option("Fieldset", "checkboxToggle").check();
+  assert.equal(
+    await fieldsetTarget.locator("[data-cj-fieldset-checkbox]").count(),
+    1,
+  );
+  await option("Fieldset", "checkboxToggle").uncheck();
+  assert.equal(
+    await fieldsetTarget.locator("[data-cj-fieldset-toggle]").count(),
+    1,
+  );
+  await option("Fieldset", "disabled").check();
+  assert.equal(
+    await fieldsetTarget.evaluate((element) => element.disabled),
+    true,
+  );
+
   await open("number-field");
   const numberTarget = page.locator(
     "#number-field-preview .number-options-target",

@@ -1,0 +1,81 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Checkbox from "./Checkbox.astro";
+
+interface Props extends Omit<HTMLAttributes<"fieldset">, "title"> {
+  legend: string;
+  collapsible?: boolean;
+  collapsed?: boolean;
+  checkboxToggle?: boolean;
+  checkboxName?: string;
+  checkboxValue?: string;
+}
+
+const {
+  legend,
+  collapsible = false,
+  collapsed = false,
+  checkboxToggle = false,
+  checkboxName,
+  checkboxValue = "on",
+  disabled = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+const toggleable = collapsible || checkboxToggle;
+---
+
+<fieldset
+  {...attributes}
+  class:list={[
+    "cj-fieldset",
+    toggleable && "cj-fieldset--toggleable",
+    collapsed && "cj-fieldset--collapsed",
+    className,
+  ]}
+  disabled={disabled}
+  data-cj-fieldset
+  data-cj-collapsible={String(collapsible)}
+  data-cj-checkbox-toggle={String(checkboxToggle)}
+  data-cj-checkbox-name={checkboxName}
+  data-cj-checkbox-value={checkboxValue}
+  data-cj-collapsed={String(toggleable && collapsed)}
+>
+  <legend class="cj-fieldset__legend">
+    {checkboxToggle ? (
+      <Checkbox
+        class="cj-fieldset__checkbox"
+        name={checkboxName}
+        value={checkboxValue}
+        checked={!collapsed}
+        data-cj-fieldset-checkbox
+      >
+        <span class="cj-fieldset__legend-text">{legend}</span>
+      </Checkbox>
+    ) : collapsible ? (
+      <>
+        <button
+          class="cj-fieldset__toggle"
+          type="button"
+          aria-label={`${collapsed ? "Expand" : "Collapse"} ${legend}`}
+          aria-expanded={!collapsed}
+          data-cj-fieldset-toggle
+        >
+          <span class="cj-fieldset__toggle-icon" aria-hidden="true"></span>
+        </button>
+        <span class="cj-fieldset__legend-text">{legend}</span>
+      </>
+    ) : (
+      <span class="cj-fieldset__legend-text">{legend}</span>
+    )}
+  </legend>
+  <div class="cj-fieldset__body" hidden={toggleable && collapsed}>
+    <slot />
+  </div>
+</fieldset>
+
+<script>
+  import { initFieldsets } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initFieldsets);
+</script>

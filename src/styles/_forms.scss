@@ -164,6 +164,118 @@ input.cj-field__input {
 .cj-field__input:disabled {
   opacity: 0.5;
 }
+.cj-form {
+  --cj-form-label-width: 100px;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: #000;
+}
+.cj-form :is(.cj-field__label, .cj-field-row__label) {
+  box-sizing: border-box;
+  min-width: min(var(--cj-form-label-width), 45%);
+}
+.cj-form :is(.cj-field, .cj-field-row) {
+  width: 100%;
+}
+.cj-form .cj-field__input {
+  width: auto;
+  flex: 1;
+}
+.cj-fieldset {
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 10px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--cj-fieldset-border-color, #b5b8c8);
+  border-radius: 4px;
+  background: var(--cj-fieldset-background, #fff);
+}
+.cj-fieldset__legend {
+  box-sizing: border-box;
+  height: 17px;
+  max-width: 100%;
+  padding: 0 3px 1px;
+  color: var(--cj-fieldset-legend-color, #244f91);
+  font:
+    11px/14px tahoma,
+    arial,
+    verdana,
+    sans-serif;
+}
+.cj-fieldset__legend-text {
+  position: relative;
+  top: 1px;
+  float: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cj-fieldset__toggle {
+  appearance: none;
+  display: block;
+  float: left;
+  width: 15px;
+  height: 15px;
+  margin: 1px 3px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cj-fieldset__toggle:focus-visible {
+  outline: 1px dotted #333;
+  outline-offset: 1px;
+}
+.cj-fieldset__toggle-icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin: 0;
+  background: url("./fieldset-expanded.svg") center / 15px 15px no-repeat;
+}
+.cj-fieldset--collapsed .cj-fieldset__toggle-icon {
+  background-image: url("./fieldset-collapsed.svg");
+}
+.cj-fieldset__checkbox {
+  gap: 3px;
+  color: inherit;
+  font: inherit;
+}
+.cj-fieldset__body {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+}
+.cj-fieldset__body > :is(.cj-field, .cj-field-row) {
+  margin-bottom: 5px;
+}
+.cj-fieldset__body .cj-field__input {
+  margin-right: -1px;
+}
+.cj-fieldset__body[hidden] {
+  display: none;
+}
+.cj-fieldset--collapsed {
+  padding-bottom: 0;
+}
+.cj-fieldset:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 420px) {
+  .cj-form {
+    --cj-form-label-width: 88px;
+  }
+}
 .cj-field__select {
   appearance: none;
   padding-right: 22px;

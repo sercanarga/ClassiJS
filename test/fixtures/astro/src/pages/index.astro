@@ -17,6 +17,8 @@ import {
   DatePicker,
   DisplayField,
   FileField,
+  Fieldset,
+  Form,
   Icon,
   NumberField,
   MonthPicker,
@@ -57,6 +59,11 @@ const fixtureIcon = {
     <title>ClassiJS fixture</title>
   </head>
   <body>
+    <Form id="fixture-responsive-form" labelWidth={98}>
+      <Fieldset id="fixture-fieldset" legend="Contact" collapsible collapsed>
+        <input name="contact-name" />
+      </Fieldset>
+    </Form>
     <Button>Save</Button>
     <Icon
       id="fixture-decorative-icon"

@@ -22,6 +22,7 @@ Every component group must include:
 - [x] Tabs, positions, overflow, closing, reordering, lazy and remote panels
 - [x] Panels, panel tools, collapsing and header positions
 - [x] Text, text area, number, file, date, time and display fields
+- [x] Responsive forms and collapsible or checkbox-controlled fieldsets
 - [x] Checkbox, radio, select and color controls
 - [x] Date, month, color and detailed color pickers
 - [x] Basic trees, JSON data, selection and checkbox states
@@ -73,9 +74,9 @@ Completed.
 
 ## 3. Form composition and advanced inputs
 
-Next group.
+In progress.
 
-- [ ] Form and fieldset composition
+- [x] Form and fieldset composition
 - [ ] Field container and grouped labels
 - [ ] Checkbox group
 - [ ] Radio group

@@ -394,6 +394,66 @@ const statusBar = {
  * @returns {{ component: string, note?: string, options: string[][] }[]}
  */
 export function componentOptions(page) {
+  if (page === "forms-fieldsets")
+    return [
+      {
+        component: "Form",
+        note: "Native form attributes are forwarded to the form element.",
+        options: [
+          [
+            "labelWidth",
+            "number | string",
+            '"100px"',
+            "Sets the shared label width while allowing narrow layouts to shrink.",
+          ],
+          ["class", "string", "None", "Adds a CSS class to the form."],
+        ],
+      },
+      {
+        component: "Fieldset",
+        note: "The default slot contains fields and other form content.",
+        options: [
+          ["legend", "string", "required", "Sets the fieldset legend."],
+          [
+            "collapsible",
+            "boolean",
+            "false",
+            "Adds an SVG expand and collapse control.",
+          ],
+          [
+            "collapsed",
+            "boolean",
+            "false",
+            "Hides the fieldset body initially.",
+          ],
+          [
+            "checkboxToggle",
+            "boolean",
+            "false",
+            "Uses the ClassiJS checkbox to control the body.",
+          ],
+          [
+            "checkboxName",
+            "string",
+            "None",
+            "Names the optional controlling checkbox.",
+          ],
+          [
+            "checkboxValue",
+            "string",
+            '"on"',
+            "Sets the optional controlling checkbox value.",
+          ],
+          [
+            "disabled",
+            "boolean",
+            "false",
+            "Disables the complete fieldset and its controls.",
+          ],
+          ["class", "string", "None", "Adds a CSS class to the fieldset."],
+        ],
+      },
+    ];
   if (
     [
       "anchored-tooltips",
