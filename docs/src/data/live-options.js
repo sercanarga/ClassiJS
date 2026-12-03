@@ -70,7 +70,9 @@ function configuredOptions(page, component) {
   if (component === "ValidationSummary")
     return {
       for: text("advanced-validation-form"),
-      title: text("Check the highlighted fields"),
+      title: text("Form has errors"),
+      validText: text("Form is valid"),
+      detailsTitle: text("Error Details:"),
     };
   if (component === "Tooltip")
     return {

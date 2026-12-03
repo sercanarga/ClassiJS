@@ -431,14 +431,20 @@ import 'classijs/styles.css';
 <UploadField label="Photo" name="photo" accept="image/*" />`;
   if (page === "form-validation")
     return `---
-import { TextField, ValidationSummary } from 'classijs';
+import { Button, Panel, StatusBar, TextField, ValidationSummary } from 'classijs';
 import 'classijs/styles.css';
 ---
-<form id="account-form" class="cj-form" novalidate>
-  <ValidationSummary for="account-form" />
-  <TextField label="Email" name="email" type="email" required />
-  <button type="submit">Save</button>
-</form>`;
+<Panel title="Account Registration" framed>
+  <form id="account-form" novalidate>
+    <div class="cj-form">
+      <TextField label="Email" name="email" type="email" required />
+    </div>
+    <StatusBar status="error">
+      <ValidationSummary slot="status" for="account-form" variant="status" />
+      <Button slot="actions" type="submit">Save</Button>
+    </StatusBar>
+  </form>
+</Panel>`;
   return `---
 import { Button, Fieldset, TextField } from 'classijs';
 import 'classijs/styles.css';

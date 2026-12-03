@@ -57,6 +57,7 @@ export function createFieldset(root) {
       input.checked = !collapsedState(root);
       input.name = checkboxName;
       input.value = checkboxValue;
+      input.disabled = root.disabled;
       input.dataset.cjFieldsetCheckbox = "";
       const label = document.createElement("span");
       const text = document.createElement("span");
@@ -141,7 +142,11 @@ export function createFieldset(root) {
       const options = event.detail || {};
       if ("collapsed" in options)
         setCollapsed(Boolean(options.collapsed), { notify: false });
-      if ("disabled" in options) root.disabled = Boolean(options.disabled);
+      if ("disabled" in options) {
+        root.disabled = Boolean(options.disabled);
+        const checkbox = currentCheckbox();
+        if (checkbox) checkbox.disabled = root.disabled;
+      }
       if ("legend" in options) {
         legendText = String(options.legend);
         const text = legend.querySelector(".cj-fieldset__legend-text");

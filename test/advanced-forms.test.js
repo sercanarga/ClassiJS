@@ -132,3 +132,44 @@ test("validation summary links invalid native fields", () => {
   assert.match(root.textContent, /Review profile/);
   controller.destroy();
 });
+
+test("validation status updates its status bar and error details", () => {
+  const dom = domFor(
+    `<form id="account"><label for="email">Email</label><input id="email" name="email" type="email" required><footer class="cj-status-bar cj-status-bar--error"><section data-cj-validation-summary data-cj-validation-variant="status" data-cj-form="account" data-cj-invalid-text="Form has errors" data-cj-valid-text="Form is valid"><strong data-validation-status>Form has errors</strong><aside data-validation-details><strong data-validation-details-title>Error Details:</strong><ul data-validation-errors></ul></aside></section></footer></form>`,
+  );
+  const root = dom.window.document.querySelector(
+    "[data-cj-validation-summary]",
+  );
+  const controller = createValidationSummary(root);
+  const statusBar = root.closest(".cj-status-bar");
+  const details = root.querySelector("[data-validation-details]");
+  assert.equal(controller.validate(), false);
+  assert.equal(root.hidden, false);
+  assert.equal(details.hidden, false);
+  assert.equal(statusBar.classList.contains("cj-status-bar--error"), true);
+
+  dom.window.document.querySelector("#email").value = "user@example.com";
+  assert.equal(controller.validate(), true);
+  assert.equal(root.hidden, false);
+  assert.equal(details.hidden, true);
+  assert.equal(statusBar.classList.contains("cj-status-bar--success"), true);
+  assert.equal(
+    root.querySelector("[data-validation-status]").textContent,
+    "Form is valid",
+  );
+
+  root.dispatchEvent(
+    new dom.window.CustomEvent("cj-validation-summary-options", {
+      detail: { validText: "Ready", detailsTitle: "Review:" },
+    }),
+  );
+  assert.equal(
+    root.querySelector("[data-validation-status]").textContent,
+    "Ready",
+  );
+  assert.equal(
+    root.querySelector("[data-validation-details-title]").textContent,
+    "Review:",
+  );
+  controller.destroy();
+});

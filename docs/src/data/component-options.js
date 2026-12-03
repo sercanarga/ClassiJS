@@ -512,8 +512,26 @@ export function componentOptions(page) {
           [
             "title",
             "string",
-            "Check the highlighted fields",
-            "Sets the summary heading.",
+            "Form has errors",
+            "Sets the invalid status text.",
+          ],
+          [
+            "validText",
+            "string",
+            "Form is valid",
+            "Sets the valid status text.",
+          ],
+          [
+            "detailsTitle",
+            "string",
+            "Error Details:",
+            "Sets the error details heading.",
+          ],
+          [
+            "variant",
+            '"summary" | "status"',
+            "summary",
+            "Selects the full summary or compact status presentation.",
           ],
         ],
       },

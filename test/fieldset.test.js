@@ -74,4 +74,12 @@ test("fieldset options switch to the ClassiJS checkbox controller", () => {
   assert.equal(checkbox.checked, true);
   assert.equal(root.dataset.cjCollapsed, "false");
   assert.equal(root.querySelector(".cj-fieldset__body").hidden, false);
+
+  root.dispatchEvent(
+    new dom.window.CustomEvent("cj-fieldset-options", {
+      detail: { disabled: true },
+    }),
+  );
+  assert.equal(root.disabled, true);
+  assert.equal(checkbox.disabled, true);
 });

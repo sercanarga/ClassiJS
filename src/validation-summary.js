@@ -7,18 +7,68 @@ export function createValidationSummary(root) {
   const list = root.querySelector("[data-validation-errors]");
   if (!list || !view) return null;
   const abort = new view.AbortController();
+  const statusVariant = root.dataset.cjValidationVariant === "status";
+  const statusText = root.querySelector("[data-validation-status]");
+  const details = root.querySelector("[data-validation-details]");
+  const statusBar = root.closest(".cj-status-bar");
   let form = null;
   let formAbort = null;
+  let updateQueued = false;
   const fields = () =>
     form
       ? [...form.elements].filter(
           (field) => typeof field.checkValidity === "function",
         )
       : [];
+  const positionDetails = () => {
+    if (!details || details.hidden) return;
+    const anchor = root.getBoundingClientRect();
+    const bounds = details.getBoundingClientRect();
+    const gap = 8;
+    const viewportGap = 8;
+    const left = Math.min(
+      Math.max(viewportGap, anchor.left),
+      view.innerWidth - bounds.width - viewportGap,
+    );
+    const above = anchor.top - bounds.height - gap;
+    const opensAbove = above >= viewportGap;
+    details.dataset.placement = opensAbove ? "top" : "bottom";
+    details.style.left = `${Math.round(left)}px`;
+    details.style.top = `${Math.round(
+      opensAbove ? above : anchor.bottom + gap,
+    )}px`;
+  };
+  const setStatus = (valid) => {
+    if (!statusVariant) {
+      root.hidden = valid;
+      return;
+    }
+    root.hidden = false;
+    root.dataset.cjValidationState = valid ? "valid" : "invalid";
+    if (statusText)
+      statusText.textContent = valid
+        ? root.dataset.cjValidText || "Form is valid"
+        : root.dataset.cjInvalidText || "Form has errors";
+    if (details) {
+      details.hidden = valid;
+      if (!valid) view.requestAnimationFrame(positionDetails);
+    }
+    statusBar?.classList.remove(
+      "cj-status-bar--ready",
+      "cj-status-bar--busy",
+      "cj-status-bar--success",
+      "cj-status-bar--warning",
+      "cj-status-bar--error",
+    );
+    statusBar?.classList.add(
+      valid ? "cj-status-bar--success" : "cj-status-bar--error",
+    );
+  };
   const update = () => {
     if (!form) {
       list.replaceChildren();
       root.hidden = true;
+      if (details) details.hidden = true;
       return true;
     }
     const invalid = fields().filter((field) => !field.checkValidity());
@@ -28,8 +78,11 @@ export function createValidationSummary(root) {
       const item = document.createElement("li");
       const link = document.createElement("a");
       link.href = `#${field.id}`;
-      const label =
-        field.labels?.[0]?.textContent?.trim() || field.name || "Field";
+      const label = (
+        field.labels?.[0]?.textContent?.trim() ||
+        field.name ||
+        "Field"
+      ).replace(/:\s*$/, "");
       link.textContent = `${label}: ${field.validationMessage}`;
       item.append(link);
       fragment.append(item);
@@ -39,8 +92,9 @@ export function createValidationSummary(root) {
       .filter((field) => field.checkValidity())
       .forEach((field) => field.removeAttribute("aria-invalid"));
     list.replaceChildren(fragment);
-    root.hidden = invalid.length === 0;
-    return invalid.length === 0;
+    const valid = invalid.length === 0;
+    setStatus(valid);
+    return valid;
   };
   const submit = (event) => {
     if (!update()) {
@@ -49,13 +103,25 @@ export function createValidationSummary(root) {
       list.querySelector("a")?.focus();
     }
   };
+  const queueUpdate = () => {
+    if (updateQueued) return;
+    updateQueued = true;
+    view.queueMicrotask(() => {
+      updateQueued = false;
+      update();
+    });
+  };
   const bindForm = (id) => {
     formAbort?.abort();
     form = id ? document.getElementById(String(id)) : null;
     if (!form) return update();
     formAbort = new view.AbortController();
     form.addEventListener("submit", submit, { signal: formAbort.signal });
-    form.addEventListener("input", update, { signal: formAbort.signal });
+    form.addEventListener("input", queueUpdate, { signal: formAbort.signal });
+    form.addEventListener("change", queueUpdate, { signal: formAbort.signal });
+    form.addEventListener("cj-validation-refresh", update, {
+      signal: formAbort.signal,
+    });
     update();
     return true;
   };
@@ -78,12 +144,35 @@ export function createValidationSummary(root) {
         bindForm(options.for);
       }
       if ("title" in options) {
-        const title = root.querySelector("strong");
-        if (title) title.textContent = String(options.title);
+        root.dataset.cjInvalidText = String(options.title);
+        const title = statusVariant ? statusText : root.querySelector("strong");
+        if (
+          title &&
+          (!statusVariant || root.dataset.cjValidationState !== "valid")
+        )
+          title.textContent = String(options.title);
+      }
+      if ("validText" in options) {
+        root.dataset.cjValidText = String(options.validText);
+        if (
+          statusText &&
+          statusVariant &&
+          root.dataset.cjValidationState === "valid"
+        )
+          statusText.textContent = String(options.validText);
+      }
+      if ("detailsTitle" in options) {
+        const title = root.querySelector("[data-validation-details-title]");
+        if (title) title.textContent = String(options.detailsTitle);
       }
     },
     { signal: abort.signal },
   );
+  document.addEventListener("scroll", positionDetails, {
+    signal: abort.signal,
+    capture: true,
+  });
+  view.addEventListener("resize", positionDetails, { signal: abort.signal });
   bindForm(root.dataset.cjForm);
   const controller = {
     validate: update,

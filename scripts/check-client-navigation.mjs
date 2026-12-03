@@ -519,6 +519,85 @@ try {
     true,
   );
 
+  await clientNavigate("upload-progress");
+  const uploadPreview = page.locator("#upload-progress-preview");
+  const uploadWidths = await uploadPreview.evaluate((preview) => {
+    const control = preview.querySelector(".cj-file-field__control");
+    const progress = preview.querySelector(".cj-upload-field__progress");
+
+    return {
+      control: control?.getBoundingClientRect().width,
+      progress: progress?.getBoundingClientRect().width,
+    };
+  });
+  assert.equal(uploadWidths.control, uploadWidths.progress);
+
+  await clientNavigate("form-examples");
+  const formExampleLayout = await page
+    .locator("#form-examples-preview .form-example-panel")
+    .evaluate((panel) => {
+      const panelBounds = panel.getBoundingClientRect();
+      const body = panel.querySelector(":scope > .cj-panel__body");
+      const fieldset = panel.querySelector(".cj-fieldset");
+      const label = panel.querySelector(".cj-field__label");
+      const fieldsetBounds = fieldset?.getBoundingClientRect();
+      const bodyStyle = body ? getComputedStyle(body) : null;
+
+      return {
+        panelWidth: panelBounds.width,
+        bodyPadding: bodyStyle?.padding,
+        fieldsetLeftInset: fieldsetBounds?.left - panelBounds.left,
+        fieldsetRightInset: panelBounds.right - (fieldsetBounds?.right ?? 0),
+        labelAlignment: label ? getComputedStyle(label).textAlign : null,
+      };
+    });
+  assert.deepEqual(formExampleLayout, {
+    panelWidth: 355,
+    bodyPadding: "14px",
+    fieldsetLeftInset: 15,
+    fieldsetRightInset: 15,
+    labelAlignment: "right",
+  });
+
+  await clientNavigate("form-validation");
+  const validationPreview = page.locator("#form-validation-preview");
+  assert.equal(
+    await validationPreview.locator(".cj-panel__title").innerText(),
+    "Account Registration",
+  );
+  assert.deepEqual(
+    await validationPreview
+      .locator("input")
+      .evaluateAll((inputs) => inputs.map((input) => input.type)),
+    ["text", "email", "password", "password", "checkbox"],
+  );
+  await validationPreview.locator('[name="username"]').fill("sercan");
+  await validationPreview.locator('[name="email"]').fill("test@example.com");
+  await validationPreview.locator('[name="password"]').fill("password1");
+  await validationPreview.locator('[name="confirmPassword"]').fill("password1");
+  await validationPreview.locator('[name="acceptTerms"]').check();
+  assert.equal(
+    await validationPreview.locator("[data-validation-status]").innerText(),
+    "Form is valid",
+  );
+  assert.equal(
+    await validationPreview.locator("[data-validation-submit]").isDisabled(),
+    false,
+  );
+  await validationPreview.locator('[name="confirmPassword"]').fill("different");
+  assert.equal(
+    await validationPreview.locator("[data-validation-status]").innerText(),
+    "Form has errors",
+  );
+  assert.equal(
+    await validationPreview.locator("[data-validation-details]").isVisible(),
+    true,
+  );
+  assert.match(
+    await validationPreview.locator("[data-validation-errors]").innerText(),
+    /Passwords must match/,
+  );
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/docs/work-list/`, { waitUntil: "networkidle" });
   const mobileToggle = page.locator("[data-gallery-nav-toggle]");

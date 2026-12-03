@@ -321,6 +321,40 @@ assert.ok(
     ".cj-fieldset__checkbox.cj-checkbox > input[data-cj-fieldset-checkbox]",
   ),
 );
+const slider = new JSDOM(
+  await readFile("dist/docs/slider-field/index.html", "utf8"),
+).window.document;
+assert.ok(
+  slider.querySelector(
+    "#slider-field-preview .advanced-form-panel > .cj-panel__body.cj-panel__body--padded > .cj-form",
+  ),
+);
+const validation = new JSDOM(
+  await readFile("dist/docs/form-validation/index.html", "utf8"),
+).window.document;
+assert.equal(
+  validation.querySelector("#form-validation-preview .cj-panel__title")
+    ?.textContent,
+  "Account Registration",
+);
+assert.ok(
+  validation.querySelector(
+    '#form-validation-preview input[type="checkbox"][name="acceptTerms"]',
+  ),
+);
+assert.ok(
+  validation.querySelector(
+    "#form-validation-preview .cj-status-bar [data-cj-validation-summary][data-cj-validation-variant=status]",
+  ),
+);
+const formExamples = new JSDOM(
+  await readFile("dist/docs/form-examples/index.html", "utf8"),
+).window.document;
+assert.ok(
+  formExamples.querySelector(
+    "#form-examples-preview .form-example-panel > .cj-panel__body.cj-panel__body--padded > .cj-form",
+  ),
+);
 console.log(
   "Documentation routes, Astro guide and component examples verified.",
 );

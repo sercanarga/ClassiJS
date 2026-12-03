@@ -9,6 +9,7 @@ import {
   RatingField,
   RepeatableField,
   SliderField,
+  StatusBar,
   TextAreaField,
   TextField,
   UploadField,
@@ -50,6 +51,7 @@ const numbers = [
   <Panel
     title="Sound Settings"
     class="advanced-form-panel advanced-form-options-target"
+    padded
   >
     <form class="cj-form" style="--cj-form-label-width: 125px">
       <SliderField label="Sound Effects" name="effects" value={50} showValue />
@@ -84,33 +86,53 @@ const numbers = [
 )}
 
 {page === "form-validation" && (
-  <form
-    id="advanced-validation-form"
-    class="cj-form advanced-form-demo"
-    style="--cj-form-label-width: 130px"
-    novalidate
+  <Panel
+    title="Account Registration"
+    framed
+    class="validation-form-panel advanced-form-options-target"
   >
-    <ValidationSummary for="advanced-validation-form" />
-    <TextField label="Email" name="email" type="email" required />
-    <TextField
-      label="Password"
-      name="password"
-      type="password"
-      minlength="8"
-      required
-    />
-    <TextField
-      label="Confirm password"
-      name="confirmPassword"
-      type="password"
-      minlength="8"
-      required
-      data-match="password"
-    />
-    <div class="advanced-form-actions">
-      <Button type="submit">Validate</Button>
-    </div>
-  </form>
+    <form id="advanced-validation-form" class="validation-form" novalidate>
+      <div
+        class="cj-form validation-form__body"
+        style="--cj-form-label-width: 110px"
+      >
+        <TextField label="User Name:" name="username" minlength="6" required />
+        <TextField label="Email Address:" name="email" type="email" required />
+        <TextField
+          label="Password:"
+          name="password"
+          type="password"
+          minlength="8"
+          required
+        />
+        <TextField
+          label="Repeat Password:"
+          name="confirmPassword"
+          type="password"
+          minlength="8"
+          required
+          data-match="password"
+        />
+        <Checkbox name="acceptTerms" required class="validation-form__terms">
+          I have read and accept the <a href="#terms">Terms of Use</a>.
+        </Checkbox>
+      </div>
+      <StatusBar
+        label="Validation status"
+        status="error"
+        class="validation-form__status"
+      >
+        <Fragment slot="status">
+          <ValidationSummary for="advanced-validation-form" variant="status" />
+        </Fragment>
+        <Fragment slot="actions">
+          <Button type="submit" disabled data-validation-submit>
+            Submit Registration
+          </Button>
+        </Fragment>
+      </StatusBar>
+    </form>
+  </Panel>
 )}
 
 {page === "repeatable-fields" && (
@@ -157,7 +179,12 @@ const numbers = [
 )}
 
 {page === "form-examples" && (
-  <Panel title="Register" framed class="advanced-form-panel">
+  <Panel
+    title="Register"
+    framed
+    padded
+    class="advanced-form-panel form-example-panel"
+  >
     <form class="cj-form" style="--cj-form-label-width: 115px">
       <Fieldset legend="User information">
         <TextField label="User ID" name="user" required />
@@ -195,7 +222,9 @@ const numbers = [
           }, 80);
         });
     }
-    const validation = document.querySelector("#advanced-validation-form");
+    const validation = document.querySelector<HTMLFormElement>(
+      "#advanced-validation-form",
+    );
     if (validation && !validation.hasAttribute("data-match-ready")) {
       validation.setAttribute("data-match-ready", "true");
       const password =
@@ -203,14 +232,21 @@ const numbers = [
       const confirmation = validation.querySelector<HTMLInputElement>(
         '[name="confirmPassword"]',
       );
-      const match = () =>
+      const submit = validation.querySelector<HTMLButtonElement>(
+        "[data-validation-submit]",
+      );
+      const updateValidation = () => {
         confirmation?.setCustomValidity(
           confirmation.value && confirmation.value !== password?.value
             ? "Passwords must match."
             : "",
         );
-      password?.addEventListener("input", match);
-      confirmation?.addEventListener("input", match);
+        if (submit) submit.disabled = !validation.checkValidity();
+        validation.dispatchEvent(new Event("cj-validation-refresh"));
+      };
+      validation.addEventListener("input", updateValidation);
+      validation.addEventListener("change", updateValidation);
+      updateValidation();
     }
   };
   document.addEventListener("astro:page-load", bindAdvancedForms);

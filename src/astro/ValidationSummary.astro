@@ -2,26 +2,64 @@
 interface Props {
   for: string;
   title?: string;
+  validText?: string;
+  detailsTitle?: string;
+  variant?: "summary" | "status";
   class?: string;
 }
 const {
   for: formId,
-  title = "Check the highlighted fields",
+  variant = "summary",
+  title = variant === "status"
+    ? "Form has errors"
+    : "Check the highlighted fields",
+  validText = "Form is valid",
+  detailsTitle = "Error Details:",
   class: className = "",
   ...attributes
 } = Astro.props;
 ---
 
 <section
-  class:list={["cj-validation-summary", className]}
+  class:list={[
+    "cj-validation-summary",
+    variant === "status" && "cj-validation-summary--status",
+    className,
+  ]}
   data-cj-validation-summary
   data-cj-form={formId}
-  role="alert"
-  hidden
+  data-cj-validation-variant={variant}
+  data-cj-invalid-text={title}
+  data-cj-valid-text={validText}
+  role={variant === "status" ? "status" : "alert"}
+  aria-live={variant === "status" ? "polite" : undefined}
+  hidden={variant === "summary"}
   {...attributes}
 >
-  <strong>{title}</strong>
-  <ul data-validation-errors></ul>
+  {variant === "status" ? (
+    <>
+      <strong data-validation-status>{title}</strong>
+      <aside
+        class="cj-tooltip__surface cj-validation-summary__details"
+        data-validation-details
+        data-placement="top"
+        role="tooltip"
+      >
+        <header class="cj-tooltip__header">
+          <strong data-validation-details-title>{detailsTitle}</strong>
+        </header>
+        <div class="cj-tooltip__body">
+          <ul data-validation-errors></ul>
+        </div>
+        <span class="cj-tooltip__anchor" aria-hidden="true"></span>
+      </aside>
+    </>
+  ) : (
+    <>
+      <strong>{title}</strong>
+      <ul data-validation-errors></ul>
+    </>
+  )}
 </section>
 <script>
   import { initValidationSummaries } from "../index.js";
