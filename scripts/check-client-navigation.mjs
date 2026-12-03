@@ -485,6 +485,14 @@ try {
       .allTextContents(),
     ["New York", "Berlin"],
   );
+  assert.equal(
+    await tagPreview.locator(".selected-locations-output output").innerText(),
+    "New York, Berlin",
+  );
+  assert.equal(
+    await tagPreview.locator(".selected-states-output output").innerText(),
+    "Colorado",
+  );
   await customTagInput.press("Backspace");
   assert.equal(
     await tagPreview
@@ -499,6 +507,10 @@ try {
       .locator(".create-tag-field-target .cj-tag-field__tag")
       .allTextContents(),
     ["New York"],
+  );
+  assert.equal(
+    await tagPreview.locator(".selected-locations-output output").innerText(),
+    "New York",
   );
   assert.equal(
     await tagPreview.evaluate(

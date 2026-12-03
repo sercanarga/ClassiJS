@@ -70,7 +70,7 @@ const states = [
         const change = event as CustomEvent<{ labels: string[] }>;
         const field = change.target;
         if (!(field instanceof HTMLElement)) return;
-        const selector = field.classList.contains("create-tag-field-target")
+        const selector = field.closest(".create-tag-field-target")
           ? ".selected-locations-output output"
           : ".selected-states-output output";
         const output = demo.querySelector(selector);
