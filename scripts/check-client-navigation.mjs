@@ -138,10 +138,27 @@ try {
     "",
   );
   await clientNavigate("message-boxes");
-  await page
-    .locator("#message-boxes-preview [data-cj-window-open=confirm-message]")
-    .click();
-  assert.equal(await page.locator("#confirm-message").getAttribute("open"), "");
+  for (const type of ["info", "question", "warning", "error"]) {
+    await page
+      .locator(`#message-boxes-preview [data-cj-window-open=${type}-message]`)
+      .click();
+    const messageBox = page.locator(`#${type}-message`);
+    const icon = messageBox.locator(`.cj-message-box__icon--${type}`);
+    assert.equal(await messageBox.getAttribute("open"), "");
+    assert.deepEqual(
+      await icon.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          width: style.width,
+          height: style.height,
+          background: style.backgroundImage !== "none",
+        };
+      }),
+      { width: "32px", height: "32px", background: true },
+    );
+    await messageBox.locator("[data-cj-window-close]").first().click();
+    assert.equal(await messageBox.getAttribute("open"), null);
+  }
 
   const closeFirstToast = async () => {
     const toasts = page.locator("#toasts-preview [data-cj-toast]");

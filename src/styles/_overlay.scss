@@ -320,44 +320,22 @@
   background: linear-gradient(#fff, #f9f9f9 48%, #e7e7e7 52%, #ececec);
 }
 .cj-message-box__icon {
-  position: relative;
   width: 32px;
   height: 32px;
   flex: none;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  color: #366da8;
+  background: center / contain no-repeat;
 }
-.cj-message-box__icon::before {
-  content: "i";
-  position: absolute;
-  inset: 3px 0 0;
-  font:
-    bold 23px/26px Georgia,
-    serif;
-  text-align: center;
+.cj-message-box__icon--info {
+  background-image: url("./message-info.svg");
 }
-.cj-message-box__icon--question::before {
-  content: "?";
+.cj-message-box__icon--question {
+  background-image: url("./message-question.svg");
 }
 .cj-message-box__icon--warning {
-  border-radius: 3px;
-  color: #c47a08;
-  transform: rotate(45deg) scale(0.78);
-}
-.cj-message-box__icon--warning::before {
-  content: "!";
-  transform: rotate(-45deg);
+  background-image: url("./message-warning.svg");
 }
 .cj-message-box__icon--error {
-  color: #b33a3a;
-}
-.cj-message-box__icon--error::before {
-  content: "×";
-  inset: 1px 0 0;
-  font:
-    bold 26px/26px Arial,
-    sans-serif;
+  background-image: url("./message-error.svg");
 }
 .cj-toast-region {
   position: fixed;

@@ -82,6 +82,17 @@ const installation = new JSDOM(
 const workList = new JSDOM(
   await readFile("dist/docs/work-list/index.html", "utf8"),
 ).window.document;
+const messageBoxes = new JSDOM(
+  await readFile("dist/docs/message-boxes/index.html", "utf8"),
+).window.document;
+assert.deepEqual(
+  [...messageBoxes.querySelectorAll(".cj-message-box__icon")].map((icon) =>
+    [...icon.classList]
+      .find((name) => name.startsWith("cj-message-box__icon--"))
+      ?.replace("cj-message-box__icon--", ""),
+  ),
+  ["info", "question", "warning", "error"],
+);
 assert.equal(workList.querySelector("h1")?.textContent.trim(), "Work List");
 assert.equal(workList.querySelectorAll("[data-cj-tree-view]").length, 1);
 assert.equal(workList.querySelectorAll('[role="progressbar"]').length, 0);

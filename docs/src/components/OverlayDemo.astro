@@ -140,7 +140,10 @@ const { page } = Astro.props;
 {page === "message-boxes" && (
   <div class="message-box-demo overlay-options-target">
     <Button data-cj-window-open="confirm-message">Confirm dialog</Button>
+    <Button data-cj-window-open="info-message">Info dialog</Button>
+    <Button data-cj-window-open="question-message">Question dialog</Button>
     <Button data-cj-window-open="warning-message">Warning dialog</Button>
+    <Button data-cj-window-open="error-message">Error dialog</Button>
     <MessageBox
       id="confirm-message"
       title="Confirm"
@@ -148,11 +151,30 @@ const { page } = Astro.props;
       buttons="ok-cancel"
     />
     <MessageBox
+      id="info-message"
+      title="Information"
+      message="Your changes were saved."
+      type="info"
+    />
+    <MessageBox
+      id="question-message"
+      title="Question"
+      message="Continue with this action?"
+      type="question"
+      buttons="yes-no"
+    />
+    <MessageBox
       id="warning-message"
       title="Warning"
       message="This action cannot be undone."
       type="warning"
       buttons="ok-cancel"
+    />
+    <MessageBox
+      id="error-message"
+      title="Error"
+      message="The request could not be completed."
+      type="error"
     />
   </div>
 )}
