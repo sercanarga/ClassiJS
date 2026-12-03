@@ -1,3 +1,5 @@
+import { createLoadingMask } from "./loading-mask.js";
+
 let nextId = 0;
 
 const booleanValue = (value) => value === "true";
@@ -150,6 +152,13 @@ export function createComboBox(root) {
   };
   const renderStatus = (text, state) => {
     list.replaceChildren();
+    list.classList.toggle("cj-combo-box__list--loading", state === "loading");
+    if (state === "loading") {
+      list.append(createLoadingMask(document, text));
+      visibleIndexes = [];
+      setActive(-1);
+      return;
+    }
     const status = document.createElement("div");
     status.className = "cj-combo-box__status";
     status.dataset.state = state;
@@ -161,6 +170,7 @@ export function createComboBox(root) {
   const render = (query = "") => {
     currentQuery = query;
     list.replaceChildren();
+    list.classList.remove("cj-combo-box__list--loading");
     const detailed = root.dataset.cjOptionLayout === "detailed";
     visibleIndexes = [];
     options().forEach((option, index) => {
@@ -529,6 +539,15 @@ export function createComboBox(root) {
   list.addEventListener("pointerdown", (event) => event.preventDefault(), {
     signal,
   });
+  list.addEventListener(
+    "pointermove",
+    (event) => {
+      const item = event.target.closest("[data-index]");
+      const index = Number(item?.dataset.index);
+      if (item && isEnabled(select.options[index])) setActive(index);
+    },
+    { signal },
+  );
   list.addEventListener(
     "click",
     (event) => {

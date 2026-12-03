@@ -10,9 +10,15 @@ const { checked = false, disabled = false, ...attributes } = Astro.props;
 <MenuItem checked={checked} disabled={disabled} {...attributes}>
   <slot />
   <Fragment slot="icon">
-    <slot name="icon" />
+    {Astro.slots.has("icon") ? (
+      <slot name="icon" />
+    ) : (
+      <span class="cj-menu-item__check-icon"></span>
+    )}
   </Fragment>
-  <Fragment slot="shortcut">
-    <slot name="shortcut" />
-  </Fragment>
+  {Astro.slots.has("shortcut") && (
+    <Fragment slot="shortcut">
+      <slot name="shortcut" />
+    </Fragment>
+  )}
 </MenuItem>

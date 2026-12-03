@@ -102,6 +102,21 @@ import 'classijs/styles.css';
   <ComboBoxOption value="co" meta="CO">Colorado</ComboBoxOption>
   <ComboBoxOption value="ny" meta="NY">New York</ComboBoxOption>
 </ComboBox>`;
+export const tagFieldExampleCode = `---
+import { TagField, TagFieldOption } from 'classijs';
+import 'classijs/styles.css';
+---
+<TagField
+  label="States"
+  name="states"
+  values={["ca"]}
+  createOnEnter
+  filterSelected
+>
+  <TagFieldOption value="ca">California</TagFieldOption>
+  <TagFieldOption value="co">Colorado</TagFieldOption>
+  <TagFieldOption value="ny">New York</TagFieldOption>
+</TagField>`;
 export const thumbnailExampleCode = `---
 import { ThumbnailItem, ThumbnailView } from 'classijs';
 import { faCalendarDays, faFont, faPalette } from '@fortawesome/free-solid-svg-icons';
@@ -295,7 +310,7 @@ import 'classijs/styles.css';
 import { Button, Toolbar, ToolbarFill, ToolbarSeparator } from 'classijs';
 import 'classijs/styles.css';
 ---
-<Toolbar label="Document commands"${overflow ? " overflow" : " reorderable"}>
+<Toolbar label="Document commands"${overflow ? ' overflow="menu"' : " reorderable"}>
   <Button>Open</Button>
   <Button>Save</Button>
   <ToolbarSeparator />

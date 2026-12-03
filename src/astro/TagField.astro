@@ -1,0 +1,108 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<
+  HTMLAttributes<"select">,
+  "multiple" | "readonly" | "size" | "value"
+> {
+  label?: string;
+  values?: Array<string | number>;
+  placeholder?: string;
+  editable?: boolean;
+  readOnly?: boolean;
+  createOnEnter?: boolean;
+  createOnBlur?: boolean;
+  filterSelected?: boolean;
+  minChars?: number;
+  queryMode?: "local" | "remote";
+  queryDelay?: number;
+  source?: string;
+  queryParam?: string;
+  displayKey?: string;
+  valueKey?: string;
+  match?: "startsWith" | "contains";
+  maxTags?: number;
+  stacked?: boolean;
+  removable?: boolean;
+  loadingText?: string;
+  noResultsText?: string;
+}
+
+const {
+  label,
+  values,
+  placeholder = "",
+  editable = true,
+  readOnly = false,
+  createOnEnter = false,
+  createOnBlur = false,
+  filterSelected = true,
+  minChars = 0,
+  queryMode = "local",
+  queryDelay = queryMode === "remote" ? 250 : 0,
+  source,
+  queryParam = "q",
+  displayKey = "label",
+  valueKey = "value",
+  match = "startsWith",
+  maxTags,
+  stacked = false,
+  removable = true,
+  loadingText = "Loading...",
+  noResultsText = "No matches",
+  id = `cj-tag-field-${crypto.randomUUID()}`,
+  class: className = "",
+  disabled = false,
+  required = false,
+  ...attributes
+} = Astro.props;
+---
+
+<div class:list={["cj-field", "cj-tag-field-field", className]}>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <div
+    class="cj-tag-field"
+    data-cj-tag-field
+    data-cj-values={values ? JSON.stringify(values.map(String)) : undefined}
+    data-cj-placeholder={placeholder}
+    data-cj-editable={String(editable)}
+    data-cj-read-only={String(readOnly)}
+    data-cj-create-on-enter={String(createOnEnter)}
+    data-cj-create-on-blur={String(createOnBlur)}
+    data-cj-filter-selected={String(filterSelected)}
+    data-cj-min-chars={String(Math.max(0, Math.floor(minChars)))}
+    data-cj-query-mode={queryMode}
+    data-cj-query-delay={String(Math.max(0, Math.floor(queryDelay)))}
+    data-cj-source={source}
+    data-cj-query-param={queryParam}
+    data-cj-display-key={displayKey}
+    data-cj-value-key={valueKey}
+    data-cj-match={match}
+    data-cj-max-tags={maxTags == null ? "" : String(Math.max(0, maxTags))}
+    data-cj-stacked={String(stacked)}
+    data-cj-removable={String(removable)}
+    data-cj-loading-text={loadingText}
+    data-cj-no-results-text={noResultsText}
+  >
+    <select
+      {...attributes}
+      id={id}
+      class="cj-field__input cj-tag-field__native"
+      multiple
+      disabled={disabled}
+      required={required}
+    >
+      <slot />
+    </select>
+  </div>
+</div>
+
+<script>
+  import { initTagFields } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initTagFields);
+</script>

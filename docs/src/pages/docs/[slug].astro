@@ -12,6 +12,7 @@ import FieldDemo from "@docs/components/FieldDemo.astro";
 import FormDemo from "@docs/components/FormDemo.astro";
 import FieldGroupDemo from "@docs/components/FieldGroupDemo.astro";
 import ComboBoxDemo from "@docs/components/ComboBoxDemo.astro";
+import TagFieldDemo from "@docs/components/TagFieldDemo.astro";
 import PickerDemo from "@docs/components/PickerDemo.astro";
 import PanelDemo from "@docs/components/PanelDemo.astro";
 import CategoryPage from "@docs/components/CategoryPage.astro";
@@ -31,6 +32,7 @@ import {
   formExampleCode,
   fieldGroupExampleCode,
   comboBoxExampleCode,
+  tagFieldExampleCode,
   panelExampleCode,
   thumbnailExampleCode,
   treeExampleCode,
@@ -70,6 +72,7 @@ const isField = [
 const isForm = page.id === "forms-fieldsets";
 const isFieldGroup = page.id === "field-groups";
 const isComboBox = page.id === "combo-box";
+const isTagField = page.id === "tag-field";
 const category = page.category;
 const guideDescriptions = {
   overview:
@@ -109,9 +112,11 @@ const code = isTab
                       ? fieldGroupExampleCode
                       : isComboBox
                         ? comboBoxExampleCode
-                        : isThumbnail
-                          ? thumbnailExampleCode
-                          : buttonExampleCode(page.id);
+                        : isTagField
+                          ? tagFieldExampleCode
+                          : isThumbnail
+                            ? thumbnailExampleCode
+                            : buttonExampleCode(page.id);
 ---
 
 <DocsLayout
@@ -170,6 +175,8 @@ const code = isTab
           <FieldGroupDemo />
         ) : isComboBox ? (
           <ComboBoxDemo />
+        ) : isTagField ? (
+          <TagFieldDemo />
         ) : isThumbnail ? (
           <ThumbnailViewDemo />
         ) : (

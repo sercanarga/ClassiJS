@@ -424,9 +424,22 @@ body {
   color: #4a5664;
 }
 .toolbar-overflow-example {
-  width: min(100%, 360px);
+  display: grid;
+  width: min(100%, 380px);
   min-width: 210px;
-  overflow: hidden;
+  gap: 14px;
+}
+.toolbar-overflow-example__item {
+  min-width: 0;
+}
+.toolbar-overflow-example__item > span {
+  display: block;
+  margin: 0 0 4px 2px;
+  color: #4d4d4d;
+  font: 11px/16px var(--cj-font);
+}
+.toolbar-overflow-example__item--vertical > .cj-toolbar {
+  height: 126px;
 }
 .status-bar-examples {
   display: grid;
@@ -593,6 +606,17 @@ body {
   gap: 5px;
 }
 .combo-box-examples .cj-combo-box {
+  min-width: 0;
+}
+.tag-field-examples {
+  width: 470px;
+  max-width: 100%;
+  gap: 5px;
+}
+.tag-field-examples > .cj-field {
+  gap: 5px;
+}
+.tag-field-examples .cj-tag-field {
   min-width: 0;
 }
 .field-types-form

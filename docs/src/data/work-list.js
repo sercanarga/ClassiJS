@@ -7,6 +7,7 @@ const availableComponents = [
   "Forms and fieldsets",
   "Field groups",
   "Combo box",
+  "Tag field",
   "Checkbox and radio",
   "Pickers",
   "Trees",
@@ -19,7 +20,6 @@ const nextGroup = {
   id: "form-composition",
   title: "Advanced forms",
   items: [
-    "Tag field",
     "Multi-select",
     "Slider",
     "Rating",

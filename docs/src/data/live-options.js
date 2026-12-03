@@ -120,7 +120,11 @@ function configuredOptions(page, component) {
         ["bottom", "Bottom"],
         ["left", "Left"],
       ]),
-      overflow: toggle(page.id === "toolbar-overflow"),
+      overflow: select(page.id === "toolbar-overflow" ? "menu" : "", [
+        ["", "Off"],
+        ["menu", "Menu"],
+        ["scroller", "Scroller"],
+      ]),
       reorderable: toggle(page.id === "basic-toolbar"),
     };
   if (component === "Breadcrumb") return { label: text("Project location") };
@@ -392,6 +396,47 @@ function configuredOptions(page, component) {
     return {
       value: text("al"),
       meta: text("AL"),
+      description: text("The Heart of Dixie"),
+      disabled: toggle(),
+      selected: toggle(),
+    };
+  if (component === "TagField")
+    return {
+      label: text("Select state(s)"),
+      name: text("states"),
+      values: text("ca"),
+      placeholder: text("Choose states"),
+      editable: toggle(true),
+      readOnly: toggle(),
+      createOnEnter: toggle(),
+      createOnBlur: toggle(),
+      filterSelected: toggle(true),
+      minChars: { kind: "number", value: "0" },
+      queryMode: select("local", [
+        ["local", "Local"],
+        ["remote", "Remote"],
+      ]),
+      queryDelay: { kind: "number", value: "0" },
+      source: text(),
+      queryParam: text("q"),
+      displayKey: text("label"),
+      valueKey: text("value"),
+      match: select("startsWith", [
+        ["startsWith", "Starts with"],
+        ["contains", "Contains"],
+      ]),
+      maxTags: { kind: "number", value: "" },
+      stacked: toggle(),
+      removable: toggle(true),
+      loadingText: text("Loading..."),
+      noResultsText: text("No matches"),
+      disabled: toggle(),
+      required: toggle(),
+      class: text(),
+    };
+  if (component === "TagFieldOption")
+    return {
+      value: text("al"),
       description: text("The Heart of Dixie"),
       disabled: toggle(),
       selected: toggle(),

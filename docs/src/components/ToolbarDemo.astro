@@ -123,14 +123,43 @@ const actions = [
 
 {page === "toolbar-overflow" && (
   <div class="toolbar-overflow-example toolbar-options-target">
-    <Toolbar label="Overflow commands" overflow>
-      {actions.map(([label, icon]) => (
-        <Button>
-          <Icon icon={icon} />
-          {label}
-        </Button>
-      ))}
-    </Toolbar>
+    <div class="toolbar-overflow-example__item">
+      <span>Menu overflow</span>
+      <Toolbar label="Menu overflow commands" overflow="menu">
+        {actions.map(([label, icon]) => (
+          <Button>
+            <Icon icon={icon} />
+            {label}
+          </Button>
+        ))}
+      </Toolbar>
+    </div>
+    <div class="toolbar-overflow-example__item">
+      <span>Horizontal scroller</span>
+      <Toolbar label="Scrollable commands" overflow="scroller">
+        {actions.map(([label, icon]) => (
+          <Button>
+            <Icon icon={icon} />
+            {label}
+          </Button>
+        ))}
+      </Toolbar>
+    </div>
+    <div class="toolbar-overflow-example__item toolbar-overflow-example__item--vertical">
+      <span>Vertical scroller</span>
+      <Toolbar
+        label="Vertically scrollable commands"
+        orientation="vertical"
+        overflow="scroller"
+      >
+        {actions.map(([label, icon]) => (
+          <Button>
+            <Icon icon={icon} />
+            {label}
+          </Button>
+        ))}
+      </Toolbar>
+    </div>
   </div>
 )}
 
@@ -144,7 +173,7 @@ const actions = [
         <MenuSeparator />
         <MenuItem disabled>Restore</MenuItem>
       </MenuButton>
-      <MenuButton label="View">
+      <MenuButton label="View" class="toolbar-view-menu">
         <CheckMenuItem checked>Toolbar</CheckMenuItem>
         <CheckMenuItem>Status bar</CheckMenuItem>
         <MenuSeparator />

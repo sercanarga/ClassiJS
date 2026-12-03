@@ -36,6 +36,17 @@ assert.equal(
   "state",
 );
 assert.equal(document.querySelectorAll("#fixture-combo-box option").length, 2);
+assert.equal(
+  document.querySelector("#fixture-tag-field")?.getAttribute("name"),
+  "states",
+);
+assert.equal(document.querySelector("#fixture-tag-field")?.multiple, true);
+assert.deepEqual(
+  [...document.querySelectorAll("#fixture-tag-field option:checked")].map(
+    (option) => option.value,
+  ),
+  ["ca", "co"],
+);
 const decorativeIcon = document.getElementById("fixture-decorative-icon");
 assert.equal(decorativeIcon.getAttribute("viewBox"), "0 0 16 16");
 assert.equal(decorativeIcon.getAttribute("width"), "20");

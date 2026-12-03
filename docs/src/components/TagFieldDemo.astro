@@ -1,0 +1,83 @@
+---
+import DisplayField from "@classijs/astro/DisplayField.astro";
+import Form from "@classijs/astro/Form.astro";
+import TagField from "@classijs/astro/TagField.astro";
+import TagFieldOption from "@classijs/astro/TagFieldOption.astro";
+
+const states = [
+  ["al", "Alabama"],
+  ["ak", "Alaska"],
+  ["az", "Arizona"],
+  ["ca", "California"],
+  ["co", "Colorado"],
+  ["ct", "Connecticut"],
+  ["fl", "Florida"],
+  ["ny", "New York"],
+  ["tx", "Texas"],
+  ["wa", "Washington"],
+];
+---
+
+<Form labelWidth={110} class="tag-field-examples" data-tag-field-demo>
+  <DisplayField
+    class="selected-states-output"
+    label="Selected states"
+    value="California"
+  />
+  <TagField
+    class="tag-field-options-target"
+    label="Select state(s)"
+    name="states"
+    values={["ca"]}
+    minChars={0}
+    filterSelected
+  >
+    {states.map(([value, label]) => (
+      <TagFieldOption value={value} selected={value === "ca"}>
+        {label}
+      </TagFieldOption>
+    ))}
+  </TagField>
+
+  <DisplayField
+    class="selected-locations-output"
+    label="Selected locations"
+    value="New York"
+  />
+  <TagField
+    class="create-tag-field-target"
+    label="Select/add location"
+    name="locations"
+    values={["ny"]}
+    createOnEnter
+    createOnBlur
+    filterSelected
+  >
+    {states.map(([value, label]) => (
+      <TagFieldOption value={value} selected={value === "ny"}>
+        {label}
+      </TagFieldOption>
+    ))}
+  </TagField>
+</Form>
+
+<script>
+  const bindTagFieldDemo = () => {
+    for (const demo of document.querySelectorAll("[data-tag-field-demo]")) {
+      if (demo.hasAttribute("data-tag-demo-ready")) continue;
+      demo.setAttribute("data-tag-demo-ready", "true");
+      demo.addEventListener("cj-tag-field-change", (event) => {
+        const change = event as CustomEvent<{ labels: string[] }>;
+        const field = change.target;
+        if (!(field instanceof HTMLElement)) return;
+        const selector = field.classList.contains("create-tag-field-target")
+          ? ".selected-locations-output output"
+          : ".selected-states-output output";
+        const output = demo.querySelector(selector);
+        if (output) output.textContent = change.detail.labels.join(", ");
+      });
+    }
+  };
+  document.addEventListener("astro:page-load", bindTagFieldDemo);
+  bindTagFieldDemo();
+</script>

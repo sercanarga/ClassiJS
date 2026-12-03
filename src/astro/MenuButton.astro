@@ -7,6 +7,8 @@ interface Props {
   arrowPosition?: "right" | "bottom";
   iconPosition?: "left" | "top" | "right" | "bottom";
   textAlign?: "left" | "center" | "right";
+  class?: string;
+  [key: `data-${string}`]: string | boolean | undefined;
 }
 const {
   label,
@@ -15,6 +17,8 @@ const {
   arrowPosition = "right",
   iconPosition = "left",
   textAlign = "center",
+  class: className = "",
+  ...attributes
 } = Astro.props;
 ---
 
@@ -25,6 +29,8 @@ const {
   arrowPosition={arrowPosition}
   iconPosition={iconPosition}
   textAlign={textAlign}
+  class={className}
+  {...attributes}
 >
   <Fragment slot="label">
     <slot name="label">{label}</slot>

@@ -299,6 +299,11 @@ export const groups = [
         "Filter local choices, query remote data and render detailed options.",
       ),
       item(
+        "tag-field",
+        "Tag Field",
+        "Select multiple values and create removable tags.",
+      ),
+      item(
         "number-field",
         "Number Field",
         "Enter bounded values with optional spinner controls.",

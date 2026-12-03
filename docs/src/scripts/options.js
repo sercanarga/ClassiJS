@@ -328,6 +328,55 @@ export function initOptions(createTabs, createExtraOptions) {
           }),
         );
       }
+    } else if (form.dataset.page === "tag-field") {
+      const fieldRoot = preview.querySelector(".tag-field-options-target");
+      const tagField = fieldRoot?.querySelector("[data-cj-tag-field]");
+      if (!tagField) return;
+      if (field.dataset.component === "TagField") {
+        if (option === "class") {
+          const previous = fieldRoot.dataset.cjLiveOptionClass || "";
+          previous
+            .split(/\s+/)
+            .filter(Boolean)
+            .forEach((name) => fieldRoot.classList.remove(name));
+          field.value
+            .split(/\s+/)
+            .filter(Boolean)
+            .forEach((name) => fieldRoot.classList.add(name));
+          fieldRoot.dataset.cjLiveOptionClass = field.value;
+          return;
+        }
+        const value =
+          field.type === "checkbox"
+            ? checked
+            : field.type === "number"
+              ? option === "maxTags" && field.value === ""
+                ? ""
+                : Number(field.value)
+              : field.value;
+        tagField.dispatchEvent(
+          new preview.ownerDocument.defaultView.CustomEvent(
+            "cj-tag-field-options",
+            { detail: { [option]: value } },
+          ),
+        );
+        return;
+      }
+      const select = tagField.querySelector("select");
+      const tagOption = select?.options[0];
+      if (!tagOption) return;
+      if (option === "value") tagOption.value = field.value;
+      if (option === "description")
+        tagOption.dataset.cjTagDescription = field.value;
+      if (option === "disabled") tagOption.disabled = checked;
+      if (option === "selected") {
+        tagOption.selected = checked;
+        select.dispatchEvent(
+          new preview.ownerDocument.defaultView.Event("change", {
+            bubbles: true,
+          }),
+        );
+      }
     } else if (form.dataset.kind === "thumbnail") {
       const view = preview.querySelector(".cj-thumbnail-view");
       const item = view?.querySelector(".cj-thumbnail-item");

@@ -176,11 +176,7 @@
   top: 50%;
   width: 16px;
   height: 16px;
-  background: repeating-conic-gradient(
-    #555 0deg 15deg,
-    transparent 15deg 45deg
-  );
-  mask: radial-gradient(transparent 0 3px, #000 4px 7px, transparent 8px);
+  background: url("./loading-mask.svg") center / 16px 16px no-repeat;
   translate: 0 -50%;
   animation: cj-spin 0.8s linear infinite;
 }
@@ -440,16 +436,10 @@
   display: none;
 }
 .cj-tabs__add-icon {
-  display: inline-grid;
-  place-items: center;
+  display: inline-block;
   width: 13px;
   height: 13px;
-  border-radius: 50%;
-  background: #69a348;
-  color: white;
-  font:
-    bold 12px/1 arial,
-    sans-serif;
+  background: url("./tab-add.svg") center / 13px 13px no-repeat;
 }
 .cj-tabs__scroll {
   --cj-scroll-x: -18px;

@@ -4,6 +4,7 @@ export { createTree, createTreeSearch, initTrees } from "./tree.js";
 export { createSplitter } from "./splitter.js";
 export { createSelectField, initSelectFields } from "./select-field.js";
 export { createComboBox, initComboBoxes } from "./combo-box.js";
+export { createTagField, initTagFields } from "./tag-field.js";
 export { createNumberField, initNumberFields } from "./number-field.js";
 export { createFileField, initFileFields } from "./file-field.js";
 export { createFieldset, initFieldsets } from "./fieldset.js";

@@ -72,3 +72,33 @@ test("moves trailing actions into the overflow menu", async () => {
   assert.equal(items.children.length, 3);
   dom.window.close();
 });
+
+test("scrolls overflowing toolbar items with directional controls", async () => {
+  const { dom, document } = environment(`
+    <div data-cj-toolbar data-toolbar-overflow-enabled="true" data-toolbar-overflow-mode="scroller" aria-orientation="horizontal">
+      <button data-toolbar-scroll="backward" hidden></button>
+      <div data-toolbar-items><button>One</button><button>Two</button></div>
+      <button data-toolbar-scroll="forward" hidden></button>
+    </div>
+  `);
+  const root = document.querySelector("[data-cj-toolbar]");
+  const items = root.querySelector("[data-toolbar-items]");
+  Object.defineProperty(items, "clientWidth", { get: () => 100 });
+  Object.defineProperty(items, "scrollWidth", { get: () => 240 });
+  items.scrollBy = ({ left = 0 }) => {
+    items.scrollLeft += left;
+  };
+  const controller = createToolbar(root);
+  await Promise.resolve();
+  const backward = root.querySelector('[data-toolbar-scroll="backward"]');
+  const forward = root.querySelector('[data-toolbar-scroll="forward"]');
+  assert.equal(backward.hidden, false);
+  assert.equal(backward.disabled, true);
+  assert.equal(forward.hidden, false);
+  assert.equal(forward.disabled, false);
+  forward.click();
+  assert.equal(items.scrollLeft, 75);
+  assert.equal(backward.disabled, false);
+  controller.destroy();
+  dom.window.close();
+});

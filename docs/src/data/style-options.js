@@ -215,6 +215,24 @@ export function styleOptions(page) {
         ["Status text", "--cj-combo-box-status-color", "#666666"],
       ],
     };
+  if (page.id === "tag-field")
+    return {
+      title: "Tag field styles",
+      filename: "_forms.scss",
+      source: formSource,
+      tokens: [
+        ...styles.field.tokens,
+        ["Tag background", "--cj-tag-background", "#DFE9F6"],
+        ["Tag border", "--cj-tag-border-color", "#99BCE8"],
+        ["Tag text", "--cj-tag-color", "#000000"],
+        ["Tag hover background", "--cj-tag-hover-background", "#AFC9E9"],
+        ["Tag hover border", "--cj-tag-hover-border-color", "#679BDD"],
+        ["Selected background", "--cj-tag-selected-background", "#6F96C7"],
+        ["Selected border", "--cj-tag-selected-border-color", "#2D6CBB"],
+        ["Selected text", "--cj-tag-selected-color", "#FFFFFF"],
+        ["Status text", "--cj-tag-status-color", "#666666"],
+      ],
+    };
   if (page.id === "color-field")
     return {
       title: "Color field styles",

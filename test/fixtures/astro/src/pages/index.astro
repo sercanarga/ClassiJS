@@ -23,6 +23,8 @@ import {
   RadioGroup,
   ComboBox,
   ComboBoxOption,
+  TagField,
+  TagFieldOption,
   Form,
   Icon,
   NumberField,
@@ -102,6 +104,21 @@ const fixtureIcon = {
           Colorado
         </ComboBoxOption>
       </ComboBox>
+      <TagField
+        id="fixture-tag-field"
+        label="States:"
+        name="states"
+        values={["ca", "co"]}
+        createOnEnter
+      >
+        <TagFieldOption value="ca" selected>
+          California
+        </TagFieldOption>
+        <TagFieldOption value="co" selected>
+          Colorado
+        </TagFieldOption>
+        <TagFieldOption value="ny">New York</TagFieldOption>
+      </TagField>
     </Form>
     <Button>Save</Button>
     <Icon

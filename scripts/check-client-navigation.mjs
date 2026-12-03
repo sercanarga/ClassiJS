@@ -443,6 +443,70 @@ try {
     true,
   );
 
+  await clientNavigate("tag-field");
+  const tagPreview = page.locator("#tag-field-preview");
+  const tagInputs = tagPreview.getByRole("combobox");
+  assert.equal(await tagInputs.count(), 2);
+  const stateTags = tagPreview.locator(
+    ".tag-field-options-target .cj-tag-field__tag",
+  );
+  assert.deepEqual(await stateTags.allTextContents(), ["California"]);
+  await tagInputs.nth(0).click();
+  const tagOptions = page.locator(
+    ".cj-tag-field__list:not([hidden]) [role=option]",
+  );
+  assert.equal(
+    (await tagOptions.allTextContents()).includes("California"),
+    false,
+  );
+  await tagOptions.filter({ hasText: "Colorado" }).click();
+  assert.deepEqual(await stateTags.allTextContents(), [
+    "California",
+    "Colorado",
+  ]);
+  assert.deepEqual(
+    await tagPreview
+      .locator('input[type="hidden"][name="states"]')
+      .evaluateAll((fields) => fields.map((field) => field.value)),
+    ["ca", "co"],
+  );
+  assert.equal(
+    await tagPreview.locator(".selected-states-output output").innerText(),
+    "California, Colorado",
+  );
+  await stateTags.nth(0).locator(".cj-tag-field__remove").click();
+  assert.deepEqual(await stateTags.allTextContents(), ["Colorado"]);
+  const customTagInput = tagInputs.nth(1);
+  await customTagInput.fill("Berlin");
+  await customTagInput.press("Enter");
+  assert.deepEqual(
+    await tagPreview
+      .locator(".create-tag-field-target .cj-tag-field__tag")
+      .allTextContents(),
+    ["New York", "Berlin"],
+  );
+  await customTagInput.press("Backspace");
+  assert.equal(
+    await tagPreview
+      .locator(".create-tag-field-target .cj-tag-field__tag")
+      .nth(1)
+      .getAttribute("data-active"),
+    "",
+  );
+  await customTagInput.press("Backspace");
+  assert.deepEqual(
+    await tagPreview
+      .locator(".create-tag-field-target .cj-tag-field__tag")
+      .allTextContents(),
+    ["New York"],
+  );
+  assert.equal(
+    await tagPreview.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1,
+    ),
+    true,
+  );
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/docs/work-list/`, { waitUntil: "networkidle" });
   const mobileToggle = page.locator("[data-gallery-nav-toggle]");

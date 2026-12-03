@@ -265,8 +265,13 @@ export function createExtraOptions({
       }
       if (option === "reorderable")
         toolbar.toggleAttribute("data-toolbar-reorderable", value);
-      if (option === "overflow")
-        toolbar.setAttribute("data-toolbar-overflow-enabled", String(value));
+      if (option === "overflow") {
+        toolbar.setAttribute(
+          "data-toolbar-overflow-enabled",
+          String(Boolean(value)),
+        );
+        if (value) toolbar.setAttribute("data-toolbar-overflow-mode", value);
+      }
       createToolbar(toolbar)?.refresh();
       return true;
     }

@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"option"> {
+  value: string | number;
+  description?: string;
+}
+
+const { description, ...attributes } = Astro.props;
+---
+
+<option {...attributes} data-cj-tag-description={description}>
+  <slot />
+</option>

@@ -10,9 +10,15 @@ export function createToolbar(root) {
   const items = root.querySelector("[data-toolbar-items]");
   const overflow = root.querySelector("[data-toolbar-overflow]");
   const overflowTarget = root.querySelector("[data-toolbar-overflow-target]");
+  const scrollers = [
+    ...root.querySelectorAll(":scope > [data-toolbar-scroll]"),
+  ];
   const reorderable = () => root.hasAttribute("data-toolbar-reorderable");
   const overflowEnabled = () =>
     root.getAttribute("data-toolbar-overflow-enabled") !== "false";
+  const overflowMode = () =>
+    root.getAttribute("data-toolbar-overflow-mode") ||
+    (overflow ? "menu" : scrollers.length ? "scroller" : "none");
   const originalMenuState = new WeakMap();
   let dragged = null;
 
@@ -31,13 +37,55 @@ export function createToolbar(root) {
     });
   };
 
+  const scrollMetrics = () => {
+    const vertical = root.getAttribute("aria-orientation") === "vertical";
+    return vertical
+      ? {
+          position: items?.scrollTop ?? 0,
+          viewport: items?.clientHeight ?? 0,
+          extent: items?.scrollHeight ?? 0,
+        }
+      : {
+          position: items?.scrollLeft ?? 0,
+          viewport: items?.clientWidth ?? 0,
+          extent: items?.scrollWidth ?? 0,
+        };
+  };
+
+  const refreshScrollers = () => {
+    if (!items || !scrollers.length) return;
+    const { position, viewport, extent } = scrollMetrics();
+    const maximum = Math.max(0, extent - viewport);
+    const visible =
+      overflowEnabled() && overflowMode() === "scroller" && maximum > 0;
+    scrollers.forEach((button) => {
+      button.hidden = !visible;
+      const backward = button.dataset.toolbarScroll === "backward";
+      button.disabled = backward ? position <= 0 : position >= maximum - 1;
+    });
+  };
+
   const refresh = () => {
-    if (!items || !overflow || !overflowTarget) return;
+    if (!items) return;
     restore();
     if (!overflowEnabled()) {
-      overflow.hidden = true;
+      if (overflow) overflow.hidden = true;
+      scrollers.forEach((button) => (button.hidden = true));
       return;
     }
+    if (overflowMode() === "scroller") {
+      if (overflow) overflow.hidden = true;
+      refreshScrollers();
+      root.dispatchEvent(
+        new CustomEvent("cj-toolbar-overflow", {
+          bubbles: true,
+          detail: { mode: "scroller", count: 0 },
+        }),
+      );
+      return;
+    }
+    scrollers.forEach((button) => (button.hidden = true));
+    if (!overflow || !overflowTarget) return;
     overflow.hidden = false;
     const candidates = () =>
       [...items.children].filter(
@@ -61,9 +109,26 @@ export function createToolbar(root) {
     root.dispatchEvent(
       new CustomEvent("cj-toolbar-overflow", {
         bubbles: true,
-        detail: { count: overflowTarget.children.length },
+        detail: { mode: "menu", count: overflowTarget.children.length },
       }),
     );
+  };
+
+  const onScrollerClick = (event) => {
+    const button = event.currentTarget;
+    if (!items || button.disabled) return;
+    const direction = button.dataset.toolbarScroll === "backward" ? -1 : 1;
+    const vertical = root.getAttribute("aria-orientation") === "vertical";
+    const amount = Math.max(
+      1,
+      Math.round((vertical ? items.clientHeight : items.clientWidth) * 0.75),
+    );
+    const offset = direction * amount;
+    if (typeof items.scrollBy === "function") {
+      items.scrollBy(vertical ? { top: offset } : { left: offset });
+    } else if (vertical) items.scrollTop += offset;
+    else items.scrollLeft += offset;
+    refreshScrollers();
   };
 
   const setDraggable = () => {
@@ -138,6 +203,10 @@ export function createToolbar(root) {
   root.addEventListener("dragstart", onDragstart);
   root.addEventListener("dragover", onDragover);
   root.addEventListener("dragend", onDragend);
+  items?.addEventListener("scroll", refreshScrollers, { passive: true });
+  scrollers.forEach((button) =>
+    button.addEventListener("click", onScrollerClick),
+  );
   const observer =
     typeof ResizeObserver === "undefined" ? null : new ResizeObserver(refresh);
   observer?.observe(root);
@@ -157,6 +226,10 @@ export function createToolbar(root) {
       root.removeEventListener("dragstart", onDragstart);
       root.removeEventListener("dragover", onDragover);
       root.removeEventListener("dragend", onDragend);
+      items?.removeEventListener("scroll", refreshScrollers);
+      scrollers.forEach((button) =>
+        button.removeEventListener("click", onScrollerClick),
+      );
       controllers.delete(root);
     },
   };

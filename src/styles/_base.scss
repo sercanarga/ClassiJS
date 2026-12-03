@@ -17,6 +17,7 @@
 .cj-month-picker,
 .cj-select__list,
 .cj-combo-box__list,
+.cj-tag-field__list,
 .cj-progress,
 .cj-tooltip__surface,
 .cj-loading-mask__inner,
@@ -48,6 +49,10 @@
 .cj-popover__header,
 .cj-window__footer,
 .cj-status-bar__actions {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cj-tag-field__tag {
   user-select: none;
   -webkit-user-select: none;
 }

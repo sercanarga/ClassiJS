@@ -1815,6 +1815,54 @@ try {
   await option("ComboBoxOption", "disabled").check();
   assert.equal(await combo.locator("select option").first().isDisabled(), true);
 
+  await open("tag-field");
+  const tagField = page.locator(
+    "#tag-field-preview .tag-field-options-target [data-cj-tag-field]",
+  );
+  const tagInput = tagField.getByRole("combobox");
+  await commit(option("TagField", "label"), "States:");
+  assert.equal(
+    await page
+      .locator("#tag-field-preview .tag-field-options-target .cj-field__label")
+      .innerText(),
+    "States:",
+  );
+  await commit(option("TagField", "values"), "ca,co");
+  assert.deepEqual(
+    await tagField.locator(".cj-tag-field__tag").allTextContents(),
+    ["California", "Colorado"],
+  );
+  await option("TagField", "stacked").check();
+  assert.equal(
+    await tagField.evaluate((element) =>
+      element.classList.contains("cj-tag-field--stacked"),
+    ),
+    true,
+  );
+  await option("TagField", "removable").uncheck();
+  assert.equal(await tagField.locator(".cj-tag-field__remove").count(), 0);
+  await option("TagField", "readOnly").check();
+  assert.equal(await tagInput.getAttribute("readonly"), "");
+  assert.equal(
+    await tagField.locator(".cj-tag-field__trigger").isDisabled(),
+    true,
+  );
+  await option("TagField", "readOnly").uncheck();
+  await optionTab("TagFieldOption").click();
+  await commit(option("TagFieldOption", "description"), "Updated state");
+  assert.equal(
+    await tagField
+      .locator("select option")
+      .first()
+      .getAttribute("data-cj-tag-description"),
+    "Updated state",
+  );
+  await option("TagFieldOption", "disabled").check();
+  assert.equal(
+    await tagField.locator("select option").first().isDisabled(),
+    true,
+  );
+
   await open("toasts");
   await optionTab("Toast").click();
   const toast = page.locator("#toasts-preview .cj-toast").first();
@@ -1849,6 +1897,14 @@ try {
       .evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
     true,
     "combo boxes should not overflow at 390px",
+  );
+  await page.goto(`${baseURL}/docs/tag-field/`, { waitUntil: "networkidle" });
+  assert.equal(
+    await page
+      .locator("#tag-field-preview")
+      .evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+    true,
+    "tag fields should not overflow at 390px",
   );
   for (const buttonPage of allPages.filter(({ kind }) => kind === "button")) {
     await page.goto(`${baseURL}${buttonPage.href}`, {

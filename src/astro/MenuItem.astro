@@ -31,7 +31,16 @@ const Tag = href && !disabled ? "a" : "button";
   {...attributes}
 >
   <span class="cj-menu-item__icon" aria-hidden="true">
-    <slot name="icon" />
+    <slot name="icon">
+      {checked !== undefined && (
+        <span
+          class:list={[
+            "cj-menu-item__check-icon",
+            role === "menuitemradio" && "cj-menu-item__check-icon--radio",
+          ]}
+        ></span>
+      )}
+    </slot>
   </span>
   <span class="cj-menu-item__label">
     <slot />

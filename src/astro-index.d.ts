@@ -36,6 +36,8 @@ export { default as SegmentedButton } from "./astro/SegmentedButton.astro";
 export { default as SelectField } from "./astro/SelectField.astro";
 export { default as ComboBox } from "./astro/ComboBox.astro";
 export { default as ComboBoxOption } from "./astro/ComboBoxOption.astro";
+export { default as TagField } from "./astro/TagField.astro";
+export { default as TagFieldOption } from "./astro/TagFieldOption.astro";
 export { default as Splitter } from "./astro/Splitter.astro";
 export { default as SplitButton } from "./astro/SplitButton.astro";
 export { default as Tab } from "./astro/Tab.astro";

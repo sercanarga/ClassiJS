@@ -6,6 +6,7 @@ import {
   createNumberField,
   createFileField,
   createComboBox,
+  createTagField,
   createFieldContainer,
   createChoiceGroup,
   createDatePicker,
@@ -24,6 +25,7 @@ import {
   initFieldContainers,
   initChoiceGroups,
   initComboBoxes,
+  initTagFields,
   initTrees,
   createToolbar,
   initToolbars,
@@ -61,6 +63,7 @@ createSplitter(button, root).destroy();
 createNumberField(root)?.destroy();
 createFileField(root)?.destroy();
 createComboBox(root)?.query("cal");
+createTagField(root)?.setValues(["ca", "co"]);
 createFieldContainer(root)?.setDisabled(false);
 createChoiceGroup(root)?.setValue(["express"]);
 createTemporalField(root)?.destroy();
@@ -75,6 +78,7 @@ initColorFields(root)();
 initFieldContainers(root)();
 initChoiceGroups(root)();
 initComboBoxes(root)();
+initTagFields(root)();
 createToolbar(root)?.refresh();
 initToolbars(root)();
 createTooltip(root)?.show();

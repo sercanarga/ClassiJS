@@ -4,7 +4,7 @@ interface Props {
   label: string;
   orientation?: "horizontal" | "vertical";
   dock?: "top" | "right" | "bottom" | "left";
-  overflow?: boolean;
+  overflow?: boolean | "menu" | "scroller";
   reorderable?: boolean;
   class?: string;
 }
@@ -17,6 +17,7 @@ const {
   class: className = "",
   ...attributes
 } = Astro.props;
+const overflowMode = overflow === true ? "menu" : overflow || undefined;
 const enhanced = overflow || reorderable;
 ---
 
@@ -32,15 +33,36 @@ const enhanced = overflow || reorderable;
   aria-orientation={orientation}
   data-cj-toolbar={enhanced ? "" : undefined}
   data-toolbar-reorderable={reorderable ? "" : undefined}
-  data-toolbar-overflow-enabled={overflow ? "true" : undefined}
+  data-toolbar-overflow-enabled={overflowMode ? "true" : undefined}
+  data-toolbar-overflow-mode={overflowMode}
   {...attributes}
 >
   {enhanced ? (
     <>
+      {overflowMode && (
+        <button
+          class="cj-toolbar__scroller cj-toolbar__scroller--start"
+          type="button"
+          aria-label={orientation === "vertical" ? "Scroll up" : "Scroll left"}
+          data-toolbar-scroll="backward"
+          hidden
+        ></button>
+      )}
       <div class="cj-toolbar__items" data-toolbar-items>
         <slot />
       </div>
-      {overflow && (
+      {overflowMode && (
+        <button
+          class="cj-toolbar__scroller cj-toolbar__scroller--end"
+          type="button"
+          aria-label={
+            orientation === "vertical" ? "Scroll down" : "Scroll right"
+          }
+          data-toolbar-scroll="forward"
+          hidden
+        ></button>
+      )}
+      {overflowMode && (
         <MenuPopup
           label="More actions"
           class="cj-toolbar__overflow"

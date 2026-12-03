@@ -55,37 +55,21 @@
 .cj-popover__close,
 .cj-toast__close,
 .cj-window__close {
+  appearance: none;
   position: relative;
   width: 15px;
   height: 15px;
   flex: none;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: url("./overlay-close.svg") center / 15px 15px no-repeat;
   cursor: pointer;
 }
-.cj-tooltip__close::before,
-.cj-tooltip__close::after,
-.cj-popover__close::before,
-.cj-popover__close::after,
-.cj-toast__close::before,
-.cj-toast__close::after,
-.cj-window__close::before,
-.cj-window__close::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  left: 2px;
-  width: 11px;
-  height: 1px;
-  background: currentColor;
-  transform: rotate(45deg);
-}
-.cj-tooltip__close::after,
-.cj-popover__close::after,
-.cj-toast__close::after,
-.cj-window__close::after {
-  transform: rotate(-45deg);
+.cj-tooltip__close:hover,
+.cj-popover__close:hover,
+.cj-toast__close:hover,
+.cj-window__close:hover {
+  background-image: url("./overlay-close-hover.svg");
 }
 .cj-tooltip__close:focus-visible,
 .cj-popover__close:focus-visible,
@@ -256,13 +240,6 @@
 }
 .cj-window__close {
   translate: 0 -0.5px;
-}
-.cj-window__close::before,
-.cj-window__close::after {
-  content: none;
-}
-.cj-window__close-icon {
-  display: block;
 }
 .cj-window__body {
   box-sizing: border-box;

@@ -70,6 +70,27 @@ export declare function createComboBox(
   root: HTMLElement,
 ): ComboBoxController | undefined;
 export declare function initComboBoxes(root?: ParentNode): () => void;
+export interface TagFieldController {
+  open(): void;
+  close(): void;
+  query(value: string): void;
+  values(): string[];
+  setValues(values: string | string[], options?: { notify?: boolean }): void;
+  add(
+    value: string,
+    label?: string,
+    options?: { notify?: boolean; keepOpen?: boolean },
+  ): boolean;
+  remove(value: string, options?: { notify?: boolean }): boolean;
+  clear(options?: { notify?: boolean }): void;
+  validate(): boolean;
+  setDisabled(disabled: boolean): void;
+  destroy(): void;
+}
+export declare function createTagField(
+  root: HTMLElement,
+): TagFieldController | undefined;
+export declare function initTagFields(root?: ParentNode): () => void;
 export declare function createNumberField(
   root: HTMLElement,
 ): { destroy(): void } | undefined;

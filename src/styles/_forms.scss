@@ -603,11 +603,15 @@ input.cj-field__input {
   flex: 1;
   width: auto;
 }
-.cj-combo-box--enhanced > select {
+.cj-combo-box--enhanced > select.cj-combo-box__native {
   position: absolute;
   width: 1px;
+  min-width: 1px;
+  max-width: 1px;
   height: 1px;
+  min-height: 1px;
   padding: 0;
+  border: 0;
   opacity: 0;
   pointer-events: none;
 }
@@ -622,8 +626,6 @@ input.cj-field__input {
 }
 .cj-combo-box__control:focus-within {
   border-color: var(--cj-field-focus-border-color, #7eadd9);
-  outline: 1px dotted #333;
-  outline-offset: -3px;
 }
 .cj-combo-box__input {
   box-sizing: border-box;
@@ -653,22 +655,19 @@ input.cj-field__input {
   color: transparent;
   cursor: pointer;
 }
-.cj-combo-box__control:hover:not(:has(:disabled)) .cj-combo-box__trigger {
+.cj-combo-box__control:focus-within .cj-combo-box__trigger {
+  border-bottom-color: var(--cj-field-focus-border-color, #7eadd9);
+  box-shadow: -1px 0 var(--cj-field-focus-border-color, #7eadd9);
+}
+.cj-combo-box__trigger:hover:not(:disabled) {
+  border-bottom-color: var(--cj-field-focus-border-color, #7eadd9);
   background-position-x: -17px;
-}
-.cj-combo-box__control:focus-within:not(:has(:disabled))
-  .cj-combo-box__trigger {
-  background-position-x: -51px;
-}
-.cj-combo-box__control:focus-within:hover:not(:has(:disabled))
-  .cj-combo-box__trigger {
-  background-position-x: -68px;
 }
 .cj-combo-box__trigger:active:not(:disabled) {
   background-position-x: -34px;
 }
 .cj-combo-box--disabled .cj-combo-box__control {
-  opacity: 0.5;
+  opacity: 0.3;
 }
 .cj-combo-box__option {
   display: block;
@@ -677,6 +676,10 @@ input.cj-field__input {
 .cj-combo-box__option-meta {
   color: var(--cj-combo-box-meta-color, #555);
 }
+.cj-combo-box__list--loading {
+  min-height: 70px;
+  overflow: hidden;
+}
 .cj-combo-box__status {
   box-sizing: border-box;
   min-height: 22px;
@@ -684,12 +687,188 @@ input.cj-field__input {
   color: var(--cj-combo-box-status-color, #666);
   font: 12px/20px var(--cj-font);
 }
-.cj-combo-box__status[data-state="loading"] {
-  padding-left: 20px;
-  background:
-    radial-gradient(circle, #2f6fad 0 2px, transparent 2.5px) 5px 8px / 6px 6px
-      no-repeat,
-    #fff;
+.cj-tag-field {
+  position: relative;
+  display: inline-block;
+  width: 150px;
+  max-width: 100%;
+  min-width: 0;
+}
+.cj-form .cj-tag-field {
+  flex: 1;
+  width: auto;
+}
+.cj-tag-field--enhanced > select.cj-tag-field__native {
+  position: absolute;
+  width: 1px;
+  min-width: 1px;
+  max-width: 1px;
+  height: 1px;
+  min-height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cj-tag-field__control {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 23px;
+  padding: 2px 17px 0 4px;
+  cursor: text;
+}
+.cj-tag-field__control:focus-within {
+  border-color: var(--cj-field-focus-border-color, #7eadd9);
+}
+.cj-tag-field__tokens {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 18px;
+}
+.cj-tag-field__tag {
+  position: relative;
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  max-width: 100%;
+  height: 16px;
+  margin: 0 4px 2px 0;
+  padding: 0 18px 0 5px;
+  overflow: hidden;
+  border: 1px solid var(--cj-tag-border-color, #99bce8);
+  border-radius: 3px;
+  background: var(--cj-tag-background, #dfe9f6);
+  color: var(--cj-tag-color, #000);
+  font: 12px/14px var(--cj-font);
+  white-space: nowrap;
+  cursor: default;
+}
+.cj-tag-field__tag:hover {
+  border-color: var(--cj-tag-hover-border-color, #679bdd);
+  background: var(--cj-tag-hover-background, #afc9e9);
+}
+.cj-tag-field__tag[data-active] {
+  border-color: var(--cj-tag-selected-border-color, #2d6cbb);
+  background: var(--cj-tag-selected-background, #6f96c7);
+  color: var(--cj-tag-selected-color, #fff);
+}
+.cj-tag-field__tag-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cj-tag-field__remove {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #e1f3ff;
+  color: #5b80b3;
+  cursor: pointer;
+}
+.cj-tag-field__remove:hover {
+  background: #c8e3fb;
+  color: #345d8e;
+}
+.cj-tag-field__remove:active {
+  background: #aacdec;
+}
+.cj-tag-field__remove:disabled {
+  cursor: default;
+}
+.cj-tag-field__remove svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  shape-rendering: crispEdges;
+}
+.cj-tag-field__input {
+  box-sizing: border-box;
+  flex: 1 0 3px;
+  width: 3px;
+  min-width: 3px;
+  max-width: 130px;
+  height: 16px;
+  margin: 0 4px 2px 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: 12px/16px var(--cj-font);
+}
+.cj-tag-field__input:placeholder-shown {
+  min-width: min(130px, 100%);
+}
+.cj-tag-field__trigger {
+  appearance: none;
+  top: -1px;
+  right: -1px;
+  bottom: auto;
+  height: 23px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--cj-field-border-color, #b5b8c8);
+  color: transparent;
+  cursor: pointer;
+}
+.cj-tag-field__control:focus-within .cj-tag-field__trigger {
+  border-bottom-color: var(--cj-field-focus-border-color, #7eadd9);
+  box-shadow: -1px 0 var(--cj-field-focus-border-color, #7eadd9);
+  background-position-x: -51px;
+}
+.cj-tag-field__trigger:hover:not(:disabled) {
+  background-position-x: -17px;
+}
+.cj-tag-field__trigger:active:not(:disabled) {
+  background-position-x: -34px;
+}
+.cj-tag-field--stacked .cj-tag-field__tokens {
+  flex-direction: column;
+}
+.cj-tag-field--stacked .cj-tag-field__tag {
+  max-width: calc(100% - 4px);
+}
+.cj-tag-field--disabled .cj-tag-field__control,
+.cj-tag-field--read-only .cj-tag-field__control {
+  opacity: 0.3;
+  cursor: default;
+}
+.cj-tag-field--read-only .cj-tag-field__trigger {
+  display: none;
+}
+.cj-tag-field__option {
+  display: block;
+  white-space: nowrap;
+}
+.cj-tag-field__list--loading {
+  min-height: 70px;
+  overflow: hidden;
+}
+.cj-tag-field__status {
+  box-sizing: border-box;
+  min-height: 22px;
+  padding: 1px 4px;
+  color: var(--cj-tag-status-color, #666);
+  font: 12px/20px var(--cj-font);
 }
 .cj-field__textarea {
   min-height: 70px;

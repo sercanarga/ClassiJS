@@ -108,6 +108,25 @@ test("combo box trigger stays open when focus moves inside the control", async (
   controller.destroy();
 });
 
+test("combo box pointer movement follows enabled options", () => {
+  const { dom, root, controller, input } = localFixture();
+  root.querySelector(".cj-combo-box__trigger").click();
+  const options = [
+    ...dom.window.document.querySelectorAll('[role="listbox"] [role="option"]'),
+  ];
+  options[1].dispatchEvent(
+    new dom.window.Event("pointermove", { bubbles: true }),
+  );
+  assert.equal(options[1].hasAttribute("data-active"), true);
+  assert.equal(input.getAttribute("aria-activedescendant"), options[1].id);
+  options[3].dispatchEvent(
+    new dom.window.Event("pointermove", { bubbles: true }),
+  );
+  assert.equal(options[1].hasAttribute("data-active"), true);
+  assert.equal(options[3].hasAttribute("data-active"), false);
+  controller.destroy();
+});
+
 test("combo box resolves remote query events without a transport dependency", async () => {
   const { dom, root, controller } = localFixture();
   root.dataset.cjQueryMode = "remote";
