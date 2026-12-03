@@ -37,7 +37,9 @@ const {
   {title && (
     <div class="cj-code-block__header">
       <span>{title}</span>
-      {showLanguage && <span class="cj-code-block__language">{lang}</span>}
+      <span class="cj-code-block__language" aria-hidden={!showLanguage}>
+        {showLanguage ? lang : ""}
+      </span>
       {copy && (
         <Button
           class="cj-code-block__copy"
