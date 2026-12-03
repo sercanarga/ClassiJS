@@ -767,37 +767,18 @@ input.cj-field__input {
 .cj-tag-field__remove {
   appearance: none;
   position: absolute;
-  top: 50%;
-  right: 0;
+  top: 1px;
+  right: 1px;
   width: 11px;
   height: 11px;
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 2px;
-  background: #e1f3ff;
-  color: #5b80b3;
-  transform: translateY(-50%);
+  background: url("./tag-field-close.svg") 0 0 / 11px 11px no-repeat;
   cursor: pointer;
-}
-.cj-tag-field__remove:hover {
-  background: #c8e3fb;
-  color: #345d8e;
-}
-.cj-tag-field__remove:active {
-  background: #aacdec;
 }
 .cj-tag-field__remove:disabled {
   cursor: default;
-}
-.cj-tag-field__remove svg {
-  display: block;
-  width: 11px;
-  height: 11px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  shape-rendering: crispEdges;
 }
 .cj-tag-field__input {
   box-sizing: border-box;

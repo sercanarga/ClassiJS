@@ -154,15 +154,6 @@ export function createTagField(root) {
     setError(show && !valid ? input.validationMessage : "");
     return valid;
   };
-  const createCloseIcon = () => {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 11 11");
-    svg.setAttribute("aria-hidden", "true");
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", "M3 3l5 5m0-5L3 8");
-    svg.append(path);
-    return svg;
-  };
   const setActiveTag = (index) => {
     const tags = [...tokens.querySelectorAll("[data-tag-index]")];
     activeTag = index >= 0 && index < tags.length ? index : -1;
@@ -193,12 +184,14 @@ export function createTagField(root) {
         remove.disabled = disabled || readOnly;
         remove.dataset.removeValue = option.value;
         remove.setAttribute("aria-label", `Remove ${optionLabel(option)}`);
-        remove.append(createCloseIcon());
         tag.append(remove);
       }
       fragment.append(tag);
     });
-    tokens.replaceChildren(fragment, input);
+    tokens
+      .querySelectorAll(":scope > .cj-tag-field__tag")
+      .forEach((tag) => tag.remove());
+    tokens.insertBefore(fragment, input);
     setActiveTag(activeTag);
   };
   const syncHidden = () => {
@@ -338,7 +331,10 @@ export function createTagField(root) {
     renderTags();
     syncHidden();
     validate();
-    if (!list.hidden) renderList(currentQuery);
+    if (!list.hidden) {
+      renderList(currentQuery);
+      position();
+    }
     if (notify) emitChange();
   };
   const canAdd = () => selectedOptions().length < maxTags;
@@ -671,6 +667,15 @@ export function createTagField(root) {
     { signal },
   );
   tokens.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (!event.target.closest("[data-remove-value]")) return;
+      event.preventDefault();
+      input.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+  tokens.addEventListener(
     "click",
     (event) => {
       const remove = event.target.closest("[data-remove-value]");
@@ -776,13 +781,21 @@ export function createTagField(root) {
   const observer = new view.MutationObserver(() => {
     renderTags();
     syncHidden();
-    if (!list.hidden) renderList(currentQuery);
+    if (!list.hidden) {
+      renderList(currentQuery);
+      position();
+    }
   });
   observer.observe(select, {
     attributes: true,
     childList: true,
     subtree: true,
   });
+  const resizeObserver =
+    typeof view.ResizeObserver === "undefined"
+      ? null
+      : new view.ResizeObserver(position);
+  resizeObserver?.observe(control);
   syncFromSelect();
   return {
     open: () => open(""),
@@ -812,6 +825,7 @@ export function createTagField(root) {
       request?.abort();
       view.clearTimeout(queryTimer);
       observer.disconnect();
+      resizeObserver?.disconnect();
       control.remove();
       hidden.remove();
       error.remove();

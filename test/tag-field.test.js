@@ -87,6 +87,7 @@ test("tag field creates values on Enter and blur and removes tags by keyboard", 
   );
   await new Promise((resolve) => dom.window.setTimeout(resolve, 0));
   assert.deepEqual(controller.values(), ["Custom", "Blurred"]);
+  input.focus();
   input.dispatchEvent(
     new dom.window.KeyboardEvent("keydown", {
       key: "Backspace",
@@ -103,6 +104,46 @@ test("tag field creates values on Enter and blur and removes tags by keyboard", 
     }),
   );
   assert.deepEqual(controller.values(), ["Custom"]);
+  assert.equal(dom.window.document.activeElement, input);
+  controller.destroy();
+});
+
+test("tag remove control preserves input focus", () => {
+  const { dom, root, controller, input } = fixture({ values: ["ca", "co"] });
+  const remove = root.querySelector('[data-remove-value="ca"]');
+  input.focus();
+  const pointerDefault = remove.dispatchEvent(
+    new dom.window.MouseEvent("pointerdown", {
+      bubbles: true,
+      cancelable: true,
+    }),
+  );
+  assert.equal(pointerDefault, false);
+  assert.equal(dom.window.document.activeElement, input);
+  remove.click();
+  assert.deepEqual(controller.values(), ["co"]);
+  assert.equal(dom.window.document.activeElement, input);
+  controller.destroy();
+});
+
+test("tag changes reposition an open list", () => {
+  const { dom, root, controller } = fixture({ values: ["ca", "co"] });
+  const control = root.querySelector(".cj-tag-field__control");
+  let bottom = 52;
+  control.getBoundingClientRect = () => ({
+    left: 10,
+    right: 365,
+    top: 10,
+    bottom,
+    width: 355,
+    height: bottom - 10,
+  });
+  controller.open();
+  const list = dom.window.document.querySelector(".cj-tag-field__list");
+  assert.equal(list.style.top, "52px");
+  bottom = 33;
+  controller.remove("ca");
+  assert.equal(list.style.top, "33px");
   controller.destroy();
 });
 
