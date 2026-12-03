@@ -767,7 +767,7 @@ input.cj-field__input {
 .cj-tag-field__remove {
   appearance: none;
   position: absolute;
-  top: 0;
+  top: 50%;
   right: 0;
   width: 11px;
   height: 11px;
@@ -777,6 +777,7 @@ input.cj-field__input {
   border-radius: 2px;
   background: #e1f3ff;
   color: #5b80b3;
+  transform: translateY(-50%);
   cursor: pointer;
 }
 .cj-tag-field__remove:hover {
