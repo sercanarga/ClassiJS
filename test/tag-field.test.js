@@ -141,7 +141,9 @@ test("tag changes reposition an open list", () => {
   controller.open();
   const list = dom.window.document.querySelector(".cj-tag-field__list");
   assert.equal(list.style.top, "52px");
-  bottom = 33;
+  root.addEventListener("cj-tag-field-change", () => {
+    bottom = 33;
+  });
   controller.remove("ca");
   assert.equal(list.style.top, "33px");
   controller.destroy();

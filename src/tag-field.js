@@ -98,6 +98,7 @@ export function createTagField(root) {
   let currentQuery = "";
   let touched = false;
   let queryTimer;
+  let positionFrame;
   let request;
   let editable = booleanValue(root.dataset.cjEditable);
   let readOnly = booleanValue(root.dataset.cjReadOnly);
@@ -307,6 +308,14 @@ export function createTagField(root) {
     list.style.maxHeight = `${Math.min(available, 300)}px`;
     list.style.top = `${opensAbove ? above - Math.min(preferred, available) : bounds.bottom}px`;
   };
+  const schedulePosition = () => {
+    if (list.hidden) return;
+    view.cancelAnimationFrame(positionFrame);
+    positionFrame = view.requestAnimationFrame(() => {
+      positionFrame = undefined;
+      position();
+    });
+  };
   const open = (query = "") => {
     if (disabled || readOnly) return;
     renderList(query);
@@ -331,11 +340,12 @@ export function createTagField(root) {
     renderTags();
     syncHidden();
     validate();
-    if (!list.hidden) {
-      renderList(currentQuery);
-      position();
-    }
+    if (!list.hidden) renderList(currentQuery);
     if (notify) emitChange();
+    if (!list.hidden) {
+      position();
+      schedulePosition();
+    }
   };
   const canAdd = () => selectedOptions().length < maxTags;
   const addIndex = (index, { notify = true, keepOpen = true } = {}) => {
@@ -824,6 +834,7 @@ export function createTagField(root) {
       abort.abort();
       request?.abort();
       view.clearTimeout(queryTimer);
+      view.cancelAnimationFrame(positionFrame);
       observer.disconnect();
       resizeObserver?.disconnect();
       control.remove();
