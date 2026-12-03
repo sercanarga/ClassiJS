@@ -29,6 +29,7 @@ test("fieldset toggles its body and emits its public event", () => {
   root.querySelector("[data-cj-fieldset-toggle]").click();
   assert.equal(root.dataset.cjCollapsed, "true");
   assert.equal(root.querySelector(".cj-fieldset__body").hidden, true);
+  assert.equal(root.classList.contains("cj-fieldset--collapsed"), true);
   assert.equal(
     root
       .querySelector("[data-cj-fieldset-toggle]")

@@ -341,6 +341,18 @@ try {
     await fieldsetTarget.locator(":scope > .cj-fieldset__body").isHidden(),
     true,
   );
+  assert.equal(
+    await fieldsetTarget.evaluate(
+      (element) => element.getBoundingClientRect().height,
+    ),
+    17,
+  );
+  assert.equal(
+    await fieldsetTarget.evaluate(
+      (element) => getComputedStyle(element).borderBottomWidth,
+    ),
+    "0px",
+  );
   await option("Fieldset", "collapsed").uncheck();
   await option("Fieldset", "checkboxToggle").check();
   assert.equal(

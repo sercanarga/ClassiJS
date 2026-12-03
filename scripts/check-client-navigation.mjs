@@ -181,6 +181,18 @@ try {
   );
   await fieldsetToggle.click();
   assert.equal(await fieldsetBody.isHidden(), true);
+  assert.equal(
+    await fieldset.evaluate(
+      (element) => element.getBoundingClientRect().height,
+    ),
+    17,
+  );
+  assert.equal(
+    await fieldset.evaluate(
+      (element) => getComputedStyle(element).borderBottomWidth,
+    ),
+    "0px",
+  );
   await fieldset.locator(".cj-fieldset__legend-text").click();
   assert.equal(await fieldsetBody.isVisible(), true);
 
