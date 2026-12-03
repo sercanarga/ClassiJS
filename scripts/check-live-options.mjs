@@ -319,10 +319,26 @@ try {
     "Form",
     "Fieldset",
   ]);
+  await page.locator("summary.cj-disclosure__button").first().click();
   const formTarget = page.locator(
     "#forms-fieldsets-preview .fieldset-reference-form",
   );
   const fieldsetTarget = formTarget.locator(".fieldset-options-target");
+  const fieldsets = page.locator("#forms-fieldsets-preview .cj-fieldset");
+  const checkboxFieldset = fieldsets.nth(2);
+  const checkboxFieldsetBody = checkboxFieldset.locator(
+    ":scope > .cj-fieldset__body",
+  );
+  assert.equal(await fieldsets.count(), 4);
+  assert.deepEqual(
+    await fieldsets.locator(":scope > .cj-fieldset__legend").allTextContents(),
+    ["Contact", "Address", "Additional details", "Unavailable"],
+  );
+  await checkboxFieldset.locator(".cj-fieldset__legend-text").click();
+  assert.equal(await checkboxFieldsetBody.isVisible(), true);
+  await checkboxFieldset.locator(".cj-fieldset__legend-text").click();
+  assert.equal(await checkboxFieldsetBody.isHidden(), true);
+  await page.locator("summary.cj-disclosure__button").first().click();
   await commit(option("Form", "labelWidth"), "90");
   assert.equal(
     await formTarget.evaluate((element) =>

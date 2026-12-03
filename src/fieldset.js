@@ -103,10 +103,22 @@ export function createFieldset(root) {
   root.addEventListener(
     "click",
     (event) => {
+      if (root.disabled) return;
+      const target = event.target;
+      const checkbox = currentCheckbox();
       if (
-        !root.disabled &&
-        (event.target.closest?.("[data-cj-fieldset-toggle]") ||
-          (collapsible && event.target.closest?.(".cj-fieldset__legend-text")))
+        checkboxToggle &&
+        checkbox &&
+        target !== checkbox &&
+        target.closest?.(".cj-fieldset__checkbox")
+      ) {
+        event.preventDefault();
+        checkbox.click();
+        return;
+      }
+      if (
+        target.closest?.("[data-cj-fieldset-toggle]") ||
+        (collapsible && target.closest?.(".cj-fieldset__legend-text"))
       )
         setCollapsed(!collapsedState(root));
     },

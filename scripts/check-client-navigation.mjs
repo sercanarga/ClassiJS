@@ -195,6 +195,74 @@ try {
   );
   await fieldset.locator(".cj-fieldset__legend-text").click();
   assert.equal(await fieldsetBody.isVisible(), true);
+  assert.deepEqual(
+    await fieldset.evaluate((element) => {
+      const body = element.querySelector(":scope > .cj-fieldset__body");
+      const input = body.querySelector(".cj-field__input");
+      const bodyBounds = body.getBoundingClientRect();
+      const inputBounds = input.getBoundingClientRect();
+      return {
+        fieldsetOverflow: getComputedStyle(element).overflow,
+        bodyOverflow: getComputedStyle(body).overflow,
+        inputBorderRight: getComputedStyle(input).borderRightWidth,
+        inputFits: inputBounds.right <= bodyBounds.right,
+      };
+    }),
+    {
+      fieldsetOverflow: "visible",
+      bodyOverflow: "visible",
+      inputBorderRight: "1px",
+      inputFits: true,
+    },
+  );
+  const fieldsets = page.locator("#forms-fieldsets-preview .cj-fieldset");
+  assert.equal(await fieldsets.count(), 4);
+  assert.deepEqual(
+    await fieldsets.locator(":scope > .cj-fieldset__legend").allTextContents(),
+    ["Contact", "Address", "Additional details", "Unavailable"],
+  );
+  assert.equal(
+    await fieldsets.locator(".cj-fieldset__legend-text").evaluateAll((items) =>
+      items.every((item) => {
+        const bounds = item.getBoundingClientRect();
+        const style = getComputedStyle(item);
+        return (
+          bounds.width > 0 &&
+          bounds.height > 0 &&
+          style.color === "rgb(36, 79, 145)" &&
+          style.visibility === "visible" &&
+          style.opacity === "1"
+        );
+      }),
+    ),
+    true,
+  );
+  const checkboxFieldset = fieldsets.nth(2);
+  const checkboxFieldsetBody = checkboxFieldset.locator(
+    ":scope > .cj-fieldset__body",
+  );
+  const checkboxFieldsetControl = checkboxFieldset.locator(
+    "[data-cj-fieldset-checkbox]",
+  );
+  assert.equal(await checkboxFieldsetControl.isVisible(), true);
+  assert.equal(
+    await checkboxFieldsetControl.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      return (
+        bounds.width >= 11 &&
+        bounds.height >= 11 &&
+        getComputedStyle(element).backgroundImage !== "none"
+      );
+    }),
+    true,
+  );
+  assert.equal(await checkboxFieldsetBody.isHidden(), true);
+  await checkboxFieldset.locator(".cj-fieldset__legend-text").click();
+  assert.equal(await checkboxFieldsetControl.isChecked(), true);
+  assert.equal(await checkboxFieldsetBody.isVisible(), true);
+  await checkboxFieldset.locator(".cj-fieldset__legend-text").click();
+  assert.equal(await checkboxFieldsetControl.isChecked(), false);
+  assert.equal(await checkboxFieldsetBody.isHidden(), true);
 
   const closeFirstToast = async () => {
     const toasts = page.locator("#toasts-preview [data-cj-toast]");

@@ -192,7 +192,7 @@ input.cj-field__input {
   max-width: 100%;
   margin: 0 0 10px;
   padding: 0 10px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid var(--cj-fieldset-border-color, #b5b8c8);
   border-radius: 4px;
   background: var(--cj-fieldset-background, #fff);
@@ -254,13 +254,10 @@ input.cj-field__input {
 .cj-fieldset__body {
   display: grid;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 .cj-fieldset__body > :is(.cj-field, .cj-field-row) {
   margin-bottom: 5px;
-}
-.cj-fieldset__body .cj-field__input {
-  margin-right: -1px;
 }
 .cj-fieldset__body[hidden] {
   display: none;
