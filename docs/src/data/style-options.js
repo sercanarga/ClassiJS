@@ -191,6 +191,30 @@ export function styleOptions(page) {
         ...styles.field.tokens,
       ],
     };
+  if (page.id === "field-groups")
+    return {
+      title: "Field group styles",
+      filename: "_forms.scss",
+      source: formSource,
+      tokens: [
+        ["Text", "--cj-field-group-color", "#000000"],
+        ["Error text", "--cj-field-group-error-color", "#CC3300"],
+        ["Invalid border", "--cj-field-group-invalid-border-color", "#CC3300"],
+        ...styles.checkbox.tokens,
+        ...styles.radio.tokens,
+      ],
+    };
+  if (page.id === "combo-box")
+    return {
+      title: "Combo box styles",
+      filename: "_forms.scss",
+      source: formSource,
+      tokens: [
+        ...styles.field.tokens,
+        ["Option metadata", "--cj-combo-box-meta-color", "#555555"],
+        ["Status text", "--cj-combo-box-status-color", "#666666"],
+      ],
+    };
   if (page.id === "color-field")
     return {
       title: "Color field styles",

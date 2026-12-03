@@ -244,6 +244,90 @@ export function initOptions(createTabs, createExtraOptions) {
           ),
         );
       }
+    } else if (form.dataset.page === "field-groups") {
+      const component = field.dataset.component;
+      const target =
+        component === "FieldContainer"
+          ? preview.querySelector(".field-container-options-target")
+          : component === "CheckboxGroup"
+            ? preview.querySelector(".checkbox-group-options-target")
+            : preview.querySelector(".radio-group-options-target");
+      if (!target) return;
+      if (option === "class") {
+        const previous = target.dataset.cjLiveOptionClass || "";
+        previous
+          .split(/\s+/)
+          .filter(Boolean)
+          .forEach((name) => target.classList.remove(name));
+        field.value
+          .split(/\s+/)
+          .filter(Boolean)
+          .forEach((name) => target.classList.add(name));
+        target.dataset.cjLiveOptionClass = field.value;
+        return;
+      }
+      const value =
+        field.type === "checkbox"
+          ? checked
+          : field.type === "number"
+            ? Number(field.value)
+            : field.value;
+      target.dispatchEvent(
+        new preview.ownerDocument.defaultView.CustomEvent(
+          component === "FieldContainer"
+            ? "cj-field-container-options"
+            : "cj-choice-group-options",
+          { detail: { [option]: value } },
+        ),
+      );
+    } else if (form.dataset.page === "combo-box") {
+      const fieldRoot = preview.querySelector(".combo-box-options-target");
+      const combo = fieldRoot?.querySelector("[data-cj-combo-box]");
+      if (!combo) return;
+      if (field.dataset.component === "ComboBox") {
+        if (option === "class") {
+          const previous = fieldRoot.dataset.cjLiveOptionClass || "";
+          previous
+            .split(/\s+/)
+            .filter(Boolean)
+            .forEach((name) => fieldRoot.classList.remove(name));
+          field.value
+            .split(/\s+/)
+            .filter(Boolean)
+            .forEach((name) => fieldRoot.classList.add(name));
+          fieldRoot.dataset.cjLiveOptionClass = field.value;
+          return;
+        }
+        const value =
+          field.type === "checkbox"
+            ? checked
+            : field.type === "number"
+              ? Number(field.value)
+              : field.value;
+        combo.dispatchEvent(
+          new preview.ownerDocument.defaultView.CustomEvent(
+            "cj-combo-box-options",
+            { detail: { [option]: value } },
+          ),
+        );
+        return;
+      }
+      const select = combo.querySelector("select");
+      const comboOption = select?.options[0];
+      if (!comboOption) return;
+      if (option === "value") comboOption.value = field.value;
+      if (option === "meta") comboOption.dataset.cjComboMeta = field.value;
+      if (option === "description")
+        comboOption.dataset.cjComboDescription = field.value;
+      if (option === "disabled") comboOption.disabled = checked;
+      if (option === "selected") {
+        comboOption.selected = checked;
+        select.dispatchEvent(
+          new preview.ownerDocument.defaultView.Event("change", {
+            bubbles: true,
+          }),
+        );
+      }
     } else if (form.dataset.kind === "thumbnail") {
       const view = preview.querySelector(".cj-thumbnail-view");
       const item = view?.querySelector(".cj-thumbnail-item");

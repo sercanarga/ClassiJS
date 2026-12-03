@@ -165,6 +165,8 @@ for (const id of [
   "vertical-segmented-buttons",
   "basic-trees",
   "json-tree",
+  "field-groups",
+  "combo-box",
   "number-field",
   "date-month-picker",
   "field-types",
@@ -218,33 +220,37 @@ for (const id of [
           ? "SegmentedButton"
           : id === "basic-trees" || id === "json-tree"
             ? "Tree"
-            : id === "number-field"
-              ? "NumberField"
-              : id === "date-month-picker"
-                ? "DatePicker"
-                : id === "field-types"
-                  ? "TextField"
-                  : id === "checkbox"
-                    ? "Checkbox"
-                    : id === "radio"
-                      ? "Radio"
-                      : id === "text-area-field"
-                        ? "TextAreaField"
-                        : id === "color-field"
-                          ? "ColorField"
-                          : id === "text-field"
-                            ? "TextField"
-                            : id === "select-field"
-                              ? "SelectField"
-                              : id === "thumbnail-view"
-                                ? "ThumbnailView"
-                                : id.startsWith("code-block")
-                                  ? "CodeBlock"
-                                  : id.includes("panel")
-                                    ? "Panel"
-                                    : id.endsWith("-tabs")
-                                      ? "Tabs"
-                                      : "Button";
+            : id === "field-groups"
+              ? "FieldContainer"
+              : id === "combo-box"
+                ? "ComboBox"
+                : id === "number-field"
+                  ? "NumberField"
+                  : id === "date-month-picker"
+                    ? "DatePicker"
+                    : id === "field-types"
+                      ? "TextField"
+                      : id === "checkbox"
+                        ? "Checkbox"
+                        : id === "radio"
+                          ? "Radio"
+                          : id === "text-area-field"
+                            ? "TextAreaField"
+                            : id === "color-field"
+                              ? "ColorField"
+                              : id === "text-field"
+                                ? "TextField"
+                                : id === "select-field"
+                                  ? "SelectField"
+                                  : id === "thumbnail-view"
+                                    ? "ThumbnailView"
+                                    : id.startsWith("code-block")
+                                      ? "CodeBlock"
+                                      : id.includes("panel")
+                                        ? "Panel"
+                                        : id.endsWith("-tabs")
+                                          ? "Tabs"
+                                          : "Button";
   assert.ok(code, `Missing highlighted code on ${id}`);
   assert.ok(
     code.textContent.includes(component) &&
@@ -283,7 +289,7 @@ const category = new JSDOM(
 ).window.document;
 assert.equal(
   category.querySelectorAll("[data-category-view] .cj-thumbnail-item").length,
-  10,
+  12,
 );
 assert.equal(
   category

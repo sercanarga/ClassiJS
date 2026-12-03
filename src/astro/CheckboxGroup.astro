@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ChoiceGroup from "./ChoiceGroup.astro";
+
+interface Props extends HTMLAttributes<"div"> {
+  label: string;
+  columns?: number;
+  direction?: "horizontal" | "vertical";
+  required?: boolean;
+  disabled?: boolean;
+  errorMessage?: string;
+}
+
+const props = Astro.props as Props;
+---
+
+<ChoiceGroup {...props} kind="checkbox">
+  <slot />
+</ChoiceGroup>

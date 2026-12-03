@@ -336,6 +336,113 @@ try {
     true,
   );
 
+  await clientNavigate("field-groups");
+  const fieldGroupPreview = page.locator("#field-groups-preview");
+  const fieldContainer = fieldGroupPreview.locator(
+    ".field-container-options-target",
+  );
+  const checkboxGroup = fieldGroupPreview.locator(
+    ".checkbox-group-options-target",
+  );
+  const radioGroup = fieldGroupPreview.locator(".radio-group-options-target");
+  assert.deepEqual(
+    await fieldGroupPreview.locator("[data-cj-field-container]").count(),
+    1,
+  );
+  assert.deepEqual(
+    await fieldGroupPreview.locator("[data-cj-choice-group]").count(),
+    2,
+  );
+  assert.deepEqual(
+    await fieldContainer.evaluate((element) => {
+      const bounds = element.getBoundingClientRect();
+      const controls = [...element.querySelectorAll("input")];
+      return {
+        width: bounds.width,
+        height: bounds.height,
+        values: controls.map((control) => control.value),
+        controlsFit: controls.every(
+          (control) => control.getBoundingClientRect().right <= bounds.right,
+        ),
+      };
+    }),
+    { width: 211, height: 22, values: ["4", "8"], controlsFit: true },
+  );
+  await checkboxGroup.getByRole("checkbox", { name: "Standard" }).click();
+  assert.deepEqual(
+    await checkboxGroup
+      .locator("input:checked")
+      .evaluateAll((controls) => controls.map((control) => control.value)),
+    ["standard", "express"],
+  );
+  await radioGroup.getByRole("radio", { name: "Standard" }).click();
+  assert.equal(
+    await radioGroup.getByRole("radio", { name: "Standard" }).isChecked(),
+    true,
+  );
+  assert.equal(
+    await fieldGroupPreview.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1,
+    ),
+    true,
+  );
+
+  await clientNavigate("combo-box");
+  const comboPreview = page.locator("#combo-box-preview");
+  const comboInputs = comboPreview.getByRole("combobox");
+  assert.equal(await comboInputs.count(), 3);
+  const localCombo = comboInputs.nth(0);
+  await localCombo.fill("Co");
+  const localList = page.locator(
+    ".cj-combo-box__list:not([hidden]) [role=option]",
+  );
+  assert.deepEqual(await localList.allTextContents(), [
+    "Colorado",
+    "Connecticut",
+  ]);
+  await localList.filter({ hasText: "Colorado" }).click();
+  assert.equal(await localCombo.inputValue(), "Colorado");
+  assert.equal(
+    await comboPreview
+      .locator('input[type="hidden"][name="localState"]')
+      .inputValue(),
+    "co",
+  );
+  const remoteCombo = comboInputs.nth(1);
+  await comboPreview.locator(".remote-combo-box-target button").click();
+  await page.waitForFunction(
+    () =>
+      document.querySelectorAll(
+        ".cj-combo-box__list:not([hidden]) [role=option]",
+      ).length === 10,
+  );
+  await remoteCombo.fill("Tex");
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector(".cj-combo-box__list:not([hidden]) [role=option]")
+        ?.textContent.trim() === "Texas",
+  );
+  await page.locator(".cj-combo-box__list:not([hidden]) [role=option]").click();
+  assert.equal(await remoteCombo.inputValue(), "Texas");
+  const detailedCombo = comboInputs.nth(2);
+  await comboPreview.locator(".detailed-combo-box-target button").click();
+  const detailedOption = page
+    .locator(".cj-combo-box__list:not([hidden]) [role=option]")
+    .first();
+  assert.equal(await detailedOption.innerText(), "Alabama (AL)");
+  assert.equal(
+    await detailedOption.getAttribute("title"),
+    "Alabama: The Heart of Dixie",
+  );
+  await detailedCombo.press("Escape");
+  assert.equal(
+    await comboPreview.evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1,
+    ),
+    true,
+  );
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/docs/work-list/`, { waitUntil: "networkidle" });
   const mobileToggle = page.locator("[data-gallery-nav-toggle]");

@@ -58,6 +58,50 @@ import 'classijs/styles.css';
     <TextField label="Name:" name="name" />
   </Fieldset>
 </Form>`;
+export const fieldGroupExampleCode = `---
+import {
+  Checkbox,
+  CheckboxGroup,
+  FieldContainer,
+  Form,
+  NumberField,
+  Radio,
+  RadioGroup,
+} from 'classijs';
+import 'classijs/styles.css';
+---
+<Form labelWidth={100}>
+  <FieldContainer label="Size:" gap={6}>
+    <NumberField style="width: 50px" aria-label="Width" name="width" value="4" />
+    <NumberField style="width: 50px" aria-label="Height" name="height" value="8" />
+  </FieldContainer>
+
+  <CheckboxGroup label="Delivery:" columns={2}>
+    <Checkbox name="delivery" value="standard">Standard</Checkbox>
+    <Checkbox name="delivery" value="express" checked>Express</Checkbox>
+  </CheckboxGroup>
+
+  <RadioGroup label="Speed:" columns={2} required>
+    <Radio name="speed" value="standard">Standard</Radio>
+    <Radio name="speed" value="express" checked>Express</Radio>
+  </RadioGroup>
+</Form>`;
+export const comboBoxExampleCode = `---
+import { ComboBox, ComboBoxOption } from 'classijs';
+import 'classijs/styles.css';
+---
+<ComboBox
+  label="State"
+  name="state"
+  value="ca"
+  minChars={0}
+  typeAhead
+  forceSelection
+>
+  <ComboBoxOption value="ca" meta="CA">California</ComboBoxOption>
+  <ComboBoxOption value="co" meta="CO">Colorado</ComboBoxOption>
+  <ComboBoxOption value="ny" meta="NY">New York</ComboBoxOption>
+</ComboBox>`;
 export const thumbnailExampleCode = `---
 import { ThumbnailItem, ThumbnailView } from 'classijs';
 import { faCalendarDays, faFont, faPalette } from '@fortawesome/free-solid-svg-icons';

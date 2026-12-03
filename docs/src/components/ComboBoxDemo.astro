@@ -1,0 +1,72 @@
+---
+import ComboBox from "@classijs/astro/ComboBox.astro";
+import ComboBoxOption from "@classijs/astro/ComboBoxOption.astro";
+import Form from "@classijs/astro/Form.astro";
+import { sitePath } from "@docs/lib/site-path.js";
+
+const states = [
+  ["al", "Alabama", "AL", "The Heart of Dixie"],
+  ["ak", "Alaska", "AK", "The Land of the Midnight Sun"],
+  ["az", "Arizona", "AZ", "The Grand Canyon State"],
+  ["ca", "California", "CA", "The Golden State"],
+  ["co", "Colorado", "CO", "The Mountain State"],
+  ["ct", "Connecticut", "CT", "The Constitution State"],
+  ["fl", "Florida", "FL", "The Sunshine State"],
+  ["ny", "New York", "NY", "Empire State"],
+  ["tx", "Texas", "TX", "Lone Star State"],
+  ["wa", "Washington", "WA", "Green Tree State"],
+];
+---
+
+<Form labelWidth={110} class="combo-box-examples">
+  <ComboBox
+    class="combo-box-options-target"
+    label="Local data"
+    name="localState"
+    value="ca"
+    minChars={0}
+    typeAhead
+  >
+    {states.map(([value, label, meta, description]) => (
+      <ComboBoxOption
+        value={value}
+        meta={meta}
+        description={description}
+        selected={value === "ca"}
+      >
+        {label}
+      </ComboBoxOption>
+    ))}
+  </ComboBox>
+
+  <ComboBox
+    class="remote-combo-box-target"
+    label="Remote query"
+    name="remoteState"
+    queryMode="remote"
+    source={sitePath("/data/combo-states.json")}
+    minChars={0}
+    queryDelay={150}
+    forceSelection
+  />
+
+  <ComboBox
+    class="detailed-combo-box-target"
+    label="Detailed options"
+    name="detailedState"
+    value="ca"
+    optionLayout="detailed"
+    forceSelection
+  >
+    {states.map(([value, label, meta, description]) => (
+      <ComboBoxOption
+        value={value}
+        meta={meta}
+        description={description}
+        selected={value === "ca"}
+      >
+        {label}
+      </ComboBoxOption>
+    ))}
+  </ComboBox>
+</Form>

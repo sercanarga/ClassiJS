@@ -1734,6 +1734,87 @@ try {
     ["OK", "Cancel"],
   );
 
+  await open("field-groups");
+  const fieldContainer = page.locator(
+    "#field-groups-preview .field-container-options-target",
+  );
+  await commit(option("FieldContainer", "label"), "Dimensions:");
+  assert.equal(
+    await fieldContainer.locator(".cj-field-container__label").innerText(),
+    "Dimensions:",
+  );
+  await option("FieldContainer", "direction").selectOption("vertical");
+  assert.equal(
+    await fieldContainer.evaluate((element) =>
+      element.classList.contains("cj-field-container--vertical"),
+    ),
+    true,
+  );
+  await option("FieldContainer", "disabled").check();
+  assert.equal(await fieldContainer.locator("input:disabled").count(), 2);
+  await option("FieldContainer", "disabled").uncheck();
+  await optionTab("CheckboxGroup").click();
+  const checkboxGroup = page.locator(
+    "#field-groups-preview .checkbox-group-options-target",
+  );
+  await option("CheckboxGroup", "columns").fill("3");
+  assert.equal(
+    await checkboxGroup.evaluate((element) =>
+      getComputedStyle(element).getPropertyValue("--cj-choice-group-columns"),
+    ),
+    "3",
+  );
+  await option("CheckboxGroup", "disabled").check();
+  assert.equal(await checkboxGroup.locator("input:disabled").count(), 3);
+  await option("CheckboxGroup", "disabled").uncheck();
+  assert.equal(
+    await checkboxGroup.locator('input[value="unavailable"]').isDisabled(),
+    true,
+    "a choice disabled in markup stays disabled",
+  );
+  await optionTab("RadioGroup").click();
+  const radioGroup = page.locator(
+    "#field-groups-preview .radio-group-options-target",
+  );
+  await option("RadioGroup", "required").uncheck();
+  assert.equal(await radioGroup.getAttribute("aria-required"), "false");
+  await commit(option("RadioGroup", "errorMessage"), "Select one.");
+  assert.equal(
+    await radioGroup.locator(".cj-choice-group__error").innerText(),
+    "Select one.",
+  );
+
+  await open("combo-box");
+  const combo = page.locator(
+    "#combo-box-preview .combo-box-options-target [data-cj-combo-box]",
+  );
+  const comboInput = combo.getByRole("combobox");
+  await commit(option("ComboBox", "label"), "State:");
+  assert.equal(
+    await page
+      .locator("#combo-box-preview .combo-box-options-target .cj-field__label")
+      .innerText(),
+    "State:",
+  );
+  await commit(option("ComboBox", "value"), "co");
+  assert.equal(await comboInput.inputValue(), "Colorado");
+  await option("ComboBox", "editable").uncheck();
+  assert.equal(await comboInput.getAttribute("readonly"), "");
+  await option("ComboBox", "disabled").check();
+  assert.equal(await comboInput.isDisabled(), true);
+  await option("ComboBox", "disabled").uncheck();
+  await optionTab("ComboBoxOption").click();
+  await commit(option("ComboBoxOption", "meta"), "ALA");
+  assert.equal(
+    await combo
+      .locator("select option")
+      .first()
+      .getAttribute("data-cj-combo-meta"),
+    "ALA",
+  );
+  await option("ComboBoxOption", "disabled").check();
+  assert.equal(await combo.locator("select option").first().isDisabled(), true);
+
   await open("toasts");
   await optionTab("Toast").click();
   const toast = page.locator("#toasts-preview .cj-toast").first();
@@ -1751,6 +1832,24 @@ try {
   );
 
   await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(`${baseURL}/docs/field-groups/`, {
+    waitUntil: "networkidle",
+  });
+  assert.equal(
+    await page
+      .locator("#field-groups-preview")
+      .evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+    true,
+    "field groups should not overflow at 390px",
+  );
+  await page.goto(`${baseURL}/docs/combo-box/`, { waitUntil: "networkidle" });
+  assert.equal(
+    await page
+      .locator("#combo-box-preview")
+      .evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+    true,
+    "combo boxes should not overflow at 390px",
+  );
   for (const buttonPage of allPages.filter(({ kind }) => kind === "button")) {
     await page.goto(`${baseURL}${buttonPage.href}`, {
       waitUntil: "networkidle",

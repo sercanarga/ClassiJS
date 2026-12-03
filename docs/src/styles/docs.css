@@ -565,6 +565,36 @@ body {
 .fieldset-examples .cj-fieldset {
   width: 100%;
 }
+.field-group-examples {
+  width: 340px;
+  max-width: 100%;
+  gap: 10px;
+}
+.field-group-examples .field-container-options-target {
+  width: 211px;
+  max-width: 100%;
+}
+.field-group-examples .field-group-number,
+.field-group-examples .field-group-number .cj-trigger-field {
+  width: 50px;
+}
+.field-group-examples .field-group-number {
+  flex: 0 0 50px;
+}
+.field-group-examples .field-group-number .cj-field__input {
+  width: auto;
+}
+.combo-box-examples {
+  width: 470px;
+  max-width: 100%;
+  gap: 10px;
+}
+.combo-box-examples > .cj-field {
+  gap: 5px;
+}
+.combo-box-examples .cj-combo-box {
+  min-width: 0;
+}
 .field-types-form
   :is(
     .cj-field__input,

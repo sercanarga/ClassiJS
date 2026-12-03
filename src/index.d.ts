@@ -56,6 +56,20 @@ export declare function createSelectField(
   root: HTMLElement,
 ): { destroy(): void } | undefined;
 export declare function initSelectFields(root?: ParentNode): () => void;
+export interface ComboBoxController {
+  open(): void;
+  close(): void;
+  query(value: string): void;
+  value(): string;
+  setValue(value: string, options?: { notify?: boolean }): boolean;
+  validate(): boolean;
+  setDisabled(disabled: boolean): void;
+  destroy(): void;
+}
+export declare function createComboBox(
+  root: HTMLElement,
+): ComboBoxController | undefined;
+export declare function initComboBoxes(root?: ParentNode): () => void;
 export declare function createNumberField(
   root: HTMLElement,
 ): { destroy(): void } | undefined;
@@ -72,6 +86,25 @@ export declare function createFieldset(
   root: HTMLFieldSetElement,
 ): FieldsetController | undefined;
 export declare function initFieldsets(root?: ParentNode): () => void;
+export interface FieldContainerController {
+  setDisabled(disabled: boolean): void;
+  destroy(): void;
+}
+export declare function createFieldContainer(
+  root: HTMLElement,
+): FieldContainerController | undefined;
+export declare function initFieldContainers(root?: ParentNode): () => void;
+export interface ChoiceGroupController {
+  value(): string | string[];
+  setValue(value: string | string[], options?: { notify?: boolean }): void;
+  validate(): boolean;
+  setDisabled(disabled: boolean): void;
+  destroy(): void;
+}
+export declare function createChoiceGroup(
+  root: HTMLElement,
+): ChoiceGroupController | undefined;
+export declare function initChoiceGroups(root?: ParentNode): () => void;
 export declare function createTemporalField(
   root: HTMLElement,
 ): { destroy(): void } | undefined;

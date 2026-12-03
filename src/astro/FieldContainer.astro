@@ -1,0 +1,64 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  direction?: "horizontal" | "vertical";
+  wrap?: boolean;
+  gap?: number | string;
+  disabled?: boolean;
+}
+
+const {
+  label,
+  direction = "horizontal",
+  wrap = false,
+  gap,
+  disabled = false,
+  id = `cj-field-container-${crypto.randomUUID()}`,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const gapValue = typeof gap === "number" ? `${gap}px` : gap;
+const containerStyle = [style, gapValue && `--cj-field-group-gap:${gapValue}`]
+  .filter(Boolean)
+  .join(";");
+const labelId = `${id}-label`;
+---
+
+<div
+  {...attributes}
+  id={id}
+  class:list={[
+    "cj-field-container",
+    !label && "cj-field-container--unlabeled",
+    direction === "vertical" && "cj-field-container--vertical",
+    wrap && "cj-field-container--wrap",
+    disabled && "cj-field-container--disabled",
+    className,
+  ]}
+  style={containerStyle || undefined}
+  role={label ? "group" : undefined}
+  aria-labelledby={label ? labelId : undefined}
+  aria-disabled={disabled}
+  data-cj-field-container
+  data-cj-direction={direction}
+  data-cj-wrap={String(wrap)}
+  data-cj-disabled={String(disabled)}
+>
+  {label && (
+    <span class="cj-field-container__label" id={labelId}>
+      {label}
+    </span>
+  )}
+  <span class="cj-field-container__body">
+    <slot />
+  </span>
+</div>
+
+<script>
+  import { initFieldContainers } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initFieldContainers);
+</script>

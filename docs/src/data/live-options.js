@@ -325,6 +325,77 @@ function configuredOptions(page, component) {
       disabled: toggle(),
     };
   if (component === "Form") return { labelWidth: text("97") };
+  if (component === "FieldContainer")
+    return {
+      label: text("Size:"),
+      direction: select("horizontal", [
+        ["horizontal", "Horizontal"],
+        ["vertical", "Vertical"],
+      ]),
+      wrap: toggle(),
+      gap: text("6"),
+      disabled: toggle(),
+      class: text(),
+    };
+  if (component === "CheckboxGroup" || component === "RadioGroup")
+    return {
+      label: text("Delivery:"),
+      columns: { kind: "number", value: "2" },
+      direction: select("horizontal", [
+        ["horizontal", "Horizontal"],
+        ["vertical", "Vertical"],
+      ]),
+      required: toggle(component === "RadioGroup"),
+      disabled: toggle(),
+      errorMessage: text(
+        component === "RadioGroup"
+          ? "Choose a delivery method."
+          : "Choose an option.",
+      ),
+    };
+  if (component === "ComboBox")
+    return {
+      label: text("Local data"),
+      name: text("localState"),
+      value: text("ca"),
+      placeholder: text("Choose a state"),
+      editable: toggle(true),
+      forceSelection: toggle(),
+      minChars: { kind: "number", value: "0" },
+      typeAhead: toggle(true),
+      queryMode: select("local", [
+        ["local", "Local"],
+        ["remote", "Remote"],
+      ]),
+      queryDelay: { kind: "number", value: "0" },
+      source: text(),
+      queryParam: text("q"),
+      displayKey: text("label"),
+      valueKey: text("value"),
+      metaKey: text("meta"),
+      descriptionKey: text("description"),
+      match: select("startsWith", [
+        ["startsWith", "Starts with"],
+        ["contains", "Contains"],
+      ]),
+      optionLayout: select("text", [
+        ["text", "Text"],
+        ["detailed", "Detailed"],
+      ]),
+      loadingText: text("Loading..."),
+      noResultsText: text("No matches"),
+      disabled: toggle(),
+      required: toggle(),
+      class: text(),
+    };
+  if (component === "ComboBoxOption")
+    return {
+      value: text("al"),
+      meta: text("AL"),
+      description: text("The Heart of Dixie"),
+      disabled: toggle(),
+      selected: toggle(),
+    };
   if (component === "Fieldset")
     return {
       legend: text("Contact"),

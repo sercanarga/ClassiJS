@@ -289,6 +289,16 @@ export const groups = [
         "Group labeled fields in responsive forms and collapsible fieldsets.",
       ),
       item(
+        "field-groups",
+        "Field Groups",
+        "Arrange related inputs, checkboxes and radio choices.",
+      ),
+      item(
+        "combo-box",
+        "Combo Box",
+        "Filter local choices, query remote data and render detailed options.",
+      ),
+      item(
         "number-field",
         "Number Field",
         "Enter bounded values with optional spinner controls.",

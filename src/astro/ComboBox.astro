@@ -1,0 +1,95 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"select">, "multiple" | "size"> {
+  label?: string;
+  value?: string | number;
+  editable?: boolean;
+  forceSelection?: boolean;
+  minChars?: number;
+  typeAhead?: boolean;
+  queryMode?: "local" | "remote";
+  queryDelay?: number;
+  source?: string;
+  queryParam?: string;
+  displayKey?: string;
+  valueKey?: string;
+  metaKey?: string;
+  descriptionKey?: string;
+  match?: "startsWith" | "contains";
+  optionLayout?: "text" | "detailed";
+  loadingText?: string;
+  noResultsText?: string;
+}
+
+const {
+  label,
+  value,
+  editable = true,
+  forceSelection = false,
+  minChars = 0,
+  typeAhead = false,
+  queryMode = "local",
+  queryDelay = queryMode === "remote" ? 250 : 0,
+  source,
+  queryParam = "q",
+  displayKey = "label",
+  valueKey = "value",
+  metaKey = "meta",
+  descriptionKey = "description",
+  match = "startsWith",
+  optionLayout = "text",
+  loadingText = "Loading...",
+  noResultsText = "No matches",
+  id = `cj-combo-box-${crypto.randomUUID()}`,
+  class: className = "",
+  disabled = false,
+  required = false,
+  ...attributes
+} = Astro.props;
+---
+
+<div class:list={["cj-field", "cj-combo-box-field", className]}>
+  {label && (
+    <label class="cj-field__label" for={id}>
+      {label}
+    </label>
+  )}
+  <div
+    class="cj-combo-box"
+    data-cj-combo-box
+    data-cj-value={value == null ? "" : String(value)}
+    data-cj-editable={String(editable)}
+    data-cj-force-selection={String(forceSelection)}
+    data-cj-min-chars={String(Math.max(0, Math.floor(minChars)))}
+    data-cj-type-ahead={String(typeAhead)}
+    data-cj-query-mode={queryMode}
+    data-cj-query-delay={String(Math.max(0, Math.floor(queryDelay)))}
+    data-cj-source={source}
+    data-cj-query-param={queryParam}
+    data-cj-display-key={displayKey}
+    data-cj-value-key={valueKey}
+    data-cj-meta-key={metaKey}
+    data-cj-description-key={descriptionKey}
+    data-cj-match={match}
+    data-cj-option-layout={optionLayout}
+    data-cj-loading-text={loadingText}
+    data-cj-no-results-text={noResultsText}
+  >
+    <select
+      {...attributes}
+      id={id}
+      class="cj-field__input cj-combo-box__native"
+      disabled={disabled}
+      required={required}
+    >
+      <slot />
+    </select>
+  </div>
+</div>
+
+<script>
+  import { initComboBoxes } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initComboBoxes);
+</script>

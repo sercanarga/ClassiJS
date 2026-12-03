@@ -18,6 +18,11 @@ import {
   DisplayField,
   FileField,
   Fieldset,
+  FieldContainer,
+  CheckboxGroup,
+  RadioGroup,
+  ComboBox,
+  ComboBoxOption,
   Form,
   Icon,
   NumberField,
@@ -63,6 +68,40 @@ const fixtureIcon = {
       <Fieldset id="fixture-fieldset" legend="Contact" collapsible collapsed>
         <input name="contact-name" />
       </Fieldset>
+      <FieldContainer id="fixture-field-container" label="Size:">
+        <NumberField aria-label="Width" name="width" value="4" />
+        <NumberField aria-label="Height" name="height" value="8" />
+      </FieldContainer>
+      <CheckboxGroup id="fixture-checkbox-group" label="Delivery:" columns={2}>
+        <Checkbox name="methods" value="standard">
+          Standard
+        </Checkbox>
+        <Checkbox name="methods" value="express" checked>
+          Express
+        </Checkbox>
+      </CheckboxGroup>
+      <RadioGroup id="fixture-radio-group" label="Speed:" columns={2} required>
+        <Radio name="speed" value="standard">
+          Standard
+        </Radio>
+        <Radio name="speed" value="express" checked>
+          Express
+        </Radio>
+      </RadioGroup>
+      <ComboBox
+        id="fixture-combo-box"
+        label="State:"
+        name="state"
+        value="ca"
+        forceSelection
+      >
+        <ComboBoxOption value="ca" meta="CA" selected>
+          California
+        </ComboBoxOption>
+        <ComboBoxOption value="co" meta="CO">
+          Colorado
+        </ComboBoxOption>
+      </ComboBox>
     </Form>
     <Button>Save</Button>
     <Icon

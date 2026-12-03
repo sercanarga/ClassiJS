@@ -1,0 +1,62 @@
+[
+  {
+    "value": "al",
+    "label": "Alabama",
+    "meta": "AL",
+    "description": "The Heart of Dixie"
+  },
+  {
+    "value": "ak",
+    "label": "Alaska",
+    "meta": "AK",
+    "description": "The Land of the Midnight Sun"
+  },
+  {
+    "value": "az",
+    "label": "Arizona",
+    "meta": "AZ",
+    "description": "The Grand Canyon State"
+  },
+  {
+    "value": "ca",
+    "label": "California",
+    "meta": "CA",
+    "description": "The Golden State"
+  },
+  {
+    "value": "co",
+    "label": "Colorado",
+    "meta": "CO",
+    "description": "The Mountain State"
+  },
+  {
+    "value": "ct",
+    "label": "Connecticut",
+    "meta": "CT",
+    "description": "The Constitution State"
+  },
+  {
+    "value": "fl",
+    "label": "Florida",
+    "meta": "FL",
+    "description": "The Sunshine State"
+  },
+  {
+    "value": "ny",
+    "label": "New York",
+    "meta": "NY",
+    "description": "Empire State"
+  },
+  {
+    "value": "tx",
+    "label": "Texas",
+    "meta": "TX",
+    "description": "Lone Star State"
+  },
+  {
+    "value": "wa",
+    "label": "Washington",
+    "meta": "WA",
+    "description": "Green Tree State"
+  }
+]

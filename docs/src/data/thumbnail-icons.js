@@ -58,6 +58,8 @@ const icons = {
   "framed-panels": faWindowMaximize,
   "panel-header-position": faWindowMaximize,
   "number-field": faHashtag,
+  "field-groups": faTableColumns,
+  "combo-box": faList,
   "date-month-picker": faCalendarDays,
   "field-types": faFont,
   checkbox: faSquareCheck,

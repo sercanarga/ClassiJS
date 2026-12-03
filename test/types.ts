@@ -5,6 +5,9 @@ import {
   createTabs,
   createNumberField,
   createFileField,
+  createComboBox,
+  createFieldContainer,
+  createChoiceGroup,
   createDatePicker,
   createMonthPicker,
   createColorPicker,
@@ -18,6 +21,9 @@ import {
   initColorPickers,
   initColorSelectors,
   initColorFields,
+  initFieldContainers,
+  initChoiceGroups,
+  initComboBoxes,
   initTrees,
   createToolbar,
   initToolbars,
@@ -54,6 +60,9 @@ initTrees(root)();
 createSplitter(button, root).destroy();
 createNumberField(root)?.destroy();
 createFileField(root)?.destroy();
+createComboBox(root)?.query("cal");
+createFieldContainer(root)?.setDisabled(false);
+createChoiceGroup(root)?.setValue(["express"]);
 createTemporalField(root)?.destroy();
 createDatePicker(root)?.setValue("2026-12-02");
 createMonthPicker(root)?.setValue("2026-12");
@@ -63,6 +72,9 @@ createColorField(root)?.setValue("#3366FF");
 initColorPickers(root)();
 initColorSelectors(root)();
 initColorFields(root)();
+initFieldContainers(root)();
+initChoiceGroups(root)();
+initComboBoxes(root)();
 createToolbar(root)?.refresh();
 initToolbars(root)();
 createTooltip(root)?.show();

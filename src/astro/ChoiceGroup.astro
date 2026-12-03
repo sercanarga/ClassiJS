@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  kind: "checkbox" | "radio";
+  label: string;
+  columns?: number;
+  direction?: "horizontal" | "vertical";
+  required?: boolean;
+  disabled?: boolean;
+  errorMessage?: string;
+}
+
+const {
+  kind,
+  label,
+  columns = 1,
+  direction = "horizontal",
+  required = false,
+  disabled = false,
+  errorMessage = "Choose an option.",
+  id = `cj-${kind}-group-${crypto.randomUUID()}`,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const normalizedColumns = Math.max(1, Math.floor(columns));
+const labelId = `${id}-label`;
+const errorId = `${id}-error`;
+const groupStyle = [style, `--cj-choice-group-columns:${normalizedColumns}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  id={id}
+  class:list={[
+    "cj-field-container",
+    "cj-choice-group",
+    `cj-choice-group--${kind}`,
+    direction === "vertical" && "cj-field-container--vertical",
+    disabled && "cj-choice-group--disabled",
+    className,
+  ]}
+  style={groupStyle}
+  role={kind === "radio" ? "radiogroup" : "group"}
+  aria-labelledby={labelId}
+  aria-describedby={errorId}
+  aria-required={required}
+  aria-invalid={false}
+  aria-disabled={disabled}
+  data-cj-choice-group={kind}
+  data-cj-columns={String(normalizedColumns)}
+  data-cj-direction={direction}
+  data-cj-required={String(required)}
+  data-cj-disabled={String(disabled)}
+>
+  <span class="cj-field-container__label" id={labelId}>
+    {label}
+  </span>
+  <span class="cj-field-container__body cj-choice-group__body">
+    <slot />
+  </span>
+  <span class="cj-choice-group__error" id={errorId} hidden>
+    {errorMessage}
+  </span>
+</div>
+
+<script>
+  import { initChoiceGroups } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initChoiceGroups);
+</script>

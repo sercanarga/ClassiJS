@@ -184,6 +184,103 @@ input.cj-field__input {
   width: auto;
   flex: 1;
 }
+.cj-field-container {
+  --cj-field-group-gap: 8px;
+  --cj-field-group-label-width: var(--cj-form-label-width, 100px);
+  display: grid;
+  grid-template-columns:
+    calc(var(--cj-field-group-label-width) + 5px)
+    minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  color: var(--cj-field-group-color, #000);
+  font:
+    12px/22px tahoma,
+    arial,
+    verdana,
+    sans-serif;
+}
+.cj-field-container--unlabeled {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cj-field-container__label {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-right: 5px;
+  line-height: 22px;
+}
+.cj-field-container__body {
+  display: flex;
+  grid-column: 2;
+  align-items: flex-start;
+  gap: var(--cj-field-group-gap);
+  min-width: 0;
+}
+.cj-field-container--unlabeled > .cj-field-container__body {
+  grid-column: 1;
+}
+.cj-field-container--vertical > .cj-field-container__body {
+  flex-direction: column;
+}
+.cj-field-container--wrap > .cj-field-container__body {
+  flex-wrap: wrap;
+}
+.cj-field-container--disabled > .cj-field-container__label {
+  opacity: 0.5;
+}
+.cj-choice-group {
+  --cj-choice-group-columns: 1;
+}
+.cj-choice-group__body {
+  display: grid;
+  grid-template-columns: repeat(var(--cj-choice-group-columns), minmax(0, 1fr));
+  gap: 0;
+  padding: 0 4px;
+}
+.cj-field-container--vertical > .cj-choice-group__body {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.cj-choice-group__body > :is(.cj-checkbox, .cj-radio) {
+  gap: 4px;
+  min-width: 0;
+  min-height: 22px;
+  color: inherit;
+  font: inherit;
+}
+.cj-choice-group__error {
+  grid-column: 2;
+  color: var(--cj-field-group-error-color, #c30);
+  font-size: 11px;
+  line-height: 16px;
+}
+.cj-choice-group--invalid > .cj-choice-group__body {
+  margin: -1px;
+  border: 1px solid var(--cj-field-group-invalid-border-color, #cc3300);
+}
+.cj-choice-group--disabled > .cj-field-container__label {
+  opacity: 0.5;
+}
+@media (max-width: 480px) {
+  .cj-field-container__label,
+  .cj-field-container__body,
+  .cj-choice-group__error {
+    grid-column: 1;
+  }
+  .cj-field-container__label {
+    padding-right: 0;
+  }
+  .cj-field-container__body {
+    grid-row: 2;
+  }
+  .cj-choice-group__error {
+    grid-row: 3;
+  }
+  .cj-choice-group__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .cj-fieldset {
   box-sizing: border-box;
   display: block;
@@ -494,6 +591,105 @@ input.cj-field__input {
 .cj-select__option[aria-disabled="true"] {
   opacity: 0.5;
   cursor: default;
+}
+.cj-combo-box {
+  position: relative;
+  display: inline-block;
+  width: 150px;
+  max-width: 100%;
+  min-width: 0;
+}
+.cj-form .cj-combo-box {
+  flex: 1;
+  width: auto;
+}
+.cj-combo-box--enhanced > select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cj-combo-box__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 22px;
+  min-height: 22px;
+  padding: 0 17px 0 3px;
+}
+.cj-combo-box__control:focus-within {
+  border-color: var(--cj-field-focus-border-color, #7eadd9);
+  outline: 1px dotted #333;
+  outline-offset: -3px;
+}
+.cj-combo-box__input {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  padding: 1px 0 2px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 17px;
+}
+.cj-combo-box__input[readonly] {
+  cursor: pointer;
+}
+.cj-combo-box__trigger {
+  appearance: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--cj-field-border-color, #b5b8c8);
+  color: transparent;
+  cursor: pointer;
+}
+.cj-combo-box__control:hover:not(:has(:disabled)) .cj-combo-box__trigger {
+  background-position-x: -17px;
+}
+.cj-combo-box__control:focus-within:not(:has(:disabled))
+  .cj-combo-box__trigger {
+  background-position-x: -51px;
+}
+.cj-combo-box__control:focus-within:hover:not(:has(:disabled))
+  .cj-combo-box__trigger {
+  background-position-x: -68px;
+}
+.cj-combo-box__trigger:active:not(:disabled) {
+  background-position-x: -34px;
+}
+.cj-combo-box--disabled .cj-combo-box__control {
+  opacity: 0.5;
+}
+.cj-combo-box__option {
+  display: block;
+  white-space: nowrap;
+}
+.cj-combo-box__option-meta {
+  color: var(--cj-combo-box-meta-color, #555);
+}
+.cj-combo-box__status {
+  box-sizing: border-box;
+  min-height: 22px;
+  padding: 1px 4px;
+  color: var(--cj-combo-box-status-color, #666);
+  font: 12px/20px var(--cj-font);
+}
+.cj-combo-box__status[data-state="loading"] {
+  padding-left: 20px;
+  background:
+    radial-gradient(circle, #2f6fad 0 2px, transparent 2.5px) 5px 8px / 6px 6px
+      no-repeat,
+    #fff;
 }
 .cj-field__textarea {
   min-height: 70px;

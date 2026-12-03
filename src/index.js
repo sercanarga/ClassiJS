@@ -3,9 +3,16 @@ export { createButton, createSegmentedButton, initButtons } from "./button.js";
 export { createTree, createTreeSearch, initTrees } from "./tree.js";
 export { createSplitter } from "./splitter.js";
 export { createSelectField, initSelectFields } from "./select-field.js";
+export { createComboBox, initComboBoxes } from "./combo-box.js";
 export { createNumberField, initNumberFields } from "./number-field.js";
 export { createFileField, initFileFields } from "./file-field.js";
 export { createFieldset, initFieldsets } from "./fieldset.js";
+export {
+  createFieldContainer,
+  initFieldContainers,
+  createChoiceGroup,
+  initChoiceGroups,
+} from "./field-group.js";
 export { createTemporalField, initTemporalFields } from "./temporal-field.js";
 export { createDatePicker, createMonthPicker, initPickers } from "./picker.js";
 export { createColorPicker, initColorPickers } from "./color-picker.js";

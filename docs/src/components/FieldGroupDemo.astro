@@ -1,0 +1,60 @@
+---
+import Checkbox from "@classijs/astro/Checkbox.astro";
+import CheckboxGroup from "@classijs/astro/CheckboxGroup.astro";
+import FieldContainer from "@classijs/astro/FieldContainer.astro";
+import Form from "@classijs/astro/Form.astro";
+import NumberField from "@classijs/astro/NumberField.astro";
+import Radio from "@classijs/astro/Radio.astro";
+import RadioGroup from "@classijs/astro/RadioGroup.astro";
+---
+
+<Form labelWidth={100} class="field-group-examples">
+  <FieldContainer label="Size:" gap={6} class="field-container-options-target">
+    <NumberField
+      class="field-group-number"
+      aria-label="Width"
+      name="width"
+      value="4"
+    />
+    <NumberField
+      class="field-group-number"
+      aria-label="Height"
+      name="height"
+      value="8"
+    />
+  </FieldContainer>
+
+  <CheckboxGroup
+    label="Delivery:"
+    columns={2}
+    class="checkbox-group-options-target"
+  >
+    <Checkbox name="delivery" value="standard">
+      Standard
+    </Checkbox>
+    <Checkbox name="delivery" value="express" checked>
+      Express
+    </Checkbox>
+    <Checkbox name="delivery" value="unavailable" disabled>
+      Unavailable
+    </Checkbox>
+  </CheckboxGroup>
+
+  <RadioGroup
+    label="Delivery:"
+    columns={2}
+    required
+    errorMessage="Choose a delivery method."
+    class="radio-group-options-target"
+  >
+    <Radio name="delivery-speed" value="standard">
+      Standard
+    </Radio>
+    <Radio name="delivery-speed" value="express" checked>
+      Express
+    </Radio>
+    <Radio name="delivery-speed" value="unavailable" disabled>
+      Unavailable
+    </Radio>
+  </RadioGroup>
+</Form>

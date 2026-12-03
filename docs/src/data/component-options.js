@@ -394,6 +394,213 @@ const statusBar = {
  * @returns {{ component: string, note?: string, options: string[][] }[]}
  */
 export function componentOptions(page) {
+  if (page === "field-groups")
+    return [
+      {
+        component: "FieldContainer",
+        note: "Place fields and controls in the default slot. Native div attributes are forwarded.",
+        options: [
+          ["label", "string", "None", "Displays the shared field label."],
+          [
+            "direction",
+            '"horizontal" | "vertical"',
+            '"horizontal"',
+            "Arranges child controls in a row or column.",
+          ],
+          [
+            "wrap",
+            "boolean",
+            "false",
+            "Allows controls to wrap to another row.",
+          ],
+          [
+            "gap",
+            "number | string",
+            '"8px"',
+            "Sets the space between child controls.",
+          ],
+          [
+            "disabled",
+            "boolean",
+            "false",
+            "Disables descendant form controls.",
+          ],
+          ["class", "string", "None", "Adds a CSS class to the container."],
+        ],
+      },
+      {
+        component: "CheckboxGroup",
+        note: "Place Checkbox components in the default slot. Native group attributes are forwarded.",
+        options: [
+          ["label", "string", "required", "Displays the group label."],
+          ["columns", "number", "1", "Sets the number of choice columns."],
+          [
+            "direction",
+            '"horizontal" | "vertical"',
+            '"horizontal"',
+            "Uses columns or a single vertical stack.",
+          ],
+          [
+            "required",
+            "boolean",
+            "false",
+            "Requires at least one checked choice.",
+          ],
+          ["disabled", "boolean", "false", "Disables every choice."],
+          [
+            "errorMessage",
+            "string",
+            '"Choose an option."',
+            "Sets the validation message.",
+          ],
+        ],
+      },
+      {
+        component: "RadioGroup",
+        note: "Place Radio components with the same native name in the default slot.",
+        options: [
+          ["label", "string", "required", "Displays the group label."],
+          ["columns", "number", "1", "Sets the number of choice columns."],
+          [
+            "direction",
+            '"horizontal" | "vertical"',
+            '"horizontal"',
+            "Uses columns or a single vertical stack.",
+          ],
+          ["required", "boolean", "false", "Requires one selected choice."],
+          ["disabled", "boolean", "false", "Disables every choice."],
+          [
+            "errorMessage",
+            "string",
+            '"Choose an option."',
+            "Sets the validation message.",
+          ],
+        ],
+      },
+    ];
+  if (page === "combo-box")
+    return [
+      {
+        component: "ComboBox",
+        note: "Place ComboBoxOption components in the default slot. The native select remains the source for values and form state.",
+        options: [
+          ["label", "string", "None", "Displays the field label."],
+          ["name", "string", "None", "Names the submitted value."],
+          ["value", "string | number", "None", "Sets the current value."],
+          [
+            "placeholder",
+            "string",
+            "None",
+            "Displays a hint while no value is entered.",
+          ],
+          ["editable", "boolean", "true", "Allows text entry and filtering."],
+          [
+            "forceSelection",
+            "boolean",
+            "false",
+            "Accepts only values represented by an option.",
+          ],
+          [
+            "minChars",
+            "number",
+            "0",
+            "Sets the character count required before querying.",
+          ],
+          [
+            "typeAhead",
+            "boolean",
+            "false",
+            "Completes the first matching local option.",
+          ],
+          [
+            "queryMode",
+            '"local" | "remote"',
+            '"local"',
+            "Selects local filtering or asynchronous queries.",
+          ],
+          [
+            "queryDelay",
+            "number",
+            "0",
+            "Delays a query after text entry in milliseconds.",
+          ],
+          [
+            "source",
+            "string",
+            "None",
+            "Loads remote options from a JSON endpoint.",
+          ],
+          ["queryParam", "string", '"q"', "Names the remote query parameter."],
+          [
+            "displayKey",
+            "string",
+            '"label"',
+            "Reads the option label from remote records.",
+          ],
+          [
+            "valueKey",
+            "string",
+            '"value"',
+            "Reads the submitted value from remote records.",
+          ],
+          [
+            "metaKey",
+            "string",
+            '"meta"',
+            "Reads secondary option text from remote records.",
+          ],
+          [
+            "descriptionKey",
+            "string",
+            '"description"',
+            "Reads option descriptions from remote records.",
+          ],
+          [
+            "match",
+            '"startsWith" | "contains"',
+            '"startsWith"',
+            "Controls how local text matches option labels.",
+          ],
+          [
+            "optionLayout",
+            '"text" | "detailed"',
+            '"text"',
+            "Shows plain labels or labels with metadata.",
+          ],
+          [
+            "loadingText",
+            "string",
+            '"Loading..."',
+            "Sets the remote loading message.",
+          ],
+          [
+            "noResultsText",
+            "string",
+            '"No matches"',
+            "Sets the empty query message.",
+          ],
+          ["disabled", "boolean", "false", "Prevents interaction."],
+          ["required", "boolean", "false", "Requires a submitted value."],
+          ["class", "string", "None", "Adds a CSS class to the field."],
+        ],
+      },
+      {
+        component: "ComboBoxOption",
+        note: "The default slot provides the visible label.",
+        options: [
+          ["value", "string | number", "required", "Sets the option value."],
+          ["meta", "string", "None", "Adds compact secondary text."],
+          [
+            "description",
+            "string",
+            "None",
+            "Provides the option description and title.",
+          ],
+          ["disabled", "boolean", "false", "Prevents selection."],
+          ["selected", "boolean", "false", "Selects the option initially."],
+        ],
+      },
+    ];
   if (page === "forms-fieldsets")
     return [
       {

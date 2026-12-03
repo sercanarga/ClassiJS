@@ -15,6 +15,27 @@ assert.equal(
 );
 assert.equal(fixtureFieldset.dataset.cjCollapsed, "true");
 assert.equal(fixtureFieldset.querySelector(".cj-fieldset__body").hidden, true);
+assert.equal(
+  document.querySelector("#fixture-field-container")?.getAttribute("role"),
+  "group",
+);
+assert.equal(
+  document.querySelectorAll("#fixture-checkbox-group .cj-checkbox").length,
+  2,
+);
+assert.equal(
+  document.querySelector("#fixture-radio-group")?.getAttribute("role"),
+  "radiogroup",
+);
+assert.equal(
+  document.querySelector("#fixture-radio-group")?.getAttribute("aria-required"),
+  "true",
+);
+assert.equal(
+  document.querySelector("#fixture-combo-box")?.getAttribute("name"),
+  "state",
+);
+assert.equal(document.querySelectorAll("#fixture-combo-box option").length, 2);
 const decorativeIcon = document.getElementById("fixture-decorative-icon");
 assert.equal(decorativeIcon.getAttribute("viewBox"), "0 0 16 16");
 assert.equal(decorativeIcon.getAttribute("width"), "20");
