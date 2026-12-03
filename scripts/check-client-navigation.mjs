@@ -559,6 +559,43 @@ try {
     labelAlignment: "right",
   });
 
+  await clientNavigate("repeatable-fields");
+  assert.deepEqual(
+    await page
+      .locator("#repeatable-fields-preview .repeatable-form-panel")
+      .evaluate((panel) => {
+        const panelBounds = panel.getBoundingClientRect();
+        const body = panel.querySelector(":scope > .cj-panel__body");
+        const form = body.querySelector(":scope > .cj-form");
+        const repeatable = form.querySelector(".cj-repeatable-field");
+        const repeatableLabel = repeatable.querySelector(".cj-field__label");
+        const repeatableInput = repeatable.querySelector(
+          ".cj-repeatable__input",
+        );
+        const formBounds = form.getBoundingClientRect();
+        const labelBounds = repeatableLabel.getBoundingClientRect();
+        const inputBounds = repeatableInput.getBoundingClientRect();
+        return {
+          panelWidth: panelBounds.width,
+          panelMinHeight: getComputedStyle(panel).minHeight,
+          panelMeetsMinimumHeight: panelBounds.height >= 200,
+          bodyPadding: getComputedStyle(body).padding,
+          repeatableLabelTopDelta: labelBounds.top - inputBounds.top,
+          formLeftInset: formBounds.left - panelBounds.left,
+          formRightInset: panelBounds.right - formBounds.right,
+        };
+      }),
+    {
+      panelWidth: 400,
+      panelMinHeight: "200px",
+      panelMeetsMinimumHeight: true,
+      bodyPadding: "5px",
+      repeatableLabelTopDelta: 0,
+      formLeftInset: 6,
+      formRightInset: 6,
+    },
+  );
+
   await clientNavigate("form-validation");
   const validationPreview = page.locator("#form-validation-preview");
   assert.equal(
@@ -570,6 +607,22 @@ try {
       .locator("input")
       .evaluateAll((inputs) => inputs.map((input) => input.type)),
     ["text", "email", "password", "password", "checkbox"],
+  );
+  assert.deepEqual(
+    await validationPreview.evaluate((preview) => {
+      const formBody = preview.querySelector(".validation-form__body");
+      const details = preview.querySelector("[data-validation-details]");
+      const formBounds = formBody.getBoundingClientRect();
+      const detailsBounds = details.getBoundingClientRect();
+      const overlaps = !(
+        detailsBounds.right <= formBounds.left ||
+        detailsBounds.left >= formBounds.right ||
+        detailsBounds.bottom <= formBounds.top ||
+        detailsBounds.top >= formBounds.bottom
+      );
+      return { overlaps, placement: details.dataset.placement };
+    }),
+    { overlaps: false, placement: "right" },
   );
   await validationPreview.locator('[name="username"]').fill("sercan");
   await validationPreview.locator('[name="email"]').fill("test@example.com");
@@ -599,6 +652,29 @@ try {
   );
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await clientNavigate("form-validation");
+  assert.deepEqual(
+    await page.locator("#form-validation-preview").evaluate((preview) => {
+      const formBody = preview.querySelector(".validation-form__body");
+      const details = preview.querySelector("[data-validation-details]");
+      const code = document.querySelector("#form-validation-code");
+      const formBounds = formBody.getBoundingClientRect();
+      const detailsBounds = details.getBoundingClientRect();
+      const codeBounds = code.getBoundingClientRect();
+      const overlaps = !(
+        detailsBounds.right <= formBounds.left ||
+        detailsBounds.left >= formBounds.right ||
+        detailsBounds.bottom <= formBounds.top ||
+        detailsBounds.top >= formBounds.bottom
+      );
+      return {
+        overlaps,
+        overlapsCode: detailsBounds.bottom > codeBounds.top,
+        placement: details.dataset.placement,
+      };
+    }),
+    { overlaps: false, overlapsCode: false, placement: "bottom" },
+  );
   await page.goto(`${baseURL}/docs/work-list/`, { waitUntil: "networkidle" });
   const mobileToggle = page.locator("[data-gallery-nav-toggle]");
   const mobileSidebar = page.locator("#navigation");

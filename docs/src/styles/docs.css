@@ -617,6 +617,11 @@ body {
 .advanced-form-panel {
   width: min(100%, 500px);
 }
+.repeatable-form-panel {
+  --cj-panel-padding: 1px;
+  width: min(100%, 400px);
+  min-height: 200px;
+}
 .form-example-panel {
   width: min(100%, 355px);
 }

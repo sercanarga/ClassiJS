@@ -1,5 +1,6 @@
 ---
 import Checkbox from "./Checkbox.astro";
+import NumberField from "./NumberField.astro";
 import SelectField from "./SelectField.astro";
 import TextField from "./TextField.astro";
 import TextAreaField from "./TextAreaField.astro";
@@ -71,11 +72,18 @@ const {
                       data-component={title}
                       data-auto={control.auto ? "" : undefined}
                     />
-                  ) : control?.kind === "text" || control?.kind === "number" ? (
+                  ) : control?.kind === "number" ? (
+                    <NumberField
+                      aria-label={accessibleLabel}
+                      value={String(control.value)}
+                      data-auto={control.auto ? "" : undefined}
+                      data-option={name}
+                      data-component={title}
+                    />
+                  ) : control?.kind === "text" ? (
                     <TextField
                       aria-label={accessibleLabel}
                       value={String(control.value)}
-                      type={control.kind === "number" ? "number" : undefined}
                       data-auto={control.auto ? "" : undefined}
                       data-option={name}
                       data-component={title}

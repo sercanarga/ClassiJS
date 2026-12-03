@@ -1101,6 +1101,12 @@ input.cj-field__input {
   flex-direction: column;
   gap: 3px;
 }
+.cj-repeatable-field {
+  align-items: flex-start;
+}
+.cj-repeatable-field > .cj-field__label {
+  line-height: 22px;
+}
 .cj-repeatable__row {
   display: flex;
   min-width: 0;

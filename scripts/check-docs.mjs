@@ -339,6 +339,26 @@ assert.ok(
     "#slider-field-preview .advanced-form-panel > .cj-panel__body.cj-panel__body--padded > .cj-form",
   ),
 );
+const repeatable = new JSDOM(
+  await readFile("dist/docs/repeatable-fields/index.html", "utf8"),
+).window.document;
+assert.ok(
+  repeatable.querySelector(
+    "#repeatable-fields-preview .repeatable-form-panel > .cj-panel__body.cj-panel__body--padded > .cj-form",
+  ),
+);
+const numberField = new JSDOM(
+  await readFile("dist/docs/number-field/index.html", "utf8"),
+).window.document;
+const numberOption = numberField.querySelector(
+  '[data-live-options] [data-component="NumberField"][data-option="step"]',
+);
+assert.ok(numberOption?.closest(".cj-number-field"));
+assert.ok(
+  numberOption
+    ?.closest(".cj-number-field")
+    ?.querySelector(".cj-number-field__spinner"),
+);
 const validation = new JSDOM(
   await readFile("dist/docs/form-validation/index.html", "utf8"),
 ).window.document;

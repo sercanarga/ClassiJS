@@ -11,9 +11,16 @@ export function createValidationSummary(root) {
   const statusText = root.querySelector("[data-validation-status]");
   const details = root.querySelector("[data-validation-details]");
   const statusBar = root.closest(".cj-status-bar");
+  const originalStatusMarginBottom = statusBar?.style.marginBottom ?? "";
   let form = null;
   let formAbort = null;
   let updateQueued = false;
+  const reserveDetailsSpace = (height = 0) => {
+    if (!statusBar) return;
+    statusBar.style.marginBottom = height
+      ? `${Math.ceil(height)}px`
+      : originalStatusMarginBottom;
+  };
   const fields = () =>
     form
       ? [...form.elements].filter(
@@ -22,21 +29,41 @@ export function createValidationSummary(root) {
       : [];
   const positionDetails = () => {
     if (!details || details.hidden) return;
-    const anchor = root.getBoundingClientRect();
+    const anchor = (statusBar ?? root).getBoundingClientRect();
     const bounds = details.getBoundingClientRect();
     const gap = 8;
     const viewportGap = 8;
-    const left = Math.min(
+    const availableRight = view.innerWidth - anchor.right - gap - viewportGap;
+    const availableLeft = anchor.left - gap - viewportGap;
+    let placement = "bottom";
+    let left = Math.min(
       Math.max(viewportGap, anchor.left),
       view.innerWidth - bounds.width - viewportGap,
     );
-    const above = anchor.top - bounds.height - gap;
-    const opensAbove = above >= viewportGap;
-    details.dataset.placement = opensAbove ? "top" : "bottom";
+    let top = anchor.bottom + gap;
+
+    if (availableRight >= bounds.width) {
+      placement = "right";
+      left = anchor.right + gap;
+      top = anchor.bottom - bounds.height;
+    } else if (availableLeft >= bounds.width) {
+      placement = "left";
+      left = anchor.left - bounds.width - gap;
+      top = anchor.bottom - bounds.height;
+    }
+
+    if (placement !== "bottom") {
+      reserveDetailsSpace();
+      top = Math.min(
+        Math.max(viewportGap, top),
+        view.innerHeight - bounds.height - viewportGap,
+      );
+    } else {
+      reserveDetailsSpace(bounds.height + gap);
+    }
+    details.dataset.placement = placement;
     details.style.left = `${Math.round(left)}px`;
-    details.style.top = `${Math.round(
-      opensAbove ? above : anchor.bottom + gap,
-    )}px`;
+    details.style.top = `${Math.round(top)}px`;
   };
   const setStatus = (valid) => {
     if (!statusVariant) {
@@ -52,6 +79,7 @@ export function createValidationSummary(root) {
     if (details) {
       details.hidden = valid;
       if (!valid) view.requestAnimationFrame(positionDetails);
+      else reserveDetailsSpace();
     }
     statusBar?.classList.remove(
       "cj-status-bar--ready",
@@ -69,6 +97,7 @@ export function createValidationSummary(root) {
       list.replaceChildren();
       root.hidden = true;
       if (details) details.hidden = true;
+      reserveDetailsSpace();
       return true;
     }
     const invalid = fields().filter((field) => !field.checkValidity());
@@ -180,6 +209,7 @@ export function createValidationSummary(root) {
     destroy() {
       abort.abort();
       formAbort?.abort();
+      reserveDetailsSpace();
       controllers.delete(root);
     },
   };

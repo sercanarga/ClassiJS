@@ -136,7 +136,12 @@ const numbers = [
 )}
 
 {page === "repeatable-fields" && (
-  <Panel title="Compose message" framed class="advanced-form-panel">
+  <Panel
+    title="Compose message"
+    framed
+    padded
+    class="advanced-form-panel repeatable-form-panel"
+  >
     <form class="cj-form" style="--cj-form-label-width: 80px">
       <RepeatableField
         label="Send to"

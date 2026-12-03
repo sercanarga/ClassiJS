@@ -8,7 +8,7 @@ const size = () =>
     ["medium", "Medium"],
     ["large", "Large"],
   ]);
-/** @returns {Record<string, {kind: 'boolean' | 'text' | 'select', value: string | boolean, choices?: string[][]}>} */
+/** @returns {Record<string, {kind: 'boolean' | 'text' | 'select' | 'textarea' | 'number', value: string | boolean, choices?: string[][]}>} */
 function configuredOptions(page, component) {
   if (component === "MultiSelect")
     return {
@@ -658,7 +658,11 @@ function configuredOptions(page, component) {
 export function liveOptions(page, component, rows) {
   const configured = configuredOptions(page, component);
   for (const [name, type, defaultValue] of rows) {
-    if (configured[name]) continue;
+    if (configured[name]) {
+      if (type === "number" && configured[name].kind === "text")
+        configured[name] = { ...configured[name], kind: "number" };
+      continue;
+    }
     let kind =
       type === "boolean" ? "boolean" : type === "number" ? "number" : "text";
     let value =

@@ -165,6 +165,22 @@ try {
           .map((row) => row.querySelector("th")?.textContent),
       );
     assert.deepEqual(missing, [], `${item.id}: options without editors`);
+    const invalidNumberControls = await page
+      .locator("[data-live-options] tbody tr")
+      .evaluateAll((rows) =>
+        rows
+          .filter(
+            (row) =>
+              row.querySelector(".cj-options__type code")?.textContent ===
+                "number" && !row.querySelector(".cj-number-field"),
+          )
+          .map((row) => row.querySelector("th")?.textContent),
+      );
+    assert.deepEqual(
+      invalidNumberControls,
+      [],
+      `${item.id}: numeric options without NumberField`,
+    );
   }
   await page.goto(`${baseURL}/docs/basic-trees/`, {
     waitUntil: "networkidle",
@@ -391,6 +407,15 @@ try {
     "#number-field-preview .number-options-target",
   );
   const numberInput = numberTarget.locator('input[type="number"]');
+  assert.equal(
+    await option("NumberField", "step").evaluate(
+      (input) =>
+        input
+          .closest(".cj-number-field")
+          ?.querySelector(".cj-number-field__spinner") != null,
+    ),
+    true,
+  );
   const numberPanelHeight = (
     await page
       .locator("#number-field-preview .number-fields-panel")

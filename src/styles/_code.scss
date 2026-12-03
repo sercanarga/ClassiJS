@@ -253,6 +253,10 @@
 .cj-options__value .cj-field__input {
   width: 100%;
 }
+.cj-options__value .cj-number-field .cj-trigger-field {
+  flex: 1;
+  width: 100%;
+}
 .cj-options__value [aria-invalid="true"] {
   border-color: #c24040;
   outline: 1px solid #c24040;
