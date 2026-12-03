@@ -18,33 +18,47 @@ interface Props {
   id: string;
   label?: string;
   examples: Example[];
+  tabbed?: boolean;
 }
 
-const { id, label = "Code examples", examples } = Astro.props;
+const { id, label = "Code examples", examples, tabbed = true } = Astro.props;
 if (!id) throw new TypeError("CodeExamples requires an id");
 if (!examples?.length)
   throw new TypeError("CodeExamples requires at least one example");
+if (!tabbed && examples.length !== 1)
+  throw new TypeError("Un-tabbed CodeExamples require exactly one example");
 const tabId = (example: Example) => `${id}-${example.id}`;
+const first = examples[0];
 ---
 
-<div class="code-examples">
-  <Tabs id={id} label={label}>
-    <Fragment slot="tabs">
+<div class="code-examples" id={!tabbed ? id : undefined}>
+  {tabbed ? (
+    <Tabs id={id} label={label}>
+      <Fragment slot="tabs">
+        {examples.map((example, index) => (
+          <Tab id={tabId(example)} selected={index === 0}>
+            {example.label}
+          </Tab>
+        ))}
+      </Fragment>
       {examples.map((example, index) => (
-        <Tab id={tabId(example)} selected={index === 0}>
-          {example.label}
-        </Tab>
+        <TabPanel for={tabId(example)} selected={index === 0}>
+          <CodeBlock
+            code={example.code}
+            lang={example.lang ?? "astro"}
+            title={example.title}
+            lineNumbers={example.lineNumbers}
+          />
+        </TabPanel>
       ))}
-    </Fragment>
-    {examples.map((example, index) => (
-      <TabPanel for={tabId(example)} selected={index === 0}>
-        <CodeBlock
-          code={example.code}
-          lang={example.lang ?? "astro"}
-          title={example.title}
-          lineNumbers={example.lineNumbers}
-        />
-      </TabPanel>
-    ))}
-  </Tabs>
+    </Tabs>
+  ) : (
+    <CodeBlock
+      code={first.code}
+      lang={first.lang ?? "astro"}
+      title={first.title}
+      lineNumbers={first.lineNumbers}
+      showLanguage={false}
+    />
+  )}
 </div>

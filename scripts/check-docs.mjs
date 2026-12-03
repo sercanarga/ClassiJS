@@ -13,12 +13,8 @@ assert.match(
     "",
   /import\s*\{[^}]*\bTabs\b[^}]*\}\s*from\s*['"]classijs['"]/,
 );
-assert.equal(
-  document
-    .querySelector("#getting-started-page-code [role=tab]")
-    ?.textContent.trim(),
-  "Astro",
-);
+assert.equal(document.querySelectorAll(".code-examples [role=tab]").length, 0);
+assert.equal(document.querySelectorAll(".cj-code-block__language").length, 0);
 assert.doesNotMatch(document.body.textContent, /createTabs|initTabs/);
 const overview = new JSDOM(
   await readFile("dist/docs/overview/index.html", "utf8"),
@@ -67,10 +63,8 @@ assert.equal(
   "https://github.com/sercanarga/ClassiJS",
 );
 assert.match(overview.body.textContent, /The Astro adapter is available first/);
-assert.equal(
-  overview.querySelector("#overview-start-code [role=tab]")?.textContent.trim(),
-  "Astro",
-);
+assert.equal(overview.querySelectorAll(".code-examples [role=tab]").length, 0);
+assert.equal(overview.querySelectorAll(".cj-code-block__language").length, 0);
 const installation = new JSDOM(
   await readFile("dist/docs/installation/index.html", "utf8"),
 ).window.document;
@@ -88,13 +82,14 @@ assert.equal(
 );
 assert.match(workList.body.textContent, /Next: Advanced forms/);
 assert.match(workList.body.textContent, /Basic data grid/);
-assert.deepEqual(
-  [...installation.querySelectorAll(".code-examples [role=tab]")].map((tab) =>
-    tab.textContent.trim(),
-  ),
-  ["npm", "Astro", "Astro"],
+assert.equal(
+  installation.querySelectorAll(".code-examples [role=tab]").length,
+  0,
 );
-assert.equal(document.querySelectorAll(".code-examples [role=tab]").length, 2);
+assert.equal(
+  installation.querySelectorAll(".cj-code-block__language").length,
+  0,
+);
 assert.doesNotMatch(
   [overview, installation, document]
     .map((page) => page.body.textContent)
@@ -119,6 +114,12 @@ const example = new JSDOM(
   await readFile("dist/docs/basic-tabs/index.html", "utf8"),
 ).window.document;
 assert.ok(example.querySelector('#demo-tabs [role="tablist"]'));
+assert.equal(
+  example
+    .querySelector(".example-code .code-examples [role=tab]")
+    ?.textContent.trim(),
+  "Astro",
+);
 for (const id of [
   "thumbnail-view",
   "basic-buttons",

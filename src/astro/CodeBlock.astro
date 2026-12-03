@@ -12,6 +12,7 @@ interface Props {
   editable?: boolean;
   copy?: boolean;
   label?: string;
+  showLanguage?: boolean;
 }
 const {
   code,
@@ -22,6 +23,7 @@ const {
   editable = false,
   copy = true,
   label = "Code editor",
+  showLanguage = true,
 } = Astro.props;
 ---
 
@@ -35,7 +37,7 @@ const {
   {title && (
     <div class="cj-code-block__header">
       <span>{title}</span>
-      <span class="cj-code-block__language">{lang}</span>
+      {showLanguage && <span class="cj-code-block__language">{lang}</span>}
       {copy && (
         <Button
           class="cj-code-block__copy"
