@@ -69,17 +69,6 @@ const vertical = position === "left" || position === "right";
 
 <script>
   import { initTabs } from "../index.js";
-
-  let cleanup = initTabs();
-  let active = true;
-  document.addEventListener("astro:before-swap", () => {
-    cleanup();
-    active = false;
-  });
-  document.addEventListener("astro:page-load", () => {
-    if (!active) {
-      cleanup = initTabs();
-      active = true;
-    }
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initTabs);
 </script>

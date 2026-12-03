@@ -62,5 +62,6 @@ const enhanced = overflow || reorderable;
 
 {enhanced && <script>
   import { initToolbars } from "../index.js";
-  initToolbars();
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initToolbars);
 </script>}

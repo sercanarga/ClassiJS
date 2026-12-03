@@ -74,6 +74,14 @@ assert.equal(
 const installation = new JSDOM(
   await readFile("dist/docs/installation/index.html", "utf8"),
 ).window.document;
+const workList = new JSDOM(
+  await readFile("dist/docs/work-list/index.html", "utf8"),
+).window.document;
+assert.equal(workList.querySelector("h1")?.textContent.trim(), "Work List");
+assert.equal(workList.querySelectorAll("[data-cj-tree-view]").length, 1);
+assert.equal(workList.querySelectorAll('[role="progressbar"]').length, 0);
+assert.match(workList.body.textContent, /Next: Advanced forms/);
+assert.match(workList.body.textContent, /Basic data grid/);
 assert.deepEqual(
   [...installation.querySelectorAll(".code-examples [role=tab]")].map((tab) =>
     tab.textContent.trim(),

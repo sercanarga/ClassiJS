@@ -111,12 +111,6 @@ const popupId = `${id}-popup`;
 
 <script>
   import { initColorFields } from "../index.js";
-  let cleanup: (() => void) | undefined = initColorFields();
-  document.addEventListener("astro:before-swap", () => {
-    cleanup?.();
-    cleanup = undefined;
-  });
-  document.addEventListener("astro:page-load", () => {
-    cleanup ??= initColorFields();
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initColorFields);
 </script>

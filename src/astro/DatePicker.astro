@@ -180,12 +180,6 @@ const weekdayLabels = Array.from({ length: 7 }, (_, day) => {
 </div>
 <script>
   import { initPickers } from "../index.js";
-  let cleanup: (() => void) | undefined = initPickers();
-  document.addEventListener("astro:before-swap", () => {
-    cleanup?.();
-    cleanup = undefined;
-  });
-  document.addEventListener("astro:page-load", () => {
-    cleanup ??= initPickers();
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initPickers);
 </script>

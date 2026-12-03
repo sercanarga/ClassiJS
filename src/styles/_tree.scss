@@ -97,23 +97,16 @@
 .cj-tree-view__expander::before {
   content: "";
   position: absolute;
-  inset: 4px 3px 5px 4px;
-  box-sizing: border-box;
-  border: 1px solid #aaa;
-  background: #fff;
+  inset: 6px 3px 3px 4px;
+  background: url("./tree-expand.svg") center / 9px 9px no-repeat;
 }
 .cj-tree-view__expander::after {
-  content: "+";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(#555, #555) center / 5px 1px no-repeat,
-    linear-gradient(#555, #555) center / 1px 5px no-repeat;
+  content: none;
 }
 .cj-tree-view__node[data-cj-expanded]
   > .cj-tree-view__row
-  > .cj-tree-view__expander::after {
-  background: linear-gradient(#555, #555) center / 5px 1px no-repeat;
+  > .cj-tree-view__expander::before {
+  background-image: url("./tree-collapse.svg");
 }
 .cj-tree-view__children {
   position: relative;

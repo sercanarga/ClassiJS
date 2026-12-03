@@ -10,6 +10,11 @@ export const guides = [
   item("overview", "Overview"),
   item("installation", "Installation"),
   item("getting-started", "Getting Started"),
+  item(
+    "work-list",
+    "Work List",
+    "See what is available, what comes next and what is deferred.",
+  ),
 ];
 export const groups = [
   {

@@ -42,12 +42,6 @@ const {
 </div>
 <script>
   import { initFileFields } from "../index.js";
-  let cleanup: (() => void) | undefined = initFileFields();
-  document.addEventListener("astro:before-swap", () => {
-    cleanup?.();
-    cleanup = undefined;
-  });
-  document.addEventListener("astro:page-load", () => {
-    cleanup ??= initFileFields();
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initFileFields);
 </script>

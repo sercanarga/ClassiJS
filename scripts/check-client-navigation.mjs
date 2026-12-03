@@ -1,0 +1,222 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { chromium } from "@playwright/test";
+
+const baseURL = process.env.VISUAL_BASE_URL || "http://127.0.0.1:5173";
+let server;
+const running = await fetch(baseURL)
+  .then((response) => response.ok)
+  .catch(() => false);
+if (!running && !process.env.VISUAL_BASE_URL)
+  server = spawn(
+    process.execPath,
+    [
+      "node_modules/astro/bin/astro.mjs",
+      "dev",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "5173",
+    ],
+    { stdio: "ignore" },
+  );
+
+let browser;
+try {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    try {
+      if ((await fetch(baseURL)).ok) break;
+    } catch {}
+    if (attempt === 99) throw new Error(`Gallery unavailable: ${baseURL}`);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  }
+
+  browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.VISUAL_CHROMIUM || undefined,
+    args: ["--disable-gpu"],
+  });
+  const page = await browser.newPage({
+    viewport: { width: 1280, height: 900 },
+  });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(`${baseURL}/docs/anchored-tooltips/`, {
+    waitUntil: "networkidle",
+  });
+  await page.evaluate(() => {
+    window.__classijsPageLoads = 0;
+    document.addEventListener("astro:page-load", () => {
+      window.__classijsPageLoads += 1;
+    });
+  });
+
+  const clientNavigate = async (route) => {
+    const previous = await page.evaluate(() => window.__classijsPageLoads);
+    await page
+      .locator(`.cj-tree a[href="/docs/${route}/"]`)
+      .evaluate((link) => link.click());
+    await page.waitForURL(`**/docs/${route}/`);
+    await page.waitForFunction(
+      (count) => window.__classijsPageLoads > count,
+      previous,
+    );
+    await page.locator(`#${route}-preview`).waitFor();
+  };
+  const waitForPlacement = async (selector) => {
+    await page.waitForFunction(
+      (target) => document.querySelector(target)?.dataset.placement,
+      selector,
+    );
+  };
+  const surfaceStyle = (surface) =>
+    surface.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return {
+        position: style.position,
+        padding: style.padding,
+        font: style.font,
+        background: style.backgroundColor,
+        border: style.border,
+      };
+    });
+
+  const anchoredSelector = "#anchored-tooltips-preview [data-tooltip-surface]";
+  await waitForPlacement(anchoredSelector);
+  const directTooltipStyle = await surfaceStyle(
+    page.locator(anchoredSelector).first(),
+  );
+
+  await clientNavigate("pointer-tooltips");
+  const pointerSelector = "#pointer-tooltips-preview [data-tooltip-surface]";
+  await waitForPlacement(pointerSelector);
+  const pointerSurface = page.locator(pointerSelector).first();
+  assert.deepEqual(
+    await surfaceStyle(pointerSurface),
+    directTooltipStyle,
+    "tooltip styles match a direct page load after client navigation",
+  );
+  assert.notEqual(
+    await pointerSurface.evaluate((element) => element.style.left),
+    "",
+  );
+  assert.notEqual(
+    await pointerSurface.evaluate((element) => element.style.top),
+    "",
+  );
+
+  await clientNavigate("rich-tooltips");
+  await waitForPlacement("#rich-tooltips-preview [data-tooltip-surface]");
+  await clientNavigate("closable-tooltips");
+  const closableSurface = page.locator(
+    "#closable-tooltips-preview [data-tooltip-surface]",
+  );
+  await waitForPlacement("#closable-tooltips-preview [data-tooltip-surface]");
+  await page.locator("#closable-tooltips-preview [data-tooltip-close]").click();
+  await closableSurface.waitFor({ state: "hidden" });
+
+  await clientNavigate("popovers");
+  const popover = page.locator("#popovers-preview [data-cj-popover]").first();
+  await popover.locator("[data-popover-trigger]").click();
+  assert.equal(await popover.getAttribute("data-open"), "");
+  assert.equal(
+    await popover
+      .locator("[data-popover-surface]")
+      .evaluate((element) => getComputedStyle(element).position),
+    "fixed",
+  );
+
+  await clientNavigate("windows");
+  await page
+    .locator("#windows-preview [data-cj-window-open=basic-demo-window]")
+    .click();
+  assert.equal(
+    await page.locator("#basic-demo-window").getAttribute("open"),
+    "",
+  );
+  await clientNavigate("message-boxes");
+  await page
+    .locator("#message-boxes-preview [data-cj-window-open=confirm-message]")
+    .click();
+  assert.equal(await page.locator("#confirm-message").getAttribute("open"), "");
+
+  const closeFirstToast = async () => {
+    const toasts = page.locator("#toasts-preview [data-cj-toast]");
+    assert.equal(await toasts.count(), 3);
+    await toasts.first().locator("[data-toast-close]").click();
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll("#toasts-preview [data-cj-toast]").length ===
+        2,
+    );
+  };
+  await clientNavigate("toasts");
+  await closeFirstToast();
+  await clientNavigate("progress-bar");
+  await clientNavigate("toasts");
+  await closeFirstToast();
+
+  const waitForToolbarOverflow = async () => {
+    await page.waitForFunction(
+      () =>
+        document.querySelector(
+          "#toolbar-overflow-preview [data-toolbar-overflow-target]",
+        )?.children.length > 0,
+    );
+  };
+  await clientNavigate("toolbar-overflow");
+  await waitForToolbarOverflow();
+  await clientNavigate("basic-buttons");
+  await clientNavigate("toolbar-overflow");
+  await waitForToolbarOverflow();
+
+  await clientNavigate("basic-tabs");
+  await page
+    .locator("#basic-tabs-preview")
+    .getByRole("tab", { name: "Tab 2" })
+    .click();
+  assert.equal(
+    await page
+      .locator("#basic-tabs-preview")
+      .getByRole("tab", { name: "Tab 2" })
+      .getAttribute("aria-selected"),
+    "true",
+  );
+  await clientNavigate("plain-tabs");
+  await page
+    .locator("#plain-tabs-preview")
+    .getByRole("tab", { name: "Tab 2" })
+    .click();
+  assert.equal(
+    await page
+      .locator("#plain-tabs-preview")
+      .getByRole("tab", { name: "Tab 2" })
+      .getAttribute("aria-selected"),
+    "true",
+  );
+
+  await clientNavigate("field-types");
+  const dateTrigger = page.locator(
+    "#field-types-preview .field-types-date-target [data-temporal-trigger]",
+  );
+  await dateTrigger.click();
+  assert.equal(
+    await page.locator("[data-date-picker].cj-date-field__popup").isVisible(),
+    true,
+  );
+  await clientNavigate("text-field");
+  await clientNavigate("field-types");
+  await dateTrigger.click();
+  assert.equal(
+    await page.locator("[data-date-picker].cj-date-field__popup").isVisible(),
+    true,
+  );
+
+  assert.deepEqual(errors, [], `browser errors: ${errors.join(", ")}`);
+  console.log(
+    "Client navigation lifecycle verified across component families.",
+  );
+} finally {
+  await browser?.close();
+  server?.kill();
+}

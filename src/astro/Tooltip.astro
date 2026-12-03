@@ -73,5 +73,6 @@ const surfaceWidth =
 
 <script>
   import { initTooltips } from "../index.js";
-  initTooltips();
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initTooltips);
 </script>

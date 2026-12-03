@@ -156,13 +156,24 @@
   font: bold 11px/18px var(--cj-font);
 }
 .cj-progress__bar {
+  position: relative;
+  z-index: 1;
   width: var(--cj-progress-value);
   height: 100%;
   background: var(--cj-progress-fill);
   transition: width 160ms ease;
 }
+.cj-progress::before {
+  content: attr(data-progress-text);
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  color: #15428b;
+  text-align: center;
+}
 .cj-progress__text {
   position: absolute;
+  z-index: 2;
   inset: 0;
   color: #fff;
   text-align: center;

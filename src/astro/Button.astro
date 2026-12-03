@@ -46,12 +46,6 @@ const inactiveLink =
 
 <script>
   import { initButtons } from "../index.js";
-  let cleanup: (() => void) | undefined = initButtons();
-  document.addEventListener("astro:before-swap", () => {
-    cleanup?.();
-    cleanup = undefined;
-  });
-  document.addEventListener("astro:page-load", () => {
-    cleanup ??= initButtons();
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initButtons);
 </script>

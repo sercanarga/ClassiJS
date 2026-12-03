@@ -37,5 +37,6 @@ const {
 
 <script>
   import { initToasts } from "../index.js";
-  initToasts();
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initToasts);
 </script>

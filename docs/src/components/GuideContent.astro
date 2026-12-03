@@ -1,6 +1,7 @@
 ---
 import CodeExamples from "@docs/components/CodeExamples.astro";
 import GuideLink from "@docs/components/GuideLink.astro";
+import WorkList from "@docs/components/WorkList.astro";
 import { sitePath } from "@docs/lib/site-path.js";
 import {
   firstPageExample,
@@ -169,9 +170,15 @@ const { page } = Astro.props;
       component.
     </p>
     <p>
+      <GuideLink href={sitePath("/docs/work-list/")}>
+        View the work list
+      </GuideLink>
+    </p>
+    <p>
       <GuideLink href={sitePath("/docs/basic-buttons/")}>
         Browse components
       </GuideLink>
     </p>
   </article>
 )}
+{page === "work-list" && <WorkList />}

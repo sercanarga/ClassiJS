@@ -1,0 +1,13 @@
+---
+import Tree from "@classijs/astro/Tree.astro";
+import { workListNodes } from "@docs/data/work-list.js";
+---
+
+<article class="documentation work-list" id="work-list">
+  <h1>Work List</h1>
+  <Tree
+    label="ClassiJS work list"
+    nodes={workListNodes}
+    class="work-list__tree"
+  />
+</article>

@@ -38,13 +38,6 @@ if (!label) throw new TypeError("Tree requires an accessible label");
 
 <script>
   import { initTrees } from "../index.js";
-
-  let cleanup: (() => void) | undefined = initTrees();
-  document.addEventListener("astro:before-swap", () => {
-    cleanup?.();
-    cleanup = undefined;
-  });
-  document.addEventListener("astro:page-load", () => {
-    cleanup ??= initTrees();
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initTrees);
 </script>

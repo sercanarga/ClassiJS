@@ -125,12 +125,6 @@ const columnCount = Math.max(1, Math.floor(Number(columns) || 8));
 
 <script>
   import { initColorPickers } from "../index.js";
-  let cleanup: (() => void) | undefined = initColorPickers();
-  document.addEventListener("astro:before-swap", () => {
-    cleanup?.();
-    cleanup = undefined;
-  });
-  document.addEventListener("astro:page-load", () => {
-    cleanup ??= initColorPickers();
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initColorPickers);
 </script>

@@ -37,7 +37,7 @@ body {
   color: #15428b;
   text-decoration: none;
 }
-.gallery-nav-toggle {
+.cj-button.gallery-nav-toggle {
   display: none;
 }
 .gallery-brand__wordmark {
@@ -178,6 +178,18 @@ body {
 }
 .documentation code {
   font-family: ui-monospace, monospace;
+}
+.work-list {
+  max-width: 920px;
+}
+.work-list__tree {
+  width: min(100%, 720px);
+  margin-top: 16px;
+  padding: 3px 0 5px;
+  border-block: 1px solid #d5e1ee;
+}
+.work-list__tree .cj-tree-view__row {
+  min-height: 20px;
 }
 .visually-hidden {
   position: absolute;
@@ -804,7 +816,7 @@ body {
     gap: 10px;
     padding: 0 10px;
   }
-  .gallery-nav-toggle {
+  .cj-button.gallery-nav-toggle {
     display: inline-flex;
     flex: none;
   }

@@ -21,12 +21,6 @@ const {
 </div>
 <script>
   import { initSelectFields } from "../index.js";
-  let cleanup: (() => void) | undefined = initSelectFields();
-  document.addEventListener("astro:before-swap", () => {
-    cleanup?.();
-    cleanup = undefined;
-  });
-  document.addEventListener("astro:page-load", () => {
-    cleanup ??= initSelectFields();
-  });
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initSelectFields);
 </script>

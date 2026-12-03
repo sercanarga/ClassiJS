@@ -401,11 +401,13 @@ export function createExtraOptions({
         else progress.setAttribute("aria-valuenow", String(nextValue));
       }
       progress.style.setProperty("--cj-progress-value", `${percent}%`);
-      progress.querySelector(".cj-progress__text").textContent =
+      const displayText =
         progress.dataset.customText ||
         (progress.classList.contains("cj-progress--indeterminate")
           ? ""
           : `${percent}%`);
+      progress.dataset.progressText = displayText;
+      progress.querySelector(".cj-progress__text").textContent = displayText;
       return true;
     }
     if (component === "Window" || component === "MessageBox") {

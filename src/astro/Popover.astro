@@ -58,5 +58,6 @@ const id = `cj-popover-${crypto.randomUUID()}`;
 
 <script>
   import { initPopovers } from "../index.js";
-  initPopovers();
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initPopovers);
 </script>

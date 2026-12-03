@@ -31,3 +31,5 @@ jobs:
         run: npm run test:astro
       - name: Test documentation routes
         run: npm run test:docs
+      - name: Test client navigation
+        run: npm run test:client-navigation

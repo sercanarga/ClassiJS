@@ -123,5 +123,6 @@ const inlineStyle = [
 
 <script>
   import { initWindows } from "../index.js";
-  initWindows();
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initWindows);
 </script>
