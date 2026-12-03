@@ -339,27 +339,6 @@ export const groups = [
     ],
   },
   {
-    id: "trees",
-    href: sitePath("/docs/trees/"),
-    label: "Trees",
-    description:
-      "Display hierarchical data with selectable and expandable tree nodes.",
-    kind: "tree",
-    icon: "trees",
-    items: [
-      item(
-        "basic-trees",
-        "Basic Trees",
-        "Compare connected lines, no-line nodes and arrow expanders.",
-      ),
-      item(
-        "json-tree",
-        "JSON Tree",
-        "Render nested JSON data with Astro components.",
-      ),
-    ],
-  },
-  {
     id: "advanced-forms",
     href: sitePath("/docs/advanced-forms/"),
     label: "Advanced Forms",
@@ -402,6 +381,27 @@ export const groups = [
         "form-examples",
         "Form Examples",
         "Compose complete forms from ClassiJS components.",
+      ),
+    ],
+  },
+  {
+    id: "trees",
+    href: sitePath("/docs/trees/"),
+    label: "Trees",
+    description:
+      "Display hierarchical data with selectable and expandable tree nodes.",
+    kind: "tree",
+    icon: "trees",
+    items: [
+      item(
+        "basic-trees",
+        "Basic Trees",
+        "Compare connected lines, no-line nodes and arrow expanders.",
+      ),
+      item(
+        "json-tree",
+        "JSON Tree",
+        "Render nested JSON data with Astro components.",
       ),
     ],
   },

@@ -76,6 +76,16 @@ assert.equal(
   "Astro",
 );
 assert.equal(overview.querySelectorAll(".cj-code-block__language").length, 0);
+const componentGroupOrder = [
+  ...overview.querySelectorAll(
+    '[data-cj-tree-id="components"] > [data-cj-tree-group]',
+  ),
+].map((group) => group.getAttribute("data-cj-tree-id"));
+const formFieldsIndex = componentGroupOrder.indexOf("form-fields");
+assert.deepEqual(
+  componentGroupOrder.slice(formFieldsIndex, formFieldsIndex + 3),
+  ["form-fields", "advanced-forms", "trees"],
+);
 const installation = new JSDOM(
   await readFile("dist/docs/installation/index.html", "utf8"),
 ).window.document;
