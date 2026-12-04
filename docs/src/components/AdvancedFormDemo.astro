@@ -3,6 +3,7 @@ import {
   Button,
   Checkbox,
   Fieldset,
+  Form,
   MultiSelect,
   MultiSelectOption,
   Panel,
@@ -91,7 +92,12 @@ const numbers = [
     framed
     class="validation-form-panel advanced-form-options-target"
   >
-    <form id="advanced-validation-form" class="validation-form" novalidate>
+    <form
+      id="advanced-validation-form"
+      class="validation-form"
+      data-cj-invalid-style="none"
+      novalidate
+    >
       <div
         class="cj-form validation-form__body"
         style="--cj-form-label-width: 110px"
@@ -190,7 +196,7 @@ const numbers = [
     padded
     class="advanced-form-panel form-example-panel"
   >
-    <form class="cj-form" style="--cj-form-label-width: 115px">
+    <Form labelWidth={115} errorTarget="side">
       <Fieldset legend="User information">
         <TextField label="User ID" name="user" required />
         <TextField label="Password" name="password" type="password" required />
@@ -204,7 +210,7 @@ const numbers = [
         <Button type="submit">Register</Button>
         <Button type="reset">Reset</Button>
       </div>
-    </form>
+    </Form>
   </Panel>
 )}
 

@@ -431,31 +431,29 @@ import 'classijs/styles.css';
 <UploadField label="Photo" name="photo" accept="image/*" />`;
   if (page === "form-validation")
     return `---
-import { Button, Panel, StatusBar, TextField, ValidationSummary } from 'classijs';
+import { Button, Form, Panel, StatusBar, TextField, ValidationSummary } from 'classijs';
 import 'classijs/styles.css';
 ---
 <Panel title="Account Registration" framed>
-  <form id="account-form" novalidate>
-    <div class="cj-form">
-      <TextField label="Email" name="email" type="email" required />
-    </div>
+  <Form id="account-form" labelWidth={110} invalidStyle="none" novalidate>
+    <TextField label="Email" name="email" type="email" required />
     <StatusBar status="error">
       <ValidationSummary slot="status" for="account-form" variant="status" />
       <Button slot="actions" type="submit">Save</Button>
     </StatusBar>
-  </form>
+  </Form>
 </Panel>`;
   return `---
-import { Button, Fieldset, TextField } from 'classijs';
+import { Button, Fieldset, Form, TextField } from 'classijs';
 import 'classijs/styles.css';
 ---
-<form class="cj-form">
+<Form labelWidth={115} errorTarget="side">
   <Fieldset legend="Account">
     <TextField label="Email" name="email" type="email" required />
     <TextField label="Password" name="password" type="password" required />
   </Fieldset>
   <Button type="submit">Create account</Button>
-</form>`;
+</Form>`;
 }
 export const astroExample = `---
 import { Button, Tabs, Tab, TabPanel } from 'classijs';

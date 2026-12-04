@@ -3,10 +3,14 @@ import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"form"> {
   labelWidth?: number | string;
+  errorTarget?: "none" | "side";
+  invalidStyle?: "field" | "none";
 }
 
 const {
   labelWidth,
+  errorTarget = "none",
+  invalidStyle = "field",
   class: className = "",
   style = "",
   ...attributes
@@ -25,6 +29,8 @@ const formStyle = [
   {...attributes}
   class:list={["cj-form", className]}
   style={formStyle || undefined}
+  data-cj-error-target={errorTarget === "side" ? "side" : undefined}
+  data-cj-invalid-style={invalidStyle === "none" ? "none" : undefined}
 >
   <slot />
 </form>

@@ -558,6 +558,50 @@ try {
     fieldsetRightInset: 15,
     labelAlignment: "right",
   });
+  const requiredField = page
+    .locator("#form-examples-preview .form-example-panel .cj-field")
+    .first();
+  const requiredInput = requiredField.locator(".cj-field__input");
+  assert.deepEqual(
+    await requiredField.evaluate((field) => {
+      const input = field.querySelector(".cj-field__input");
+      const label = field.querySelector(".cj-field__label");
+      const inputStyle = getComputedStyle(input);
+      const iconStyle = getComputedStyle(field, "::after");
+      return {
+        invalid: input.matches(":invalid"),
+        invalidLine: inputStyle.backgroundImage.includes("width='4'"),
+        icon: iconStyle.backgroundImage.includes("width='16'"),
+        iconWidth: iconStyle.width,
+        labelColor: getComputedStyle(label).color,
+      };
+    }),
+    {
+      invalid: true,
+      invalidLine: true,
+      icon: true,
+      iconWidth: "16px",
+      labelColor: "rgb(0, 0, 0)",
+    },
+  );
+  await requiredInput.focus();
+  assert.deepEqual(
+    await requiredInput.evaluate((input) => {
+      const style = getComputedStyle(input);
+      return {
+        borderColor: style.borderColor,
+        invalidLine: style.backgroundImage.includes("width='4'"),
+      };
+    }),
+    { borderColor: "rgb(126, 173, 217)", invalidLine: true },
+  );
+  await requiredInput.fill("sercan");
+  assert.equal(
+    await requiredInput.evaluate((input) =>
+      getComputedStyle(input).backgroundImage.includes("width='4'"),
+    ),
+    false,
+  );
 
   await clientNavigate("repeatable-fields");
   assert.deepEqual(
@@ -607,6 +651,14 @@ try {
       .locator("input")
       .evaluateAll((inputs) => inputs.map((input) => input.type)),
     ["text", "email", "password", "password", "checkbox"],
+  );
+  assert.equal(
+    await validationPreview
+      .locator('[name="username"]')
+      .evaluate((input) =>
+        getComputedStyle(input).backgroundImage.includes("width='4'"),
+      ),
+    false,
   );
   assert.deepEqual(
     await validationPreview.evaluate((preview) => {

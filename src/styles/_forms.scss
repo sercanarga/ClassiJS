@@ -157,6 +157,56 @@ input.cj-field__input {
   border-color: var(--cj-field-focus-border-color, #7eadd9);
   outline: none;
 }
+.cj-field__input:is(:invalid, [aria-invalid="true"]):not(:disabled),
+.cj-select--enhanced > select:invalid:not(:disabled) + .cj-select__trigger,
+.cj-combo-box__control:has(
+  .cj-combo-box__input[aria-invalid="true"]:not(:disabled)
+),
+.cj-tag-field__control:has(
+  .cj-tag-field__input[aria-invalid="true"]:not(:disabled)
+),
+.cj-file-field__control:has(.cj-file-field__input:invalid:not(:disabled))
+  .cj-file-field__name {
+  background-color: #fff;
+  background-image: url("./invalid-line.svg");
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+[data-cj-invalid-style="none"]
+  .cj-field__input:is(:invalid, [aria-invalid="true"]):not(:disabled),
+[data-cj-invalid-style="none"]
+  .cj-select--enhanced
+  > select:invalid:not(:disabled)
+  + .cj-select__trigger,
+[data-cj-invalid-style="none"]
+  .cj-combo-box__control:has(
+    .cj-combo-box__input[aria-invalid="true"]:not(:disabled)
+  ),
+[data-cj-invalid-style="none"]
+  .cj-tag-field__control:has(
+    .cj-tag-field__input[aria-invalid="true"]:not(:disabled)
+  ),
+[data-cj-invalid-style="none"]
+  .cj-file-field__control:has(.cj-file-field__input:invalid:not(:disabled))
+  .cj-file-field__name {
+  background: var(
+    --cj-field-background,
+    #fff url("./text-field-bg.svg") repeat-x
+  );
+}
+[data-cj-error-target="side"]
+  .cj-field:has(
+    .cj-field__input:is(:invalid, [aria-invalid="true"]):not(:disabled)
+  )::after,
+[data-cj-error-target="side"]
+  .cj-field:has(.cj-file-field__input:invalid:not(:disabled))::after {
+  content: "";
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0 1px;
+  background: url("./invalid-icon.svg") no-repeat;
+}
 .cj-field__input::placeholder {
   color: #757575;
   opacity: 1;

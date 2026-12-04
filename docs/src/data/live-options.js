@@ -392,7 +392,18 @@ function configuredOptions(page, component) {
       label: text("Pin"),
       disabled: toggle(),
     };
-  if (component === "Form") return { labelWidth: text("97") };
+  if (component === "Form")
+    return {
+      labelWidth: text("97"),
+      errorTarget: select("none", [
+        ["none", "None"],
+        ["side", "Side"],
+      ]),
+      invalidStyle: select("field", [
+        ["field", "Field"],
+        ["none", "None"],
+      ]),
+    };
   if (component === "FieldContainer")
     return {
       label: text("Size:"),
