@@ -50,4 +50,16 @@ const regionStyle = [style, `--cj-border-region-padding:${padding}`]
   <div class="cj-panel__body cj-border-layout__body">
     <slot />
   </div>
+  {collapsible && (position === "west" || position === "east") && (
+    <button
+      class:list={[
+        "cj-border-layout__collapse",
+        `cj-border-layout__collapse--${position}`,
+      ]}
+      type="button"
+      aria-label={`Collapse ${title}`}
+      aria-expanded={!collapsed ? "true" : "false"}
+      data-cj-border-collapse
+    ></button>
+  )}
 </Root>

@@ -1,6 +1,7 @@
 export { createTabs, initTabs } from "./tabs.js";
 export { createAccordion, initAccordions } from "./accordion.js";
 export { createCardLayout, initCardLayouts } from "./card-layout.js";
+export { createBorderLayout, initBorderLayouts } from "./border-layout.js";
 export {
   createResizeSplitter,
   initResizeSplitters,

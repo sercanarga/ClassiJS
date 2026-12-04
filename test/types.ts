@@ -5,6 +5,7 @@ import {
   createTabs,
   createAccordion,
   createCardLayout,
+  createBorderLayout,
   createResizeSplitter,
   createNumberField,
   createFileField,
@@ -30,6 +31,7 @@ import {
   initTabs,
   initAccordions,
   initCardLayouts,
+  initBorderLayouts,
   initResizeSplitters,
   initColorPickers,
   initColorSelectors,
@@ -71,6 +73,8 @@ createAccordion(root)?.setExpanded("overview");
 initAccordions(root)();
 createCardLayout(root).setActive("welcome");
 initCardLayouts(root)();
+createBorderLayout(root).setCollapsed("west", true);
+initBorderLayouts(root)();
 createResizeSplitter(root).resizeBy(10);
 initResizeSplitters(root)();
 createTreeSearch(root).destroy();

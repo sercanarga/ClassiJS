@@ -81,6 +81,26 @@ const componentGroupOrder = [
     '[data-cj-tree-id="components"] > [data-cj-tree-group]',
   ),
 ].map((group) => group.getAttribute("data-cj-tree-id"));
+assert.equal(
+  overview
+    .querySelector('[data-cj-tree-id="getting-started"]')
+    ?.hasAttribute("data-cj-open"),
+  true,
+);
+assert.equal(
+  overview
+    .querySelector('[data-cj-tree-id="components"]')
+    ?.hasAttribute("data-cj-open"),
+  true,
+);
+assert.equal(
+  [
+    ...overview.querySelectorAll(
+      '[data-cj-tree-id="components"] > [data-cj-tree-group]',
+    ),
+  ].every((group) => !group.hasAttribute("data-cj-open")),
+  true,
+);
 const formFieldsIndex = componentGroupOrder.indexOf("form-fields");
 assert.deepEqual(
   componentGroupOrder.slice(formFieldsIndex, formFieldsIndex + 3),

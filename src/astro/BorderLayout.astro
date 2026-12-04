@@ -44,6 +44,13 @@ const layoutStyle = [
   style={layoutStyle}
   role="group"
   aria-label={label}
+  data-cj-border-layout
 >
   <slot />
 </div>
+
+<script>
+  import { initBorderLayouts } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initBorderLayouts);
+</script>

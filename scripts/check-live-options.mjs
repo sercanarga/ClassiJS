@@ -62,6 +62,20 @@ try {
     "gallery header does not duplicate the panel border",
   );
   const tree = page.locator(".cj-tree");
+  const gettingStartedGroup = tree.locator(
+    '[data-cj-tree-id="getting-started"]',
+  );
+  const componentsGroup = tree.locator('[data-cj-tree-id="components"]');
+  assert.equal(await gettingStartedGroup.getAttribute("data-cj-open"), "");
+  assert.equal(await componentsGroup.getAttribute("data-cj-open"), "");
+  assert.equal(
+    await componentsGroup
+      .locator(":scope > [data-cj-tree-group]")
+      .evaluateAll((groups) =>
+        groups.every((group) => !group.hasAttribute("data-cj-open")),
+      ),
+    true,
+  );
   assert.equal(
     await tree.evaluate((element) => getComputedStyle(element).userSelect),
     "none",
@@ -694,9 +708,11 @@ try {
     .locator("[data-cj-tree-row]")
     .filter({ hasText: "Form Fields" })
     .first();
+  assert.equal(await formFieldsRow.getAttribute("data-cj-selected"), "");
   const formFieldsGroup = formFieldsRow.locator("..");
   const formFieldsExpander = formFieldsRow.locator("[data-cj-tree-expander]");
-  assert.equal(await formFieldsRow.getAttribute("data-cj-selected"), "");
+  assert.equal(await formFieldsGroup.getAttribute("data-cj-open"), null);
+  await formFieldsExpander.click();
   assert.equal(await formFieldsGroup.getAttribute("data-cj-open"), "");
   await formFieldsExpander.click();
   assert.equal(await formFieldsGroup.getAttribute("data-cj-open"), null);
@@ -2064,6 +2080,21 @@ try {
   );
 
   await open("border-layout");
+  const westRegion = page.locator(
+    '#border-layout-preview [data-cj-border-region="west"]',
+  );
+  const eastRegion = page.locator(
+    '#border-layout-preview [data-cj-border-region="east"]',
+  );
+  const borderOptions = page.locator("details.cj-disclosure").first();
+  await borderOptions.locator(":scope > summary").click();
+  await westRegion.locator("[data-cj-border-collapse]").click();
+  assert.equal(await westRegion.getAttribute("open"), null);
+  await westRegion.locator(":scope > summary").click();
+  await eastRegion.locator("[data-cj-border-collapse]").click();
+  assert.equal(await eastRegion.getAttribute("open"), null);
+  await eastRegion.locator(":scope > summary").click();
+  await borderOptions.locator(":scope > summary").click();
   await option("BorderLayout", "westSize").fill("170");
   assert.match(
     await page

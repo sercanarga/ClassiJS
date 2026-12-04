@@ -1,8 +1,42 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { JSDOM } from "jsdom";
+import { createBorderLayout } from "../src/border-layout.js";
 import { createCardLayout } from "../src/card-layout.js";
 import { createResizeSplitter } from "../src/resize-splitter.js";
+
+test("border layout collapse buttons close their matching regions", () => {
+  const dom = new JSDOM(`
+    <div data-cj-border-layout>
+      <details data-cj-border-region="west" open>
+        <summary><span class="cj-panel__title">West</span></summary>
+        <button data-cj-border-collapse aria-expanded="true"></button>
+      </details>
+      <section data-cj-border-region="center"></section>
+      <details data-cj-border-region="east" open>
+        <summary><span class="cj-panel__title">East</span></summary>
+        <button data-cj-border-collapse aria-expanded="true"></button>
+      </details>
+    </div>
+  `);
+  const root = dom.window.document.querySelector("[data-cj-border-layout]");
+  const changes = [];
+  root.addEventListener("cj-border-region-toggle", (event) =>
+    changes.push(event.detail),
+  );
+  const controller = createBorderLayout(root);
+  const west = root.querySelector('[data-cj-border-region="west"]');
+  const east = root.querySelector('[data-cj-border-region="east"]');
+  west.querySelector("[data-cj-border-collapse]").click();
+  assert.equal(west.open, false);
+  assert.equal(controller.setCollapsed("east", true), true);
+  assert.equal(east.open, false);
+  assert.deepEqual(changes, [
+    { position: "west", collapsed: true },
+    { position: "east", collapsed: true },
+  ]);
+  controller.destroy();
+});
 
 test("card layout selects cards and keeps controls synchronized", () => {
   const dom = new JSDOM(`

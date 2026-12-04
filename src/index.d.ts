@@ -33,6 +33,19 @@ export declare function createCardLayout(
 ): CardLayoutController;
 export declare function initCardLayouts(root?: ParentNode): () => void;
 
+export interface BorderLayoutController {
+  setCollapsed(
+    position: "north" | "south" | "east" | "west" | "center",
+    collapsed: boolean,
+    notify?: boolean,
+  ): boolean;
+  destroy(): void;
+}
+export declare function createBorderLayout(
+  root: HTMLElement,
+): BorderLayoutController;
+export declare function initBorderLayouts(root?: ParentNode): () => void;
+
 export interface ResizeSplitterController {
   resizeBy(delta: number, notify?: boolean): boolean;
   setCollapsed(collapsed: boolean): boolean;

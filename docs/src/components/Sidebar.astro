@@ -15,7 +15,7 @@ const { current, ...attributes } = Astro.props;
   >
     <Search label="Search documentation" />
     <div class="cj-tree" data-cj-tree-content>
-      <TreeGroup id="getting-started" label="Getting Started">
+      <TreeGroup id="getting-started" label="Getting Started" open>
         <nav>
           {guides.map((item) => (
             <TreeLink {...item} active={item.id === current} />
@@ -28,6 +28,7 @@ const { current, ...attributes } = Astro.props;
         icon="components"
         href={componentIndex.href}
         active={componentIndex.id === current}
+        open
       >
         {groups.map((group) => (
           <TreeGroup
@@ -36,6 +37,7 @@ const { current, ...attributes } = Astro.props;
             icon={group.icon}
             href={group.href}
             active={group.id === current}
+            open={false}
           >
             <nav>
               {group.items.map((item) => (
