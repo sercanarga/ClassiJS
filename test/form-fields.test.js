@@ -28,6 +28,22 @@ test("number field steps, emits native events and cleans up", () => {
   assert.equal(input.value, "1.5");
 });
 
+test("number field spinner cannot change a readonly value", () => {
+  const dom = new JSDOM(`
+    <div class="cj-number-field">
+      <input type="number" value="4" readonly>
+      <button data-number-step="up"></button>
+      <button data-number-step="down"></button>
+    </div>
+  `);
+  const root = dom.window.document.querySelector(".cj-number-field");
+  const input = root.querySelector("input");
+  const controller = createNumberField(root);
+  root.querySelector('[data-number-step="up"]').click();
+  assert.equal(input.value, "4");
+  controller.destroy();
+});
+
 test("file field mirrors the selected file name", () => {
   const dom = new JSDOM(`
     <div class="cj-file-field">
@@ -78,5 +94,25 @@ test("temporal field tracks whether it has a value", () => {
   input.value = "2026-12-02";
   input.dispatchEvent(new dom.window.Event("input"));
   assert.equal(root.classList.contains("cj-temporal-field--valued"), true);
+  controller.destroy();
+});
+
+test("readonly temporal fields keep their picker closed", () => {
+  const dom = new JSDOM(`
+    <div class="cj-temporal-field" data-temporal-field data-temporal-kind="date">
+      <span class="cj-trigger-field">
+        <input type="text" readonly data-temporal-input>
+        <button data-temporal-trigger aria-expanded="false"></button>
+      </span>
+      <div data-temporal-popup hidden></div>
+    </div>
+  `);
+  const root = dom.window.document.querySelector(".cj-temporal-field");
+  const trigger = root.querySelector("[data-temporal-trigger]");
+  const popup = root.querySelector("[data-temporal-popup]");
+  const controller = createTemporalField(root);
+  assert.equal(trigger.disabled, true);
+  trigger.click();
+  assert.equal(popup.hidden, true);
   controller.destroy();
 });

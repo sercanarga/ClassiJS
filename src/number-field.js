@@ -3,7 +3,7 @@ export function createNumberField(root) {
   if (!input || root.dataset.numberFieldReady === "true") return;
   const onClick = (event) => {
     const button = event.target.closest("[data-number-step]");
-    if (!button || input.disabled) return;
+    if (!button || input.disabled || input.readOnly) return;
     if (button.dataset.numberStep === "up") input.stepUp();
     else input.stepDown();
     const EventConstructor = input.ownerDocument.defaultView.Event;

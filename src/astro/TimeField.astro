@@ -24,6 +24,7 @@ const {
   disabled = false,
   ...attributes
 } = Astro.props;
+const readOnly = Boolean(attributes.readonly);
 const popupId = `${id}-popup`;
 const minimum = parseTime(min, 0);
 const maximum = parseTime(max, 24 * 60 - 1);
@@ -61,7 +62,7 @@ const times = Array.from(
       min={min}
       max={max}
       step={step}
-      disabled={disabled}
+      disabled={disabled || readOnly}
       data-temporal-input
       {...attributes}
     />

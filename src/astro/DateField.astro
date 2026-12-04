@@ -17,6 +17,7 @@ const {
   today: todayValue = iso(new Date()),
   ...attributes
 } = Astro.props;
+const readOnly = Boolean(attributes.readonly);
 const popupId = `${id}-popup`;
 ---
 
@@ -62,7 +63,7 @@ const popupId = `${id}-popup`;
       aria-expanded="false"
       aria-controls={popupId}
       data-temporal-trigger
-      disabled={disabled}
+      disabled={disabled || readOnly}
     ></button>
   </span>
   <DatePicker
@@ -75,7 +76,7 @@ const popupId = `${id}-popup`;
     min={min}
     max={max}
     showToday={showToday}
-    disabled={disabled}
+    disabled={disabled || readOnly}
     locale={locale}
     label={label ? `${label} calendar` : "Choose a date"}
   />

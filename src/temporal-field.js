@@ -37,8 +37,8 @@ export function createTemporalField(root) {
   const options = () => [...popup.querySelectorAll("[data-time]")];
   const updateField = () => {
     root.classList.toggle("cj-temporal-field--valued", Boolean(input.value));
-    trigger.disabled = input.disabled;
-    if (input.disabled) close();
+    trigger.disabled = input.disabled || input.readOnly;
+    if (input.disabled || input.readOnly) close();
   };
   const renderTimeOptions = () => {
     if (!isTime) return;
@@ -92,7 +92,7 @@ export function createTemporalField(root) {
           today: root.dataset.today,
           min: input.min,
           max: input.max,
-          disabled: input.disabled,
+          disabled: input.disabled || input.readOnly,
           locale: root.dataset.locale,
           showToday: root.dataset.showToday !== "false",
         },
@@ -158,7 +158,7 @@ export function createTemporalField(root) {
     popup.style.top = `${top + (isTime ? 0 : view.scrollY)}px`;
   }
   function open() {
-    if (input.disabled) return;
+    if (input.disabled || input.readOnly) return;
     document.querySelectorAll(".cj-temporal-field--open").forEach((field) => {
       if (field !== root)
         field.dispatchEvent(new view.CustomEvent("cj-temporal-close"));

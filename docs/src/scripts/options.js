@@ -676,7 +676,7 @@ export function initOptions(createTabs, createExtraOptions) {
         root.querySelector(".cj-display-field__value").textContent =
           field.value;
       } else if (input) {
-        if (["disabled", "required", "multiple"].includes(option))
+        if (["disabled", "required", "multiple", "readonly"].includes(option))
           input[option] = checked;
         if (
           ["name", "value", "min", "max", "step", "accept", "type"].includes(
@@ -700,6 +700,16 @@ export function initOptions(createTabs, createExtraOptions) {
           root
             .querySelector(".cj-file-field__button")
             ?.setAttribute("aria-disabled", String(checked));
+        }
+        if (option === "readonly") {
+          root.querySelectorAll("button").forEach((button) => {
+            button.disabled = checked;
+          });
+          input.dispatchEvent(
+            new preview.ownerDocument.defaultView.Event("change", {
+              bubbles: true,
+            }),
+          );
         }
       }
     } else if (["checkbox", "radio"].includes(form.dataset.page)) {
