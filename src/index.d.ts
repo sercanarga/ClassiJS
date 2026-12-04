@@ -18,6 +18,31 @@ export declare function createAccordion(
 ): AccordionController | undefined;
 export declare function initAccordions(root?: ParentNode): () => void;
 
+export interface CardLayoutController {
+  setActive(
+    target: string | number | HTMLElement,
+    options?: { notify?: boolean },
+  ): boolean;
+  next(): boolean;
+  previous(): boolean;
+  readonly activeCard: HTMLElement | null;
+  destroy(): void;
+}
+export declare function createCardLayout(
+  root: HTMLElement,
+): CardLayoutController;
+export declare function initCardLayouts(root?: ParentNode): () => void;
+
+export interface ResizeSplitterController {
+  resizeBy(delta: number, notify?: boolean): boolean;
+  setCollapsed(collapsed: boolean): boolean;
+  destroy(): void;
+}
+export declare function createResizeSplitter(
+  splitter: HTMLElement,
+): ResizeSplitterController;
+export declare function initResizeSplitters(root?: ParentNode): () => void;
+
 export interface ButtonController {
   setPressed(pressed: boolean, options?: { notify?: boolean }): boolean;
   destroy(): void;

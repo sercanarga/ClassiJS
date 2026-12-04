@@ -222,9 +222,64 @@ export const groups = [
     icon: "layouts",
     items: [
       item(
+        "absolute-layout",
+        "Absolute Layout",
+        "Position panels at explicit coordinates with a responsive fallback.",
+      ),
+      item(
         "accordion-layout",
-        "Accordion",
+        "Accordion Layout",
         "Switch between vertically stacked content sections.",
+      ),
+      item(
+        "border-layout",
+        "Border Layout",
+        "Compose collapsible application regions around a center.",
+      ),
+      item(
+        "card-layout",
+        "Card Layout",
+        "Display one card at a time with built-in navigation.",
+      ),
+      item(
+        "card-tabs-layout",
+        "Card (Tabs)",
+        "Control card content through the shared tabs component.",
+      ),
+      item(
+        "center-layout",
+        "Center Layout",
+        "Center content on either axis within the available space.",
+      ),
+      item(
+        "column-layout",
+        "Column Layout",
+        "Build columns that adapt to the available width.",
+      ),
+      item(
+        "fit-layout",
+        "Fit Layout",
+        "Stretch one child to fill the available content box.",
+      ),
+      item(
+        "hbox-layout",
+        "HBox Layout",
+        "Arrange content horizontally with alignment and spacing.",
+      ),
+      item(
+        "table-layout",
+        "Table Layout",
+        "Arrange cells across explicit rows and columns.",
+      ),
+      item(
+        "vbox-layout",
+        "VBox Layout",
+        "Arrange content vertically with alignment and spacing.",
+      ),
+      item(
+        "resizable-layout",
+        "Resizable Regions",
+        "Resize and collapse adjacent application regions.",
       ),
     ],
   },

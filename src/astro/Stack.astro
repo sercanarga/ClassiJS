@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  align?: "stretch" | "start" | "center" | "end";
+  justify?: "stretch" | "start" | "center" | "end";
+}
+
+const {
+  label,
+  align = "stretch",
+  justify = "stretch",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  {...attributes}
+  class:list={[
+    "cj-stack",
+    `cj-stack--align-${align}`,
+    `cj-stack--justify-${justify}`,
+    className,
+  ]}
+  role={label ? "group" : undefined}
+  aria-label={label}
+>
+  <slot />
+</div>

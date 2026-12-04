@@ -1,0 +1,8 @@
+---
+import BoxLayout from "./BoxLayout.astro";
+const props = Astro.props;
+---
+
+<BoxLayout {...props} direction="vertical">
+  <slot />
+</BoxLayout>

@@ -1,5 +1,10 @@
 export { createTabs, initTabs } from "./tabs.js";
 export { createAccordion, initAccordions } from "./accordion.js";
+export { createCardLayout, initCardLayouts } from "./card-layout.js";
+export {
+  createResizeSplitter,
+  initResizeSplitters,
+} from "./resize-splitter.js";
 export { createButton, createSegmentedButton, initButtons } from "./button.js";
 export { createTree, createTreeSearch, initTrees } from "./tree.js";
 export { createSplitter } from "./splitter.js";

@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  padding?: number | string;
+}
+
+const {
+  label,
+  padding = 0,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const paddingValue = typeof padding === "number" ? `${padding}px` : padding;
+const layoutStyle = [style, `--cj-layout-padding:${paddingValue}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={["cj-fit-layout", className]}
+  style={layoutStyle}
+  role={label ? "group" : undefined}
+  aria-label={label}
+>
+  <slot />
+</div>

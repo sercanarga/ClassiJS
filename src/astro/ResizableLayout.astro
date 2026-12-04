@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label: string;
+  direction?: "horizontal" | "vertical";
+}
+
+const {
+  label,
+  direction = "horizontal",
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  {...attributes}
+  class:list={[
+    "cj-resizable-layout",
+    `cj-resizable-layout--${direction}`,
+    className,
+  ]}
+  role="group"
+  aria-label={label}
+>
+  <slot />
+</div>

@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"section">, "title"> {
+  position: "north" | "south" | "east" | "west" | "center";
+  title: string;
+  collapsible?: boolean;
+  collapsed?: boolean;
+  bodyPadding?: number | string;
+}
+
+const {
+  position,
+  title,
+  collapsible = false,
+  collapsed = false,
+  bodyPadding = 10,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const Root = collapsible ? "details" : "section";
+const Header = collapsible ? "summary" : "header";
+const padding =
+  typeof bodyPadding === "number" ? `${bodyPadding}px` : bodyPadding;
+const regionStyle = [style, `--cj-border-region-padding:${padding}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<Root
+  {...attributes}
+  class:list={[
+    "cj-border-layout__region",
+    "cj-panel",
+    `cj-border-layout__region--${position}`,
+    collapsible && "cj-panel--collapsible",
+    className,
+  ]}
+  style={regionStyle}
+  open={collapsible && !collapsed ? true : undefined}
+  data-cj-border-region={position}
+>
+  <Header class="cj-panel__header">
+    <h2 class="cj-panel__heading">
+      <span class="cj-panel__title">{title}</span>
+      {collapsible && <span class="cj-panel__toggle" aria-hidden="true"></span>}
+    </h2>
+  </Header>
+  <div class="cj-panel__body cj-border-layout__body">
+    <slot />
+  </div>
+</Root>

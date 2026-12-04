@@ -1,6 +1,29 @@
 ---
 import Accordion from "@classijs/astro/Accordion.astro";
 import AccordionItem from "@classijs/astro/AccordionItem.astro";
+import AbsoluteItem from "@classijs/astro/AbsoluteItem.astro";
+import AbsoluteLayout from "@classijs/astro/AbsoluteLayout.astro";
+import BorderLayout from "@classijs/astro/BorderLayout.astro";
+import BorderRegion from "@classijs/astro/BorderRegion.astro";
+import Button from "@classijs/astro/Button.astro";
+import Card from "@classijs/astro/Card.astro";
+import CardLayout from "@classijs/astro/CardLayout.astro";
+import CenterLayout from "@classijs/astro/CenterLayout.astro";
+import Column from "@classijs/astro/Column.astro";
+import ColumnLayout from "@classijs/astro/ColumnLayout.astro";
+import FitLayout from "@classijs/astro/FitLayout.astro";
+import HBox from "@classijs/astro/HBox.astro";
+import Panel from "@classijs/astro/Panel.astro";
+import ResizableLayout from "@classijs/astro/ResizableLayout.astro";
+import ResizableRegion from "@classijs/astro/ResizableRegion.astro";
+import ResizeSplitter from "@classijs/astro/ResizeSplitter.astro";
+import Stack from "@classijs/astro/Stack.astro";
+import TableCell from "@classijs/astro/TableCell.astro";
+import TableLayout from "@classijs/astro/TableLayout.astro";
+import Tab from "@classijs/astro/Tab.astro";
+import TabPanel from "@classijs/astro/TabPanel.astro";
+import Tabs from "@classijs/astro/Tabs.astro";
+import VBox from "@classijs/astro/VBox.astro";
 const { page } = Astro.props;
 ---
 
@@ -9,11 +32,249 @@ const { page } = Astro.props;
     label="Account sections"
     class="accordion-example accordion-options-target"
   >
-    <AccordionItem id="accordion-overview" title="Overview" expanded>
+    <AccordionItem
+      id="accordion-overview"
+      title="Overview"
+      bodyPadding={10}
+      expanded
+    >
       Details
     </AccordionItem>
-    <AccordionItem id="accordion-history" title="History">
+    <AccordionItem id="accordion-history" title="History" bodyPadding={10}>
       Previous changes
     </AccordionItem>
   </Accordion>
+)}
+
+{page === "absolute-layout" && (
+  <AbsoluteLayout
+    label="Positioned panels"
+    minHeight={400}
+    class="absolute-layout-example layout-options-target"
+  >
+    <AbsoluteItem
+      x={50}
+      y={50}
+      width={200}
+      height={100}
+      class="absolute-item-options-target"
+    >
+      <Panel title="Panel 1" padded framed>
+        Positioned at x:50, y:50
+      </Panel>
+    </AbsoluteItem>
+    <AbsoluteItem x={125} y={125} width={200} height={100}>
+      <Panel title="Panel 2" padded framed>
+        Positioned at x:125, y:125
+      </Panel>
+    </AbsoluteItem>
+  </AbsoluteLayout>
+)}
+
+{page === "card-layout" && (
+  <div class="layout-demo-grid">
+    <CardLayout
+      label="Setup steps"
+      activeId="card-welcome"
+      class="card-layout-example layout-options-target"
+    >
+      <Card id="card-welcome" title="Welcome" active>
+        <h2>Welcome</h2>
+        <p>Step 1 of 3</p>
+        <p>Use Next to continue.</p>
+      </Card>
+      <Card id="card-profile" title="Profile">
+        <h2>Profile</h2>
+        <p>Step 2 of 3</p>
+      </Card>
+      <Card id="card-complete" title="Complete">
+        <h2>Complete</h2>
+        <p>Step 3 of 3</p>
+      </Card>
+    </CardLayout>
+    <Stack
+      label="Stacked status"
+      class="stack-layout-example stack-options-target"
+    >
+      <div class="stack-layout-example__surface">Stack surface</div>
+      <span class="stack-layout-example__badge">Active</span>
+    </Stack>
+  </div>
+)}
+
+{page === "card-tabs-layout" && (
+  <Tabs id="layout-card-tabs" label="Card layout tabs">
+    <Fragment slot="tabs">
+      <Tab id="layout-card-tab-1" selected>
+        Tab 1
+      </Tab>
+      <Tab id="layout-card-tab-2">Tab 2</Tab>
+      <Tab id="layout-card-tab-3">Tab 3</Tab>
+    </Fragment>
+    <TabPanel for="layout-card-tab-1" selected>
+      Tab panels use the same active-card behavior without additional scripts.
+    </TabPanel>
+    <TabPanel for="layout-card-tab-2">This is tab 2 content.</TabPanel>
+    <TabPanel for="layout-card-tab-3">This is tab 3 content.</TabPanel>
+  </Tabs>
+)}
+
+{page === "center-layout" && (
+  <Panel title="Center Layout" class="layout-frame">
+    <CenterLayout
+      label="Centered content"
+      class="center-layout-example center-options-target"
+    >
+      <Button>Centered</Button>
+    </CenterLayout>
+  </Panel>
+)}
+
+{page === "fit-layout" && (
+  <Panel title="Fit Layout" class="layout-frame">
+    <FitLayout
+      label="Fitted content"
+      padding={10}
+      class="fit-layout-example fit-options-target"
+    >
+      <Panel title="Fitted panel" padded>
+        Available space
+      </Panel>
+    </FitLayout>
+  </Panel>
+)}
+
+{page === "hbox-layout" && (
+  <Panel title="Horizontal Box" class="layout-frame">
+    <HBox
+      label="Horizontal actions"
+      align="start"
+      gap={5}
+      class="box-layout-example hbox-options-target"
+    >
+      <Button>One</Button>
+      <Button>Two</Button>
+      <Button>Three</Button>
+    </HBox>
+  </Panel>
+)}
+
+{page === "vbox-layout" && (
+  <Panel title="Vertical Box" class="layout-frame">
+    <VBox
+      label="Vertical actions"
+      gap={5}
+      class="box-layout-example vbox-options-target"
+    >
+      <Button>One</Button>
+      <Button>Two</Button>
+      <Button>Three</Button>
+    </VBox>
+  </Panel>
+)}
+
+{page === "column-layout" && (
+  <ColumnLayout
+    label="Responsive columns"
+    columns={3}
+    minColumnWidth={140}
+    gap={5}
+    class="column-layout-example layout-options-target"
+  >
+    <Column class="column-options-target">
+      <Panel title="Column 1" padded>
+        First column
+      </Panel>
+    </Column>
+    <Column>
+      <Panel title="Column 2" padded>
+        Second column
+      </Panel>
+    </Column>
+    <Column>
+      <Panel title="Column 3" padded>
+        Third column
+      </Panel>
+    </Column>
+  </ColumnLayout>
+)}
+
+{page === "border-layout" && (
+  <BorderLayout
+    label="Application regions"
+    westSize={150}
+    eastSize={120}
+    class="border-layout-example layout-options-target"
+  >
+    <BorderRegion position="north" title="North" bodyPadding={5}>
+      Header content
+    </BorderRegion>
+    <BorderRegion
+      position="west"
+      title="West"
+      class="border-region-options-target"
+      collapsible
+    >
+      Navigation
+    </BorderRegion>
+    <BorderRegion position="center" title="Center">
+      Main content
+    </BorderRegion>
+    <BorderRegion position="east" title="East" collapsible>
+      Details
+    </BorderRegion>
+    <BorderRegion position="south" title="South" bodyPadding={5}>
+      Status
+    </BorderRegion>
+  </BorderLayout>
+)}
+
+{page === "table-layout" && (
+  <TableLayout
+    label="Table layout"
+    columns={3}
+    gap={0}
+    class="table-layout-example layout-options-target"
+  >
+    <TableCell rowSpan={2} class="table-cell-options-target">
+      <Panel padded>Cell A content</Panel>
+    </TableCell>
+    <TableCell columnSpan={2}>
+      <Panel padded>Cell B content</Panel>
+    </TableCell>
+    <TableCell>
+      <Panel padded>Cell C content</Panel>
+    </TableCell>
+    <TableCell>
+      <Panel padded>Cell D content</Panel>
+    </TableCell>
+  </TableLayout>
+)}
+
+{page === "resizable-layout" && (
+  <ResizableLayout
+    label="Resizable regions"
+    class="resizable-layout-example layout-options-target"
+  >
+    <ResizableRegion
+      basis={180}
+      minSize={100}
+      maxSize={320}
+      class="resizable-region-options-target"
+    >
+      <Panel title="Navigation" padded collapsible>
+        Drag the splitter
+      </Panel>
+    </ResizableRegion>
+    <ResizeSplitter
+      label="navigation"
+      class="resize-splitter-options-target"
+      collapsible
+    />
+    <ResizableRegion minSize={140}>
+      <Panel title="Content" padded>
+        Flexible region
+      </Panel>
+    </ResizableRegion>
+  </ResizableLayout>
 )}

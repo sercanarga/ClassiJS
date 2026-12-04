@@ -15,36 +15,23 @@ const availableComponents = [
   "Code blocks",
   "Toolbars and feedback",
   "Advanced forms",
-  "Accordion",
+  "Layouts",
 ];
 
 const nextGroup = {
-  id: "layouts",
-  title: "Layouts",
+  id: "data-views",
+  title: "Data views",
   items: [
-    "Stack and card layout",
-    "Center and fit containers",
-    "Horizontal and vertical box layouts",
-    "Responsive column layout",
-    "Border layout with collapsible regions",
-    "Table-style layout",
-    "Resizable regions and splitters",
+    "Data and list views",
+    "Single and multiple selection",
+    "Empty, loading and error states",
+    "Sorting and filtering controls",
+    "Item keyboard navigation",
+    "Virtualized item rendering",
   ],
 };
 
 const plannedGroups = [
-  {
-    id: "data-views",
-    title: "Data views",
-    items: [
-      "Data and list views",
-      "Single and multiple selection",
-      "Empty, loading and error states",
-      "Sorting and filtering controls",
-      "Item keyboard navigation",
-      "Virtualized item rendering",
-    ],
-  },
   {
     id: "grid-foundation",
     title: "Grid foundation",

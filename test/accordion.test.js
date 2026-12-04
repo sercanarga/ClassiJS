@@ -99,5 +99,15 @@ test("accordion item options keep its accessible ids connected", () => {
     root.querySelector("#history [data-cj-accordion-body]").hidden,
     false,
   );
+  item.dispatchEvent(
+    new dom.window.CustomEvent("cj-accordion-item-options", {
+      bubbles: true,
+      detail: { bodyPadding: 10 },
+    }),
+  );
+  assert.equal(
+    item.style.getPropertyValue("--cj-accordion-body-padding"),
+    "10px",
+  );
   controller.destroy();
 });

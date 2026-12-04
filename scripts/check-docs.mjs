@@ -112,7 +112,7 @@ assert.equal(
   ).length,
   4,
 );
-assert.match(workList.body.textContent, /Next: Layouts/);
+assert.match(workList.body.textContent, /Next: Data views/);
 assert.match(workList.body.textContent, /Basic data grid/);
 assert.deepEqual(
   [...installation.querySelectorAll(".code-examples [role=tab]")].map((tab) =>
@@ -159,7 +159,18 @@ assert.equal(
 );
 for (const id of [
   "thumbnail-view",
+  "absolute-layout",
   "accordion-layout",
+  "card-layout",
+  "card-tabs-layout",
+  "center-layout",
+  "fit-layout",
+  "hbox-layout",
+  "vbox-layout",
+  "column-layout",
+  "border-layout",
+  "table-layout",
+  "resizable-layout",
   "basic-buttons",
   "toggle-buttons",
   "button-states",
@@ -224,49 +235,82 @@ for (const id of [
   );
   const code = block.querySelector("pre.astro-code");
   const component =
-    id === "accordion-layout"
-      ? "Accordion"
-      : id === "menu-buttons" || id === "menu-bottom-buttons"
-        ? "MenuButton"
-        : id === "split-buttons" || id === "split-bottom-buttons"
-          ? "SplitButton"
-          : id === "segmented-buttons" || id === "vertical-segmented-buttons"
-            ? "SegmentedButton"
-            : id === "basic-trees" || id === "json-tree"
-              ? "Tree"
-              : id === "field-groups"
-                ? "FieldContainer"
-                : id === "combo-box"
-                  ? "ComboBox"
-                  : id === "tag-field"
-                    ? "TagField"
-                    : id === "number-field"
-                      ? "NumberField"
-                      : id === "date-month-picker"
-                        ? "DatePicker"
-                        : id === "field-types"
-                          ? "TextField"
-                          : id === "checkbox"
-                            ? "Checkbox"
-                            : id === "radio"
-                              ? "Radio"
-                              : id === "text-area-field"
-                                ? "TextAreaField"
-                                : id === "color-field"
-                                  ? "ColorField"
-                                  : id === "text-field"
-                                    ? "TextField"
-                                    : id === "select-field"
-                                      ? "SelectField"
-                                      : id === "thumbnail-view"
-                                        ? "ThumbnailView"
-                                        : id.startsWith("code-block")
-                                          ? "CodeBlock"
-                                          : id.includes("panel")
-                                            ? "Panel"
-                                            : id.endsWith("-tabs")
-                                              ? "Tabs"
-                                              : "Button";
+    id === "absolute-layout"
+      ? "AbsoluteLayout"
+      : id === "accordion-layout"
+        ? "Accordion"
+        : id === "card-layout"
+          ? "CardLayout"
+          : id === "card-tabs-layout"
+            ? "Tabs"
+            : id === "center-layout"
+              ? "CenterLayout"
+              : id === "fit-layout"
+                ? "FitLayout"
+                : id === "hbox-layout"
+                  ? "HBox"
+                  : id === "vbox-layout"
+                    ? "VBox"
+                    : id === "column-layout"
+                      ? "ColumnLayout"
+                      : id === "border-layout"
+                        ? "BorderLayout"
+                        : id === "table-layout"
+                          ? "TableLayout"
+                          : id === "resizable-layout"
+                            ? "ResizableLayout"
+                            : id === "menu-buttons" ||
+                                id === "menu-bottom-buttons"
+                              ? "MenuButton"
+                              : id === "split-buttons" ||
+                                  id === "split-bottom-buttons"
+                                ? "SplitButton"
+                                : id === "segmented-buttons" ||
+                                    id === "vertical-segmented-buttons"
+                                  ? "SegmentedButton"
+                                  : id === "basic-trees" || id === "json-tree"
+                                    ? "Tree"
+                                    : id === "field-groups"
+                                      ? "FieldContainer"
+                                      : id === "combo-box"
+                                        ? "ComboBox"
+                                        : id === "tag-field"
+                                          ? "TagField"
+                                          : id === "number-field"
+                                            ? "NumberField"
+                                            : id === "date-month-picker"
+                                              ? "DatePicker"
+                                              : id === "field-types"
+                                                ? "TextField"
+                                                : id === "checkbox"
+                                                  ? "Checkbox"
+                                                  : id === "radio"
+                                                    ? "Radio"
+                                                    : id === "text-area-field"
+                                                      ? "TextAreaField"
+                                                      : id === "color-field"
+                                                        ? "ColorField"
+                                                        : id === "text-field"
+                                                          ? "TextField"
+                                                          : id ===
+                                                              "select-field"
+                                                            ? "SelectField"
+                                                            : id ===
+                                                                "thumbnail-view"
+                                                              ? "ThumbnailView"
+                                                              : id.startsWith(
+                                                                    "code-block",
+                                                                  )
+                                                                ? "CodeBlock"
+                                                                : id.includes(
+                                                                      "panel",
+                                                                    )
+                                                                  ? "Panel"
+                                                                  : id.endsWith(
+                                                                        "-tabs",
+                                                                      )
+                                                                    ? "Tabs"
+                                                                    : "Button";
   assert.ok(code, `Missing highlighted code on ${id}`);
   assert.ok(
     code.textContent.includes(component) &&

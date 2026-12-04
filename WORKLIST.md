@@ -101,16 +101,16 @@ Recipes:
 
 ## 4. Layout and container primitives
 
-- [ ] Stack and card layout
-- [ ] Accordion
-- [ ] Center and fit containers
-- [ ] Horizontal and vertical box layouts
-- [ ] Responsive column layout
-- [ ] Border layout with collapsible regions
-- [ ] Table-style layout
-- [ ] Resizable regions and splitters
-
-Fixed pixel positioning will not be exposed as a primary layout API. Equivalent examples will use modern CSS layout primitives.
+- [x] Absolute layout with responsive fallback
+- [x] Stack and card layout
+- [x] Card layout controlled by tabs
+- [x] Accordion
+- [x] Center and fit containers
+- [x] Horizontal and vertical box layouts
+- [x] Responsive column layout
+- [x] Border layout with collapsible regions
+- [x] Table-style layout
+- [x] Resizable regions and splitters
 
 ## 5. Data views and selection
 

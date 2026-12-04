@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label: string;
+  orientation?: "horizontal" | "vertical";
+  step?: number;
+  collapsible?: boolean;
+}
+
+const {
+  label,
+  orientation = "vertical",
+  step = 10,
+  collapsible = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  {...attributes}
+  class:list={[
+    "cj-resize-splitter",
+    `cj-resize-splitter--${orientation}`,
+    className,
+  ]}
+  role="separator"
+  aria-label={label}
+  aria-orientation={orientation}
+  aria-valuemin="0"
+  tabindex="0"
+  data-cj-resize-splitter
+  data-cj-resize-step={step}
+>
+  <button
+    class="cj-resize-splitter__toggle"
+    type="button"
+    aria-label={`Collapse ${label}`}
+    aria-expanded="true"
+    data-cj-resize-collapse
+    hidden={!collapsible}
+  ></button>
+</div>
+
+<script>
+  import { initResizeSplitters } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initResizeSplitters);
+</script>

@@ -213,19 +213,139 @@ import 'classijs/styles.css';
 }
 
 export function layoutExampleCode(page) {
-  if (page !== "accordion-layout") return "";
-  return `---
+  if (page === "absolute-layout")
+    return `---
+import { AbsoluteItem, AbsoluteLayout, Panel } from 'classijs';
+import 'classijs/styles.css';
+---
+<AbsoluteLayout label="Positioned panels" minHeight={400}>
+  <AbsoluteItem x={50} y={50} width={200} height={100}>
+    <Panel title="Panel 1" padded framed>Positioned content</Panel>
+  </AbsoluteItem>
+</AbsoluteLayout>`;
+  if (page === "accordion-layout")
+    return `---
 import { Accordion, AccordionItem } from 'classijs';
 import 'classijs/styles.css';
 ---
 <Accordion label="Account sections" style="width: 280px; height: 170px">
-  <AccordionItem id="overview" title="Overview" expanded>
+  <AccordionItem id="overview" title="Overview" bodyPadding={10} expanded>
     Details
   </AccordionItem>
-  <AccordionItem id="history" title="History">
+  <AccordionItem id="history" title="History" bodyPadding={10}>
     Previous changes
   </AccordionItem>
 </Accordion>`;
+  if (page === "card-layout")
+    return `---
+import { Card, CardLayout } from 'classijs';
+import 'classijs/styles.css';
+---
+<CardLayout label="Setup steps" activeId="welcome">
+  <Card id="welcome" title="Welcome" active>Step 1</Card>
+  <Card id="profile" title="Profile">Step 2</Card>
+  <Card id="complete" title="Complete">Step 3</Card>
+</CardLayout>`;
+  if (page === "card-tabs-layout")
+    return `---
+import { Tab, TabPanel, Tabs } from 'classijs';
+import 'classijs/styles.css';
+---
+<Tabs id="card-tabs" label="Card layout tabs">
+  <Fragment slot="tabs">
+    <Tab id="tab-one" selected>Tab 1</Tab>
+    <Tab id="tab-two">Tab 2</Tab>
+  </Fragment>
+  <TabPanel for="tab-one" selected>First card</TabPanel>
+  <TabPanel for="tab-two">Second card</TabPanel>
+</Tabs>`;
+  if (page === "center-layout")
+    return `---
+import { CenterLayout, Panel } from 'classijs';
+import 'classijs/styles.css';
+---
+<CenterLayout label="Centered content">
+  <Panel title="Centered">Content</Panel>
+</CenterLayout>`;
+  if (page === "fit-layout")
+    return `---
+import { FitLayout, Panel } from 'classijs';
+import 'classijs/styles.css';
+---
+<FitLayout label="Fitted content" padding={10}>
+  <Panel title="Fitted">Content</Panel>
+</FitLayout>`;
+  if (page === "hbox-layout")
+    return `---
+import { Button, HBox } from 'classijs';
+import 'classijs/styles.css';
+---
+<HBox label="Actions" gap={5}>
+  <Button>One</Button>
+  <Button>Two</Button>
+</HBox>`;
+  if (page === "vbox-layout")
+    return `---
+import { Button, VBox } from 'classijs';
+import 'classijs/styles.css';
+---
+<VBox label="Steps" gap={5}>
+  <Button>One</Button>
+  <Button>Two</Button>
+</VBox>`;
+  if (page === "column-layout")
+    return `---
+import { Column, ColumnLayout, Panel } from 'classijs';
+import 'classijs/styles.css';
+---
+<ColumnLayout label="Dashboard" columns={3} minColumnWidth={160} gap={5}>
+  <Column><Panel title="First">Content</Panel></Column>
+  <Column><Panel title="Second">Content</Panel></Column>
+  <Column><Panel title="Third">Content</Panel></Column>
+</ColumnLayout>`;
+  if (page === "border-layout")
+    return `---
+import { BorderLayout, BorderRegion } from 'classijs';
+import 'classijs/styles.css';
+---
+<BorderLayout label="Workspace" westSize={180} eastSize={140}>
+  <BorderRegion position="north" title="Header">Header</BorderRegion>
+  <BorderRegion position="west" title="Navigation" collapsible>Navigation</BorderRegion>
+  <BorderRegion position="center" title="Content">Content</BorderRegion>
+  <BorderRegion position="east" title="Details" collapsible>Details</BorderRegion>
+  <BorderRegion position="south" title="Status">Ready</BorderRegion>
+</BorderLayout>`;
+  if (page === "table-layout")
+    return `---
+import { Panel, TableCell, TableLayout } from 'classijs';
+import 'classijs/styles.css';
+---
+<TableLayout label="Summary" columns={3} gap={5}>
+  <TableCell columnSpan={2}><Panel title="Wide">Content</Panel></TableCell>
+  <TableCell rowSpan={2}><Panel title="Tall">Content</Panel></TableCell>
+  <TableCell><Panel title="Cell">Content</Panel></TableCell>
+  <TableCell><Panel title="Cell">Content</Panel></TableCell>
+</TableLayout>`;
+  if (page === "resizable-layout")
+    return `---
+import {
+  Panel,
+  ResizableLayout,
+  ResizableRegion,
+  ResizeSplitter,
+} from 'classijs';
+import 'classijs/styles.css';
+---
+<ResizableLayout label="Workspace">
+  <ResizableRegion basis={180} minSize={100}>
+    <Panel title="Navigation">Navigation</Panel>
+  </ResizableRegion>
+  <ResizeSplitter label="navigation" collapsible />
+  <ResizableRegion minSize={160}>
+    <Panel title="Content">Content</Panel>
+  </ResizableRegion>
+</ResizableLayout>`;
+  return "";
 }
 
 export function treeExampleCode(page) {

@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  columns?: number;
+  gap?: number | string;
+}
+
+const {
+  label,
+  columns = 3,
+  gap = 5,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const gapValue = typeof gap === "number" ? `${gap}px` : gap;
+const layoutStyle = [
+  style,
+  `--cj-table-columns:${Math.max(1, columns)}`,
+  `--cj-table-gap:${gapValue}`,
+]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={["cj-table-layout", className]}
+  style={layoutStyle}
+  role={label ? "group" : undefined}
+  aria-label={label}
+>
+  <slot />
+</div>

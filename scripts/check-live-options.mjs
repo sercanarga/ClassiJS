@@ -1888,6 +1888,23 @@ try {
     true,
   );
 
+  await open("absolute-layout");
+  await option("AbsoluteLayout", "minHeight").fill("420");
+  assert.equal(
+    await page
+      .locator("#absolute-layout-preview .layout-options-target")
+      .evaluate((element) => getComputedStyle(element).minHeight),
+    "420px",
+  );
+  await optionTab("AbsoluteItem").click();
+  await option("AbsoluteItem", "x").fill("64");
+  assert.equal(
+    await page
+      .locator("#absolute-layout-preview .absolute-item-options-target")
+      .evaluate((element) => getComputedStyle(element).insetInlineStart),
+    "64px",
+  );
+
   await open("accordion-layout");
   const accordion = page.locator(
     "#accordion-layout-preview [data-cj-accordion]",
@@ -1930,6 +1947,174 @@ try {
       .locator("[data-cj-accordion-header]")
       .isDisabled(),
     true,
+  );
+  await option("AccordionItem", "bodyPadding").fill("12");
+  assert.equal(
+    await accordionItems
+      .first()
+      .evaluate(
+        (item) =>
+          getComputedStyle(item.querySelector("[data-cj-accordion-body]"))
+            .padding,
+      ),
+    "12px",
+  );
+
+  await open("card-layout");
+  const cardLayout = page.locator("#card-layout-preview [data-cj-card-layout]");
+  await option("CardLayout", "activeId").selectOption("card-profile");
+  assert.equal(
+    await cardLayout.locator("[data-cj-card]:not([hidden])").getAttribute("id"),
+    "card-profile",
+  );
+  await option("CardLayout", "bodyPadding").fill("20");
+  assert.equal(
+    await cardLayout
+      .locator(".cj-card-layout__body")
+      .evaluate((element) => getComputedStyle(element).padding),
+    "20px",
+  );
+  await optionTab("Card").click();
+  await option("Card", "active").uncheck();
+  await option("Card", "active").check();
+  await commit(option("Card", "id"), "card-welcome-updated");
+  assert.equal(
+    await cardLayout.getAttribute("data-cj-active-card"),
+    "card-welcome-updated",
+  );
+  await option("Card", "active").uncheck();
+  assert.notEqual(
+    await cardLayout.locator("[data-cj-card]:not([hidden])").getAttribute("id"),
+    "card-welcome-updated",
+  );
+  await optionTab("Stack").click();
+  await option("Stack", "align").selectOption("center");
+  assert.equal(
+    await page
+      .locator("#card-layout-preview .stack-options-target")
+      .evaluate((element) =>
+        element.classList.contains("cj-stack--align-center"),
+      ),
+    true,
+  );
+
+  await open("card-tabs-layout");
+  await option("Tabs", "position").selectOption("bottom");
+  assert.equal(
+    await page
+      .locator("#card-tabs-layout-preview .cj-tabs")
+      .evaluate((element) => element.classList.contains("cj-tabs--bottom")),
+    true,
+  );
+
+  await open("center-layout");
+  await option("CenterLayout", "inline").selectOption("end");
+  assert.equal(
+    await page
+      .locator("#center-layout-preview .center-options-target")
+      .evaluate((element) => getComputedStyle(element).justifyItems),
+    "end",
+  );
+
+  await open("fit-layout");
+  await option("FitLayout", "padding").fill("14");
+  assert.equal(
+    await page
+      .locator("#fit-layout-preview .fit-options-target")
+      .evaluate((element) => getComputedStyle(element).padding),
+    "14px",
+  );
+
+  await open("hbox-layout");
+  await option("HBox", "pack").selectOption("between");
+  assert.equal(
+    await page
+      .locator("#hbox-layout-preview .hbox-options-target")
+      .evaluate((element) => getComputedStyle(element).justifyContent),
+    "space-between",
+  );
+
+  await open("vbox-layout");
+  await option("VBox", "gap").fill("8");
+  assert.equal(
+    await page
+      .locator("#vbox-layout-preview .vbox-options-target")
+      .evaluate((element) => getComputedStyle(element).gap),
+    "8px",
+  );
+
+  await open("column-layout");
+  await option("ColumnLayout", "columns").fill("2");
+  assert.equal(
+    await page
+      .locator("#column-layout-preview .layout-options-target")
+      .evaluate(
+        (element) =>
+          getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ),
+    2,
+  );
+  await optionTab("Column").click();
+  await option("Column", "span").fill("2");
+  assert.equal(
+    await page
+      .locator("#column-layout-preview .column-options-target")
+      .evaluate((element) => getComputedStyle(element).gridColumnStart),
+    "span 2",
+  );
+
+  await open("border-layout");
+  await option("BorderLayout", "westSize").fill("170");
+  assert.match(
+    await page
+      .locator("#border-layout-preview .layout-options-target")
+      .evaluate((element) => getComputedStyle(element).gridTemplateColumns),
+    /^170px /,
+  );
+  await optionTab("BorderRegion").click();
+  await option("BorderRegion", "collapsed").check();
+  assert.equal(
+    await page
+      .locator("#border-layout-preview .border-region-options-target")
+      .getAttribute("open"),
+    null,
+  );
+
+  await open("table-layout");
+  await option("TableLayout", "columns").fill("4");
+  assert.equal(
+    await page
+      .locator("#table-layout-preview .layout-options-target")
+      .evaluate(
+        (element) =>
+          getComputedStyle(element).gridTemplateColumns.split(" ").length,
+      ),
+    4,
+  );
+  await optionTab("TableCell").click();
+  await option("TableCell", "columnSpan").fill("3");
+  assert.equal(
+    await page
+      .locator("#table-layout-preview .table-cell-options-target")
+      .evaluate((element) => getComputedStyle(element).gridColumnStart),
+    "span 3",
+  );
+
+  await open("resizable-layout");
+  await option("ResizableLayout", "direction").selectOption("vertical");
+  assert.equal(
+    await page
+      .locator("#resizable-layout-preview .layout-options-target")
+      .evaluate((element) => getComputedStyle(element).flexDirection),
+    "column",
+  );
+  await optionTab("ResizeSplitter").click();
+  await option("ResizeSplitter", "orientation").selectOption("horizontal");
+  assert.equal(
+    await page
+      .locator("#resizable-layout-preview .resize-splitter-options-target")
+      .getAttribute("aria-orientation"),
+    "horizontal",
   );
 
   await open("toasts");
@@ -1985,6 +2170,21 @@ try {
     true,
     "accordions should not overflow at 390px",
   );
+  for (const layoutPage of allPages.filter(
+    ({ kind, id }) => kind === "layout" && id !== "accordion-layout",
+  )) {
+    await page.goto(`${baseURL}${layoutPage.href}`, {
+      waitUntil: "networkidle",
+    });
+    const preview = page.locator(`#${layoutPage.id}-preview`);
+    assert.equal(
+      await preview.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth + 1,
+      ),
+      true,
+      `${layoutPage.label} should not overflow at 390px`,
+    );
+  }
   for (const buttonPage of allPages.filter(({ kind }) => kind === "button")) {
     await page.goto(`${baseURL}${buttonPage.href}`, {
       waitUntil: "networkidle",

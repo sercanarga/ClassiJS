@@ -9,6 +9,7 @@ import treeSource from "@classijs/styles/_tree.scss?raw";
 import toolbarSource from "@classijs/styles/_toolbar.scss?raw";
 import overlaySource from "@classijs/styles/_overlay.scss?raw";
 import accordionSource from "@classijs/styles/_accordion.scss?raw";
+import layoutSource from "@classijs/styles/_layouts.scss?raw";
 
 const styles = {
   button: {
@@ -190,6 +191,20 @@ export function styleOptions(page) {
         ["Border", "--cj-accordion-border-color", "#99BCE8"],
         ["Content background", "--cj-accordion-background", "#FFFFFF"],
         ["Content text", "--cj-accordion-color", "#000000"],
+      ],
+    };
+  if (page.kind === "layout")
+    return {
+      title: "Layout styles",
+      filename: "_layouts.scss",
+      source: layoutSource,
+      tokens: [
+        ["Surface", "--cj-layout-surface", "#DFE8F6"],
+        ["Content background", "--cj-layout-background", "#FFFFFF"],
+        ["Content text", "--cj-layout-color", "#000000"],
+        ["Border", "--cj-layout-border-color", "#99BCE8"],
+        ["Splitter", "--cj-splitter-background", "#DFE8F6"],
+        ["Splitter hover", "--cj-splitter-hover-background", "#C7D9EE"],
       ],
     };
   if (

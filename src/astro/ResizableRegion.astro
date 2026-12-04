@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  basis?: number | string;
+  minSize?: number;
+  maxSize?: number;
+}
+
+const {
+  basis,
+  minSize = 60,
+  maxSize,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const basisValue = typeof basis === "number" ? `${basis}px` : basis;
+const regionStyle = [style, basisValue && `--cj-region-basis:${basisValue}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={[
+    "cj-resizable-region",
+    basisValue && "cj-resizable-region--fixed",
+    className,
+  ]}
+  style={regionStyle || undefined}
+  data-cj-resizable-region
+  data-cj-min-size={minSize}
+  data-cj-max-size={maxSize}
+>
+  <slot />
+</div>

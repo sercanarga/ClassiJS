@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  minHeight?: number | string;
+}
+
+const {
+  label,
+  minHeight = 0,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const heightValue =
+  typeof minHeight === "number" ? `${minHeight}px` : minHeight;
+const layoutStyle = [style, `--cj-absolute-min-height:${heightValue}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={["cj-absolute-layout", className]}
+  style={layoutStyle}
+  role={label ? "group" : undefined}
+  aria-label={label}
+>
+  <slot />
+</div>

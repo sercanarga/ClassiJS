@@ -410,6 +410,271 @@ export function initOptions(createTabs, createExtraOptions) {
           ),
         );
       }
+    } else if (
+      form.dataset.kind === "layout" &&
+      form.dataset.page !== "card-tabs-layout"
+    ) {
+      const component = field.dataset.component;
+      const value = field.type === "checkbox" ? checked : field.value;
+      const px = (input) =>
+        /^-?\d+(?:\.\d+)?$/.test(String(input)) ? `${input}px` : String(input);
+      const replaceVariant = (element, prefix, next) => {
+        [...element.classList]
+          .filter((name) => name.startsWith(prefix))
+          .forEach((name) => element.classList.remove(name));
+        element.classList.add(`${prefix}${next}`);
+      };
+      if (form.dataset.page === "absolute-layout") {
+        const layout = preview.querySelector(".layout-options-target");
+        const item = preview.querySelector(".absolute-item-options-target");
+        if (component === "AbsoluteLayout" && layout) {
+          if (option === "label")
+            layout.setAttribute("aria-label", field.value);
+          if (option === "minHeight")
+            layout.style.setProperty(
+              "--cj-absolute-min-height",
+              px(field.value),
+            );
+        }
+        if (component === "AbsoluteItem" && item) {
+          const properties = {
+            x: "--cj-absolute-x",
+            y: "--cj-absolute-y",
+            width: "--cj-absolute-width",
+            height: "--cj-absolute-height",
+          };
+          item.style.setProperty(properties[option], px(field.value));
+        }
+      }
+      if (form.dataset.page === "card-layout") {
+        const layout = preview.querySelector("[data-cj-card-layout]");
+        const card = layout?.querySelector("[data-cj-card]");
+        const stack = preview.querySelector(".stack-options-target");
+        if (component === "CardLayout" && layout) {
+          if (option === "label")
+            layout.setAttribute("aria-label", field.value);
+          else if (option === "previousLabel")
+            layout.querySelector(
+              "[data-cj-card-previous] .cj-button__content",
+            ).textContent = field.value;
+          else if (option === "nextLabel")
+            layout.querySelector(
+              "[data-cj-card-next] .cj-button__content",
+            ).textContent = field.value;
+          else
+            layout.dispatchEvent(
+              new preview.ownerDocument.defaultView.CustomEvent(
+                "cj-card-layout-options",
+                { detail: { [option]: value } },
+              ),
+            );
+        }
+        if (component === "Card" && card) {
+          if (option === "id") {
+            const wasActive = !card.hidden;
+            card.id = field.value;
+            if (wasActive) layout.dataset.cjActiveCard = field.value;
+          }
+          if (option === "title") card.setAttribute("aria-label", field.value);
+          if (option === "active") {
+            const cards = [...layout.querySelectorAll("[data-cj-card]")];
+            const nextCard = checked
+              ? card
+              : cards.find((candidate) => candidate !== card);
+            if (!nextCard) return;
+            layout.dispatchEvent(
+              new preview.ownerDocument.defaultView.CustomEvent(
+                "cj-card-layout-options",
+                { detail: { activeId: nextCard.id } },
+              ),
+            );
+          }
+        }
+        if (component === "Stack" && stack) {
+          if (option === "label") stack.setAttribute("aria-label", field.value);
+          if (option === "align")
+            replaceVariant(stack, "cj-stack--align-", field.value);
+          if (option === "justify")
+            replaceVariant(stack, "cj-stack--justify-", field.value);
+        }
+      }
+      if (["center-layout", "fit-layout"].includes(form.dataset.page)) {
+        const target = preview.querySelector(
+          component === "CenterLayout"
+            ? ".center-options-target"
+            : ".fit-options-target",
+        );
+        if (!target) return;
+        if (option === "label") target.setAttribute("aria-label", field.value);
+        if (option === "inline")
+          target.style.setProperty("--cj-center-inline", field.value);
+        if (option === "block")
+          target.style.setProperty("--cj-center-block", field.value);
+        if (option === "padding")
+          target.style.setProperty("--cj-layout-padding", px(field.value));
+      }
+      if (["hbox-layout", "vbox-layout"].includes(form.dataset.page)) {
+        const target = preview.querySelector(
+          component === "HBox"
+            ? ".hbox-options-target"
+            : ".vbox-options-target",
+        );
+        if (!target) return;
+        if (option === "label") target.setAttribute("aria-label", field.value);
+        if (option === "align")
+          replaceVariant(target, "cj-box-layout--align-", field.value);
+        if (option === "pack")
+          replaceVariant(target, "cj-box-layout--pack-", field.value);
+        if (option === "gap")
+          target.style.setProperty("--cj-box-gap", px(field.value));
+        if (option === "wrap")
+          target.classList.toggle("cj-box-layout--wrap", checked);
+      }
+      if (form.dataset.page === "column-layout") {
+        const layout = preview.querySelector(".layout-options-target");
+        const column = preview.querySelector(".column-options-target");
+        if (component === "ColumnLayout" && layout) {
+          if (option === "label")
+            layout.setAttribute("aria-label", field.value);
+          if (option === "columns") {
+            layout.style.setProperty("--cj-column-count", field.value);
+            if (Number(field.value) === 3)
+              layout.style.removeProperty("grid-template-columns");
+            else
+              layout.style.gridTemplateColumns = `repeat(${Math.max(
+                1,
+                Number(field.value) || 1,
+              )}, minmax(0, 1fr))`;
+            layout.classList.toggle(
+              "cj-column-layout--fixed",
+              Number(field.value) > 0,
+            );
+          }
+          if (option === "minColumnWidth")
+            layout.style.setProperty("--cj-column-min", px(field.value));
+          if (option === "gap")
+            layout.style.setProperty("--cj-column-gap", px(field.value));
+        }
+        if (component === "Column" && column && option === "span")
+          column.style.setProperty("--cj-column-span", field.value);
+      }
+      if (form.dataset.page === "border-layout") {
+        const layout = preview.querySelector(".layout-options-target");
+        let region = preview.querySelector(".border-region-options-target");
+        if (component === "BorderLayout" && layout) {
+          if (option === "label")
+            layout.setAttribute("aria-label", field.value);
+          const properties = {
+            westSize: "--cj-border-west-size",
+            eastSize: "--cj-border-east-size",
+            northSize: "--cj-border-north-size",
+            southSize: "--cj-border-south-size",
+            collapsedSize: "--cj-border-collapsed",
+            gap: "--cj-border-gap",
+          };
+          if (properties[option])
+            layout.style.setProperty(properties[option], px(field.value));
+        }
+        if (component === "BorderRegion" && region) {
+          if (
+            option === "collapsible" &&
+            region.localName !== (checked ? "details" : "section")
+          ) {
+            const replacement = region.ownerDocument.createElement(
+              checked ? "details" : "section",
+            );
+            for (const attribute of region.attributes)
+              replacement.setAttribute(attribute.name, attribute.value);
+            replacement.replaceChildren(...region.childNodes);
+            const header = replacement.querySelector(
+              ":scope > .cj-panel__header",
+            );
+            if (header) {
+              const nextHeader = region.ownerDocument.createElement(
+                checked ? "summary" : "header",
+              );
+              for (const attribute of header.attributes)
+                nextHeader.setAttribute(attribute.name, attribute.value);
+              nextHeader.replaceChildren(...header.childNodes);
+              header.replaceWith(nextHeader);
+            }
+            replacement.classList.toggle("cj-panel--collapsible", checked);
+            if (checked) replacement.open = true;
+            region.replaceWith(replacement);
+            region = replacement;
+          }
+          if (option === "position") {
+            replaceVariant(region, "cj-border-layout__region--", field.value);
+            region.dataset.cjBorderRegion = field.value;
+          }
+          if (option === "title")
+            region.querySelector(".cj-panel__title").textContent = field.value;
+          if (option === "collapsed" && region.matches("details"))
+            region.open = !checked;
+          if (option === "bodyPadding")
+            region.style.setProperty(
+              "--cj-border-region-padding",
+              px(field.value),
+            );
+        }
+      }
+      if (form.dataset.page === "table-layout") {
+        const layout = preview.querySelector(".layout-options-target");
+        const cell = preview.querySelector(".table-cell-options-target");
+        if (component === "TableLayout" && layout) {
+          if (option === "label")
+            layout.setAttribute("aria-label", field.value);
+          if (option === "columns") {
+            layout.style.setProperty("--cj-table-columns", field.value);
+            if (Number(field.value) === 3)
+              layout.style.removeProperty("grid-template-columns");
+            else
+              layout.style.gridTemplateColumns = `repeat(${Math.max(
+                1,
+                Number(field.value) || 1,
+              )}, minmax(0, 1fr))`;
+          }
+          if (option === "gap")
+            layout.style.setProperty("--cj-table-gap", px(field.value));
+        }
+        if (component === "TableCell" && cell)
+          cell.style.setProperty(
+            option === "columnSpan"
+              ? "--cj-table-column-span"
+              : "--cj-table-row-span",
+            field.value,
+          );
+      }
+      if (form.dataset.page === "resizable-layout") {
+        const layout = preview.querySelector(".layout-options-target");
+        const region = preview.querySelector(
+          ".resizable-region-options-target",
+        );
+        const splitter = preview.querySelector(
+          ".resize-splitter-options-target",
+        );
+        if (component === "ResizableLayout" && layout) {
+          if (option === "label")
+            layout.setAttribute("aria-label", field.value);
+          if (option === "direction")
+            replaceVariant(layout, "cj-resizable-layout--", field.value);
+        }
+        if (component === "ResizableRegion" && region) {
+          if (option === "basis") {
+            region.style.setProperty("--cj-region-basis", px(field.value));
+            region.classList.add("cj-resizable-region--fixed");
+          }
+          if (option === "minSize") region.dataset.cjMinSize = field.value;
+          if (option === "maxSize") region.dataset.cjMaxSize = field.value;
+        }
+        if (component === "ResizeSplitter" && splitter)
+          splitter.dispatchEvent(
+            new preview.ownerDocument.defaultView.CustomEvent(
+              "cj-resize-splitter-options",
+              { detail: { [option]: value } },
+            ),
+          );
+      }
     } else if (form.dataset.kind === "thumbnail") {
       const view = preview.querySelector(".cj-thumbnail-view");
       const item = view?.querySelector(".cj-thumbnail-item");
@@ -557,7 +822,9 @@ export function initOptions(createTabs, createExtraOptions) {
         ),
       );
     } else if (
-      form.dataset.kind === "tabs" &&
+      ["tabs", "layout"].includes(form.dataset.kind) &&
+      (form.dataset.kind === "tabs" ||
+        form.dataset.page === "card-tabs-layout") &&
       ["Tab", "TabPanel"].includes(field.dataset.component)
     ) {
       const list = preview.querySelector("[data-cj-tabs]");
@@ -611,7 +878,10 @@ export function initOptions(createTabs, createExtraOptions) {
         else tab.removeAttribute("aria-label");
       }
       syncTabSelection();
-    } else if (form.dataset.kind === "tabs") {
+    } else if (
+      form.dataset.kind === "tabs" ||
+      form.dataset.page === "card-tabs-layout"
+    ) {
       preview.querySelectorAll(".cj-tabs").forEach((tabs) => {
         if (option === "label")
           tabs

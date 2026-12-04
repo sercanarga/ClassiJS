@@ -145,6 +145,15 @@ export function createAccordion(root) {
           options.title,
         );
       if ("disabled" in options) header.disabled = Boolean(options.disabled);
+      if ("bodyPadding" in options) {
+        const value = options.bodyPadding;
+        item.style.setProperty(
+          "--cj-accordion-body-padding",
+          typeof value === "number" || /^\d+(?:\.\d+)?$/.test(String(value))
+            ? `${value}px`
+            : String(value),
+        );
+      }
       if ("expanded" in options)
         setExpanded(item, Boolean(options.expanded), { notify: false });
       refresh();

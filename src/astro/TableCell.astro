@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  columnSpan?: number;
+  rowSpan?: number;
+}
+
+const {
+  columnSpan = 1,
+  rowSpan = 1,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const cellStyle = [
+  style,
+  `--cj-table-column-span:${Math.max(1, columnSpan)}`,
+  `--cj-table-row-span:${Math.max(1, rowSpan)}`,
+]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={["cj-table-layout__cell", className]}
+  style={cellStyle}
+>
+  <slot />
+</div>

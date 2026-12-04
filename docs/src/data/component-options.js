@@ -1,3 +1,5 @@
+import { layoutComponentOptions } from "./layout-options.js";
+
 const button = {
   component: "Button",
   note: "Native button or link attributes, including aria-* and data-*, are forwarded. The default slot contains the label and optional icon.",
@@ -394,6 +396,8 @@ const statusBar = {
  * @returns {{ component: string, note?: string, options: string[][] }[]}
  */
 export function componentOptions(page) {
+  if (page === "card-tabs-layout") return tabs;
+  if (page in layoutComponentOptions) return layoutComponentOptions[page];
   if (page === "accordion-layout")
     return [
       {
@@ -424,6 +428,12 @@ export function componentOptions(page) {
           ["title", "string", "required", "Sets the section header text."],
           ["expanded", "boolean", "false", "Opens the section initially."],
           ["disabled", "boolean", "false", "Prevents section interaction."],
+          [
+            "bodyPadding",
+            "number | string",
+            "0",
+            "Sets the section body padding.",
+          ],
         ],
       },
     ];

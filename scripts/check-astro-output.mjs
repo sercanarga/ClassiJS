@@ -5,6 +5,42 @@ import { JSDOM } from "jsdom";
 const html = await readFile("/tmp/classijs-astro-build/index.html", "utf8");
 const document = new JSDOM(html).window.document;
 assert.ok(document.querySelector(".cj-button"));
+assert.match(
+  document.querySelector("#fixture-absolute")?.getAttribute("style"),
+  /--cj-absolute-min-height:120px/,
+);
+assert.match(
+  document.querySelector("#fixture-absolute-item")?.getAttribute("style"),
+  /--cj-absolute-x:10px/,
+);
+assert.equal(
+  document.querySelector("#fixture-card-layout")?.dataset.cjActiveCard,
+  "fixture-card-one",
+);
+assert.equal(document.querySelector("#fixture-card-two")?.hidden, true);
+assert.equal(
+  document.querySelector("#fixture-stack")?.getAttribute("aria-label"),
+  "Fixture stack",
+);
+assert.ok(document.querySelector("#fixture-center.cj-center-layout"));
+assert.ok(document.querySelector("#fixture-fit.cj-fit-layout"));
+assert.ok(document.querySelector("#fixture-hbox.cj-box-layout--horizontal"));
+assert.ok(document.querySelector("#fixture-vbox.cj-box-layout--vertical"));
+assert.match(
+  document.querySelector("#fixture-columns")?.getAttribute("style"),
+  /--cj-column-count:2/,
+);
+assert.equal(document.querySelector("#fixture-border details")?.open, true);
+assert.match(
+  document.querySelector("#fixture-table")?.getAttribute("style"),
+  /--cj-table-columns:2/,
+);
+assert.equal(
+  document
+    .querySelector("#fixture-resizable [role=separator]")
+    ?.getAttribute("aria-orientation"),
+  "vertical",
+);
 const fixtureForm = document.getElementById("fixture-responsive-form");
 assert.match(fixtureForm.getAttribute("style"), /--cj-form-label-width:98px/);
 const fixtureFieldset = document.getElementById("fixture-fieldset");

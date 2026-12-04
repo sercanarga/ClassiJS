@@ -1,0 +1,45 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  columns?: number;
+  minColumnWidth?: number | string;
+  gap?: number | string;
+}
+
+const {
+  label,
+  columns,
+  minColumnWidth = 180,
+  gap = 5,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const widthValue =
+  typeof minColumnWidth === "number" ? `${minColumnWidth}px` : minColumnWidth;
+const gapValue = typeof gap === "number" ? `${gap}px` : gap;
+const layoutStyle = [
+  style,
+  `--cj-column-min:${widthValue}`,
+  `--cj-column-gap:${gapValue}`,
+  columns && `--cj-column-count:${columns}`,
+]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={[
+    "cj-column-layout",
+    columns && "cj-column-layout--fixed",
+    className,
+  ]}
+  style={layoutStyle}
+  role={label ? "group" : undefined}
+  aria-label={label}
+>
+  <slot />
+</div>

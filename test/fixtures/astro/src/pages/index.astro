@@ -4,6 +4,24 @@ import {
   Button,
   Accordion,
   AccordionItem,
+  AbsoluteItem,
+  AbsoluteLayout,
+  Stack,
+  Card,
+  CardLayout,
+  CenterLayout,
+  FitLayout,
+  HBox,
+  VBox,
+  ColumnLayout,
+  Column,
+  BorderLayout,
+  BorderRegion,
+  TableLayout,
+  TableCell,
+  ResizableLayout,
+  ResizableRegion,
+  ResizeSplitter,
   SegmentedButton,
   Tabs,
   Tab,
@@ -83,6 +101,67 @@ const fixtureIcon = {
         Previous changes
       </AccordionItem>
     </Accordion>
+    <AbsoluteLayout
+      id="fixture-absolute"
+      label="Fixture positions"
+      minHeight={120}
+    >
+      <AbsoluteItem
+        id="fixture-absolute-item"
+        x={10}
+        y={20}
+        width={80}
+        height={40}
+      >
+        Positioned
+      </AbsoluteItem>
+    </AbsoluteLayout>
+    <CardLayout
+      id="fixture-card-layout"
+      label="Fixture cards"
+      activeId="fixture-card-one"
+    >
+      <Card id="fixture-card-one" active>
+        One
+      </Card>
+      <Card id="fixture-card-two">Two</Card>
+    </CardLayout>
+    <Stack id="fixture-stack" label="Fixture stack">
+      <span>Stack</span>
+    </Stack>
+    <CenterLayout id="fixture-center" label="Fixture center">
+      <span>Center</span>
+    </CenterLayout>
+    <FitLayout id="fixture-fit" label="Fixture fit">
+      <span>Fit</span>
+    </FitLayout>
+    <HBox id="fixture-hbox" label="Fixture row">
+      <span>One</span>
+      <span>Two</span>
+    </HBox>
+    <VBox id="fixture-vbox" label="Fixture column">
+      <span>One</span>
+      <span>Two</span>
+    </VBox>
+    <ColumnLayout id="fixture-columns" label="Fixture columns" columns={2}>
+      <Column span={2}>Wide</Column>
+    </ColumnLayout>
+    <BorderLayout id="fixture-border" label="Fixture regions">
+      <BorderRegion position="west" title="West" collapsible>
+        West
+      </BorderRegion>
+      <BorderRegion position="center" title="Center">
+        Center
+      </BorderRegion>
+    </BorderLayout>
+    <TableLayout id="fixture-table" label="Fixture table" columns={2}>
+      <TableCell columnSpan={2}>Wide</TableCell>
+    </TableLayout>
+    <ResizableLayout id="fixture-resizable" label="Fixture resizable">
+      <ResizableRegion basis={120}>Navigation</ResizableRegion>
+      <ResizeSplitter label="navigation" collapsible />
+      <ResizableRegion>Content</ResizableRegion>
+    </ResizableLayout>
     <Form id="fixture-responsive-form" labelWidth={98}>
       <Fieldset id="fixture-fieldset" legend="Contact" collapsible collapsed>
         <input name="contact-name" />

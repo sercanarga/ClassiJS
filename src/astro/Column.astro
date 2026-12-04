@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  span?: number;
+}
+
+const {
+  span = 1,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const columnStyle = [style, `--cj-column-span:${Math.max(1, span)}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div {...attributes} class:list={["cj-column", className]} style={columnStyle}>
+  <slot />
+</div>

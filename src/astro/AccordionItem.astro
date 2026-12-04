@@ -6,6 +6,7 @@ interface Props extends Omit<HTMLAttributes<"section">, "title"> {
   title: string;
   expanded?: boolean;
   disabled?: boolean;
+  bodyPadding?: number | string;
 }
 
 const {
@@ -13,12 +14,19 @@ const {
   title,
   expanded = false,
   disabled = false,
+  bodyPadding,
   class: className = "",
+  style = "",
   ...attributes
 } = Astro.props;
 if (!id || !title) throw new TypeError("AccordionItem requires id and title");
 const headerId = `${id}-header`;
 const bodyId = `${id}-panel`;
+const padding =
+  typeof bodyPadding === "number" ? `${bodyPadding}px` : bodyPadding;
+const itemStyle = [style, padding && `--cj-accordion-body-padding:${padding}`]
+  .filter(Boolean)
+  .join(";");
 ---
 
 <section
@@ -29,6 +37,7 @@ const bodyId = `${id}-panel`;
     expanded && "cj-accordion__item--expanded",
     className,
   ]}
+  style={itemStyle || undefined}
   data-cj-accordion-item
 >
   <button

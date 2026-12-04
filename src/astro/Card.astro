@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"section"> {
+  id: string;
+  title?: string;
+  active?: boolean;
+}
+
+const {
+  id,
+  title,
+  active = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+if (!id) throw new TypeError("Card requires id");
+---
+
+<section
+  {...attributes}
+  id={id}
+  class:list={["cj-card", className]}
+  role="group"
+  aria-label={title}
+  aria-hidden={!active}
+  hidden={!active}
+  data-cj-card
+>
+  <slot />
+</section>

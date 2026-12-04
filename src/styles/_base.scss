@@ -23,7 +23,16 @@
 .cj-loading-mask__inner,
 .cj-window,
 .cj-tabs,
-.cj-accordion {
+.cj-accordion,
+.cj-absolute-layout,
+.cj-card-layout,
+.cj-center-layout,
+.cj-fit-layout,
+.cj-box-layout,
+.cj-column-layout,
+.cj-border-layout,
+.cj-table-layout,
+.cj-resizable-layout {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

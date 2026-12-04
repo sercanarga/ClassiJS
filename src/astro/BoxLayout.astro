@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label?: string;
+  direction?: "horizontal" | "vertical";
+  align?: "start" | "center" | "end" | "stretch";
+  pack?: "start" | "center" | "end" | "between" | "around" | "evenly";
+  gap?: number | string;
+  wrap?: boolean;
+}
+
+const {
+  label,
+  direction = "horizontal",
+  align = "stretch",
+  pack = "start",
+  gap = 0,
+  wrap = false,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const gapValue = typeof gap === "number" ? `${gap}px` : gap;
+const layoutStyle = [style, `--cj-box-gap:${gapValue}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={[
+    "cj-box-layout",
+    `cj-box-layout--${direction}`,
+    `cj-box-layout--align-${align}`,
+    `cj-box-layout--pack-${pack}`,
+    wrap && "cj-box-layout--wrap",
+    className,
+  ]}
+  style={layoutStyle}
+  role={label ? "group" : undefined}
+  aria-label={label}
+  data-cj-pixel-snap="ceil-inline"
+>
+  <slot />
+</div>
+
+<script>
+  import { initPixelSnaps } from "./pixel-snap.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initPixelSnaps);
+</script>

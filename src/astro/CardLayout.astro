@@ -1,0 +1,69 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Button from "./Button.astro";
+
+interface Props extends HTMLAttributes<"section"> {
+  label: string;
+  activeId?: string;
+  controls?: boolean;
+  previousLabel?: string;
+  nextLabel?: string;
+  bodyPadding?: number | string;
+}
+
+const {
+  label,
+  activeId,
+  controls = true,
+  previousLabel = "Previous",
+  nextLabel = "Next",
+  bodyPadding = 15,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const padding =
+  typeof bodyPadding === "number" ? `${bodyPadding}px` : bodyPadding;
+const layoutStyle = [style, `--cj-card-layout-padding:${padding}`]
+  .filter(Boolean)
+  .join(";");
+---
+
+<section
+  {...attributes}
+  class:list={["cj-card-layout", "cj-panel", className]}
+  style={layoutStyle || undefined}
+  role="region"
+  aria-label={label}
+  data-cj-card-layout
+  data-cj-active-card={activeId}
+>
+  <div class="cj-card-layout__body cj-stack">
+    <slot />
+  </div>
+  {controls && (
+    <footer
+      class="cj-card-layout__footer cj-toolbar"
+      aria-label="Card controls"
+      data-cj-pixel-snap="ceil-inline"
+    >
+      <span class="cj-toolbar__fill" data-cj-pixel-snap-ignore></span>
+      <Button data-cj-card-previous>{previousLabel}</Button>
+      <Button data-cj-card-next>{nextLabel}</Button>
+    </footer>
+  )}
+</section>
+
+<script>
+  import { initCardLayouts } from "../index.js";
+  import { initPixelSnaps } from "./pixel-snap.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(() => {
+    const cleanCards = initCardLayouts();
+    const cleanSnaps = initPixelSnaps();
+    return () => {
+      cleanSnaps();
+      cleanCards();
+    };
+  });
+</script>

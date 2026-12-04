@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label: string;
+  westSize?: number | string;
+  eastSize?: number | string;
+  northSize?: number | string;
+  southSize?: number | string;
+  collapsedSize?: number | string;
+  gap?: number | string;
+}
+
+const {
+  label,
+  westSize = 160,
+  eastSize = 160,
+  northSize = "auto",
+  southSize = "auto",
+  collapsedSize = 27,
+  gap = 5,
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const cssValue = (value: number | string) =>
+  typeof value === "number" ? `${value}px` : value;
+const layoutStyle = [
+  style,
+  `--cj-border-west-size:${cssValue(westSize)}`,
+  `--cj-border-east-size:${cssValue(eastSize)}`,
+  `--cj-border-north-size:${cssValue(northSize)}`,
+  `--cj-border-south-size:${cssValue(southSize)}`,
+  `--cj-border-collapsed:${cssValue(collapsedSize)}`,
+  `--cj-border-gap:${cssValue(gap)}`,
+]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={["cj-border-layout", className]}
+  style={layoutStyle}
+  role="group"
+  aria-label={label}
+>
+  <slot />
+</div>

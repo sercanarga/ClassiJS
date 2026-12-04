@@ -10,6 +10,18 @@ const size = () =>
   ]);
 /** @returns {Record<string, {kind: 'boolean' | 'text' | 'select' | 'textarea' | 'number', value: string | boolean, choices?: string[][]}>} */
 function configuredOptions(page, component) {
+  if (component === "AbsoluteLayout")
+    return {
+      label: text("Positioned panels"),
+      minHeight: { kind: "number", value: "400" },
+    };
+  if (component === "AbsoluteItem")
+    return {
+      x: { kind: "number", value: "50" },
+      y: { kind: "number", value: "50" },
+      width: { kind: "number", value: "200" },
+      height: { kind: "number", value: "100" },
+    };
   if (component === "Accordion")
     return {
       label: text("Account sections"),
@@ -23,6 +35,153 @@ function configuredOptions(page, component) {
       title: text("Overview"),
       expanded: toggle(true),
       disabled: toggle(),
+      bodyPadding: { kind: "number", value: "10" },
+    };
+  if (component === "CardLayout")
+    return {
+      label: text("Setup steps"),
+      activeId: select("card-welcome", [
+        ["card-welcome", "Welcome"],
+        ["card-profile", "Profile"],
+        ["card-complete", "Complete"],
+      ]),
+      controls: toggle(true),
+      previousLabel: text("Previous"),
+      nextLabel: text("Next"),
+      bodyPadding: { kind: "number", value: "15" },
+    };
+  if (component === "Card")
+    return {
+      id: text("card-welcome"),
+      title: text("Welcome"),
+      active: toggle(true),
+    };
+  if (component === "Stack")
+    return {
+      label: text("Stacked status"),
+      align: select("stretch", [
+        ["stretch", "Stretch"],
+        ["start", "Start"],
+        ["center", "Center"],
+        ["end", "End"],
+      ]),
+      justify: select("stretch", [
+        ["stretch", "Stretch"],
+        ["start", "Start"],
+        ["center", "Center"],
+        ["end", "End"],
+      ]),
+    };
+  if (component === "CenterLayout")
+    return {
+      label: text("Centered content"),
+      inline: select("center", [
+        ["start", "Start"],
+        ["center", "Center"],
+        ["end", "End"],
+        ["stretch", "Stretch"],
+      ]),
+      block: select("center", [
+        ["start", "Start"],
+        ["center", "Center"],
+        ["end", "End"],
+        ["stretch", "Stretch"],
+      ]),
+      padding: { kind: "number", value: "0" },
+    };
+  if (component === "FitLayout")
+    return {
+      label: text("Fitted content"),
+      padding: { kind: "number", value: "10" },
+    };
+  if (component === "HBox" || component === "VBox")
+    return {
+      label: text(
+        component === "HBox" ? "Horizontal actions" : "Vertical actions",
+      ),
+      align: select("stretch", [
+        ["start", "Start"],
+        ["center", "Center"],
+        ["end", "End"],
+        ["stretch", "Stretch"],
+      ]),
+      pack: select("start", [
+        ["start", "Start"],
+        ["center", "Center"],
+        ["end", "End"],
+        ["between", "Space between"],
+        ["around", "Space around"],
+        ["evenly", "Space evenly"],
+      ]),
+      gap: { kind: "number", value: "5" },
+      wrap: toggle(),
+    };
+  if (component === "ColumnLayout")
+    return {
+      label: text("Responsive columns"),
+      columns: { kind: "number", value: "3" },
+      minColumnWidth: { kind: "number", value: "140" },
+      gap: { kind: "number", value: "5" },
+    };
+  if (component === "Column") return { span: { kind: "number", value: "1" } };
+  if (component === "BorderLayout")
+    return {
+      label: text("Application regions"),
+      westSize: { kind: "number", value: "150" },
+      eastSize: { kind: "number", value: "120" },
+      northSize: text("auto"),
+      southSize: text("auto"),
+      collapsedSize: { kind: "number", value: "27" },
+      gap: { kind: "number", value: "5" },
+    };
+  if (component === "BorderRegion")
+    return {
+      position: select("west", [
+        ["north", "North"],
+        ["south", "South"],
+        ["east", "East"],
+        ["west", "West"],
+        ["center", "Center"],
+      ]),
+      title: text("West"),
+      collapsible: toggle(true),
+      collapsed: toggle(),
+      bodyPadding: { kind: "number", value: "10" },
+    };
+  if (component === "TableLayout")
+    return {
+      label: text("Table layout"),
+      columns: { kind: "number", value: "3" },
+      gap: { kind: "number", value: "5" },
+    };
+  if (component === "TableCell")
+    return {
+      columnSpan: { kind: "number", value: "2" },
+      rowSpan: { kind: "number", value: "1" },
+    };
+  if (component === "ResizableLayout")
+    return {
+      label: text("Resizable regions"),
+      direction: select("horizontal", [
+        ["horizontal", "Horizontal"],
+        ["vertical", "Vertical"],
+      ]),
+    };
+  if (component === "ResizableRegion")
+    return {
+      basis: { kind: "number", value: "180" },
+      minSize: { kind: "number", value: "100" },
+      maxSize: { kind: "number", value: "320" },
+    };
+  if (component === "ResizeSplitter")
+    return {
+      label: text("navigation"),
+      orientation: select("vertical", [
+        ["vertical", "Vertical"],
+        ["horizontal", "Horizontal"],
+      ]),
+      step: { kind: "number", value: "10" },
+      collapsible: toggle(true),
     };
   if (component === "MultiSelect")
     return {

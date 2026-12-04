@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  x?: number | string;
+  y?: number | string;
+  width?: number | string;
+  height?: number | string;
+}
+
+const {
+  x = 0,
+  y = 0,
+  width = "auto",
+  height = "auto",
+  class: className = "",
+  style = "",
+  ...attributes
+} = Astro.props;
+const length = (value: number | string) =>
+  typeof value === "number" ? `${value}px` : value;
+const itemStyle = [
+  style,
+  `--cj-absolute-x:${length(x)}`,
+  `--cj-absolute-y:${length(y)}`,
+  `--cj-absolute-width:${length(width)}`,
+  `--cj-absolute-height:${length(height)}`,
+]
+  .filter(Boolean)
+  .join(";");
+---
+
+<div
+  {...attributes}
+  class:list={["cj-absolute-item", className]}
+  style={itemStyle}
+>
+  <slot />
+</div>
