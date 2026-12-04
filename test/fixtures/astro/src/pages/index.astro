@@ -2,6 +2,8 @@
 import "classijs/styles.css";
 import {
   Button,
+  Accordion,
+  AccordionItem,
   SegmentedButton,
   Tabs,
   Tab,
@@ -73,6 +75,14 @@ const fixtureIcon = {
     <title>ClassiJS fixture</title>
   </head>
   <body>
+    <Accordion label="Fixture sections">
+      <AccordionItem id="fixture-overview" title="Overview" expanded>
+        Details
+      </AccordionItem>
+      <AccordionItem id="fixture-history" title="History">
+        Previous changes
+      </AccordionItem>
+    </Accordion>
     <Form id="fixture-responsive-form" labelWidth={98}>
       <Fieldset id="fixture-fieldset" legend="Contact" collapsible collapsed>
         <input name="contact-name" />

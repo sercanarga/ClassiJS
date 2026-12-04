@@ -394,6 +394,39 @@ const statusBar = {
  * @returns {{ component: string, note?: string, options: string[][] }[]}
  */
 export function componentOptions(page) {
+  if (page === "accordion-layout")
+    return [
+      {
+        component: "Accordion",
+        note: "Place AccordionItem components in the default slot. The first enabled item opens when no initial item is expanded.",
+        options: [
+          ["label", "string", "required", "Names the accordion region."],
+          [
+            "multiple",
+            "boolean",
+            "false",
+            "Allows more than one section to stay expanded.",
+          ],
+          [
+            "allowCollapse",
+            "boolean",
+            "false",
+            "Allows every section to be collapsed.",
+          ],
+          ["class", "string", "None", "Adds a CSS class to the accordion."],
+        ],
+      },
+      {
+        component: "AccordionItem",
+        note: "The default slot contains the section body.",
+        options: [
+          ["id", "string", "required", "Uniquely identifies the section."],
+          ["title", "string", "required", "Sets the section header text."],
+          ["expanded", "boolean", "false", "Opens the section initially."],
+          ["disabled", "boolean", "false", "Prevents section interaction."],
+        ],
+      },
+    ];
   if (page === "multi-select")
     return [
       {

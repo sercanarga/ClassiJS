@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"div"> {
+  label: string;
+  multiple?: boolean;
+  allowCollapse?: boolean;
+}
+
+const {
+  label,
+  multiple = false,
+  allowCollapse = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+---
+
+<div
+  {...attributes}
+  class:list={["cj-accordion", className]}
+  role="region"
+  aria-label={label}
+  data-cj-accordion
+  data-cj-accordion-multiple={String(multiple)}
+  data-cj-accordion-allow-collapse={String(allowCollapse)}
+>
+  <slot />
+</div>
+
+<script>
+  import { initAccordions } from "../index.js";
+  import { mountPageController } from "./page-lifecycle.js";
+  mountPageController(initAccordions);
+</script>

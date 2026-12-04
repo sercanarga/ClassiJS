@@ -1,0 +1,121 @@
+.cj-accordion {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 54px;
+  border: 1px solid var(--cj-accordion-border-color, #99bce8);
+  background: var(--cj-accordion-background, #fff);
+  color: var(--cj-accordion-color, #000);
+  font: 12px var(--cj-font);
+  overflow: hidden;
+}
+
+.cj-accordion__item {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-block-size: 27px;
+  min-inline-size: 0;
+}
+
+.cj-accordion__item--expanded {
+  flex: 1 1 auto;
+  min-block-size: 27px;
+}
+
+.cj-accordion__header {
+  appearance: none;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 27px;
+  align-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 27px;
+  margin: 0;
+  padding: 4px 5px 5px;
+  border: solid var(--cj-accordion-border-color, #99bce8);
+  border-width: 1px 0;
+  border-top-color: #f3f7fb;
+  color: var(--cj-accordion-title-color, #04408c);
+  background: var(--cj-accordion-header-background, #d9e7f8);
+  font: 11px/15px var(--cj-font);
+  text-align: start;
+  cursor: pointer;
+}
+
+.cj-accordion__item:last-child:not(.cj-accordion__item--expanded)
+  > .cj-accordion__header {
+  border-bottom: 0;
+}
+
+.cj-accordion__item--expanded + .cj-accordion__item > .cj-accordion__header {
+  border-top-color: var(--cj-accordion-border-color, #99bce8);
+  box-shadow: inset 0 1px #f3f7fb;
+}
+
+.cj-accordion__item--expanded
+  + .cj-accordion__item
+  > .cj-accordion__header
+  .cj-accordion__title {
+  transform: translateY(-1px);
+}
+
+.cj-accordion__title {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 0 2px 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cj-accordion__tool {
+  flex: 0 0 15px;
+  inline-size: 15px;
+  block-size: 15px;
+  background: url("./panel-tool-glyphs.svg") 0 -240px / 30px 360px no-repeat;
+  transform: translateY(-1px);
+}
+
+.cj-accordion__item--expanded > .cj-accordion__header .cj-accordion__tool {
+  background-position-y: -255px;
+}
+
+.cj-accordion__header:hover .cj-accordion__tool {
+  background-position-x: -15px;
+}
+
+.cj-accordion__header:focus-visible {
+  outline: none;
+}
+
+.cj-accordion__header:focus-visible .cj-accordion__tool {
+  outline: 1px dotted #464646;
+  outline-offset: -1px;
+}
+
+.cj-accordion__header:disabled {
+  color: #9a9a9a;
+  cursor: default;
+}
+
+.cj-accordion__header:disabled .cj-accordion__tool {
+  opacity: 0.5;
+}
+
+.cj-accordion__body {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  padding: var(--cj-accordion-body-padding, 0);
+  background: var(--cj-accordion-background, #fff);
+  color: var(--cj-accordion-color, #000);
+  overflow: auto;
+}
+
+.cj-accordion__body[hidden] {
+  display: none;
+}

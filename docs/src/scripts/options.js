@@ -377,6 +377,39 @@ export function initOptions(createTabs, createExtraOptions) {
           }),
         );
       }
+    } else if (form.dataset.page === "accordion-layout") {
+      const accordion = preview.querySelector("[data-cj-accordion]");
+      const item = accordion?.querySelector("[data-cj-accordion-item]");
+      if (!accordion || !item) return;
+      const value = field.type === "checkbox" ? checked : field.value;
+      if (field.dataset.component === "Accordion") {
+        if (option === "label") accordion.setAttribute("aria-label", value);
+        else if (option === "class") {
+          const previous = accordion.dataset.cjLiveOptionClass || "";
+          previous
+            .split(/\s+/)
+            .filter(Boolean)
+            .forEach((name) => accordion.classList.remove(name));
+          value
+            .split(/\s+/)
+            .filter(Boolean)
+            .forEach((name) => accordion.classList.add(name));
+          accordion.dataset.cjLiveOptionClass = value;
+        } else
+          accordion.dispatchEvent(
+            new preview.ownerDocument.defaultView.CustomEvent(
+              "cj-accordion-options",
+              { detail: { [option]: value } },
+            ),
+          );
+      } else {
+        item.dispatchEvent(
+          new preview.ownerDocument.defaultView.CustomEvent(
+            "cj-accordion-item-options",
+            { bubbles: true, detail: { [option]: value } },
+          ),
+        );
+      }
     } else if (form.dataset.kind === "thumbnail") {
       const view = preview.querySelector(".cj-thumbnail-view");
       const item = view?.querySelector(".cj-thumbnail-item");

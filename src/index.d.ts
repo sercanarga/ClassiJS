@@ -4,6 +4,20 @@ export interface TabSelectionOptions {
   scroll?: boolean;
 }
 
+export interface AccordionController {
+  setExpanded(
+    target: string | HTMLElement,
+    expanded?: boolean,
+    options?: { notify?: boolean },
+  ): boolean;
+  refresh(): void;
+  destroy(): void;
+}
+export declare function createAccordion(
+  root: HTMLElement,
+): AccordionController | undefined;
+export declare function initAccordions(root?: ParentNode): () => void;
+
 export interface ButtonController {
   setPressed(pressed: boolean, options?: { notify?: boolean }): boolean;
   destroy(): void;

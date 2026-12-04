@@ -3,6 +3,7 @@ import {
   createSegmentedButton,
   createSplitter,
   createTabs,
+  createAccordion,
   createNumberField,
   createFileField,
   createComboBox,
@@ -25,6 +26,7 @@ import {
   createTree,
   initButtons,
   initTabs,
+  initAccordions,
   initColorPickers,
   initColorSelectors,
   initColorFields,
@@ -61,6 +63,8 @@ const tabs = createTabs(root);
 tabs.select(button, { focus: true });
 tabs.refresh();
 tabs.destroy();
+createAccordion(root)?.setExpanded("overview");
+initAccordions(root)();
 createTreeSearch(root).destroy();
 createTree(root).expandAll();
 void treeNodes;

@@ -1,4 +1,6 @@
 export { default as Button } from "./astro/Button.astro";
+export { default as Accordion } from "./astro/Accordion.astro";
+export { default as AccordionItem } from "./astro/AccordionItem.astro";
 export { default as ButtonBadge } from "./astro/ButtonBadge.astro";
 export { default as ColorField } from "./astro/ColorField.astro";
 export { default as ColorPicker } from "./astro/ColorPicker.astro";

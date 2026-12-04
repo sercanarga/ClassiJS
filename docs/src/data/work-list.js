@@ -15,6 +15,7 @@ const availableComponents = [
   "Code blocks",
   "Toolbars and feedback",
   "Advanced forms",
+  "Accordion",
 ];
 
 const nextGroup = {
@@ -22,7 +23,6 @@ const nextGroup = {
   title: "Layouts",
   items: [
     "Stack and card layout",
-    "Accordion",
     "Center and fit containers",
     "Horizontal and vertical box layouts",
     "Responsive column layout",

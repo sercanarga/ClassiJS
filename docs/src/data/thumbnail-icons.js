@@ -19,12 +19,15 @@ import {
   faToolbox,
   faBell,
   faCircleInfo,
+  faLayerGroup,
 } from "@fortawesome/free-solid-svg-icons";
 
 const icons = {
   buttons: faHandPointer,
   tabs: faFolderOpen,
   panels: faWindowMaximize,
+  layouts: faLayerGroup,
+  "accordion-layout": faLayerGroup,
   "form-fields": faFont,
   "code-blocks": faCode,
   navigation: faCompass,

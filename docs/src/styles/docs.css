@@ -859,6 +859,11 @@ body {
 .demo-tabs {
   max-width: 500px;
 }
+.accordion-example {
+  inline-size: 280px;
+  max-inline-size: 100%;
+  block-size: 170px;
+}
 .panel-examples {
   display: grid;
   align-items: start;

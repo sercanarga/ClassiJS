@@ -1888,6 +1888,50 @@ try {
     true,
   );
 
+  await open("accordion-layout");
+  const accordion = page.locator(
+    "#accordion-layout-preview [data-cj-accordion]",
+  );
+  const accordionItems = accordion.locator("[data-cj-accordion-item]");
+  await commit(option("Accordion", "label"), "Profile sections");
+  assert.equal(await accordion.getAttribute("aria-label"), "Profile sections");
+  await option("Accordion", "multiple").check();
+  await page.locator("summary.cj-disclosure__button").first().click();
+  await accordionItems.nth(1).locator("[data-cj-accordion-header]").click();
+  assert.equal(
+    await accordionItems
+      .locator("[data-cj-accordion-header][aria-expanded='true']")
+      .count(),
+    2,
+  );
+  await page.locator("summary.cj-disclosure__button").first().click();
+  await optionTab("AccordionItem").click();
+  await commit(option("AccordionItem", "id"), "accordion-summary");
+  assert.equal(
+    await accordionItems.first().getAttribute("id"),
+    "accordion-summary",
+  );
+  assert.equal(
+    await accordionItems
+      .first()
+      .locator("[data-cj-accordion-header]")
+      .getAttribute("aria-controls"),
+    "accordion-summary-panel",
+  );
+  await commit(option("AccordionItem", "title"), "Summary");
+  assert.equal(
+    await accordionItems.first().locator(".cj-accordion__title").innerText(),
+    "Summary",
+  );
+  await option("AccordionItem", "disabled").check();
+  assert.equal(
+    await accordionItems
+      .first()
+      .locator("[data-cj-accordion-header]")
+      .isDisabled(),
+    true,
+  );
+
   await open("toasts");
   await optionTab("Toast").click();
   const toast = page.locator("#toasts-preview .cj-toast").first();
@@ -1930,6 +1974,16 @@ try {
       .evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
     true,
     "tag fields should not overflow at 390px",
+  );
+  await page.goto(`${baseURL}/docs/accordion-layout/`, {
+    waitUntil: "networkidle",
+  });
+  assert.equal(
+    await page
+      .locator("#accordion-layout-preview")
+      .evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+    true,
+    "accordions should not overflow at 390px",
   );
   for (const buttonPage of allPages.filter(({ kind }) => kind === "button")) {
     await page.goto(`${baseURL}${buttonPage.href}`, {

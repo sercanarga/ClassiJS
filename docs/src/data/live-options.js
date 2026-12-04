@@ -10,6 +10,20 @@ const size = () =>
   ]);
 /** @returns {Record<string, {kind: 'boolean' | 'text' | 'select' | 'textarea' | 'number', value: string | boolean, choices?: string[][]}>} */
 function configuredOptions(page, component) {
+  if (component === "Accordion")
+    return {
+      label: text("Account sections"),
+      multiple: toggle(),
+      allowCollapse: toggle(),
+      class: text(),
+    };
+  if (component === "AccordionItem")
+    return {
+      id: text("accordion-overview"),
+      title: text("Overview"),
+      expanded: toggle(true),
+      disabled: toggle(),
+    };
   if (component === "MultiSelect")
     return {
       label: text("Numbers:"),

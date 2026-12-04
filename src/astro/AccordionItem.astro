@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"section">, "title"> {
+  id: string;
+  title: string;
+  expanded?: boolean;
+  disabled?: boolean;
+}
+
+const {
+  id,
+  title,
+  expanded = false,
+  disabled = false,
+  class: className = "",
+  ...attributes
+} = Astro.props;
+if (!id || !title) throw new TypeError("AccordionItem requires id and title");
+const headerId = `${id}-header`;
+const bodyId = `${id}-panel`;
+---
+
+<section
+  {...attributes}
+  id={id}
+  class:list={[
+    "cj-accordion__item",
+    expanded && "cj-accordion__item--expanded",
+    className,
+  ]}
+  data-cj-accordion-item
+>
+  <button
+    class="cj-accordion__header"
+    id={headerId}
+    type="button"
+    aria-expanded={expanded}
+    aria-controls={bodyId}
+    disabled={disabled}
+    data-cj-accordion-header
+  >
+    <span class="cj-accordion__title">{title}</span>
+    <span class="cj-accordion__tool" aria-hidden="true"></span>
+  </button>
+  <div
+    class="cj-accordion__body"
+    id={bodyId}
+    role="region"
+    aria-labelledby={headerId}
+    hidden={!expanded}
+    data-cj-accordion-body
+  >
+    <slot />
+  </div>
+</section>

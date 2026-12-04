@@ -1,0 +1,19 @@
+---
+import Accordion from "@classijs/astro/Accordion.astro";
+import AccordionItem from "@classijs/astro/AccordionItem.astro";
+const { page } = Astro.props;
+---
+
+{page === "accordion-layout" && (
+  <Accordion
+    label="Account sections"
+    class="accordion-example accordion-options-target"
+  >
+    <AccordionItem id="accordion-overview" title="Overview" expanded>
+      Details
+    </AccordionItem>
+    <AccordionItem id="accordion-history" title="History">
+      Previous changes
+    </AccordionItem>
+  </Accordion>
+)}

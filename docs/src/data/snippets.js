@@ -212,6 +212,22 @@ import 'classijs/styles.css';
 </Panel>`;
 }
 
+export function layoutExampleCode(page) {
+  if (page !== "accordion-layout") return "";
+  return `---
+import { Accordion, AccordionItem } from 'classijs';
+import 'classijs/styles.css';
+---
+<Accordion label="Account sections" style="width: 280px; height: 170px">
+  <AccordionItem id="overview" title="Overview" expanded>
+    Details
+  </AccordionItem>
+  <AccordionItem id="history" title="History">
+    Previous changes
+  </AccordionItem>
+</Accordion>`;
+}
+
 export function treeExampleCode(page) {
   if (page === "json-tree")
     return `---

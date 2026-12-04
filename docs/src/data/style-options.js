@@ -8,6 +8,7 @@ import thumbnailSource from "@classijs/styles/_thumbnail.scss?raw";
 import treeSource from "@classijs/styles/_tree.scss?raw";
 import toolbarSource from "@classijs/styles/_toolbar.scss?raw";
 import overlaySource from "@classijs/styles/_overlay.scss?raw";
+import accordionSource from "@classijs/styles/_accordion.scss?raw";
 
 const styles = {
   button: {
@@ -178,6 +179,19 @@ const styles = {
 };
 /** @param {{ id: string, kind: keyof typeof styles }} page */
 export function styleOptions(page) {
+  if (page.id === "accordion-layout")
+    return {
+      title: "Accordion styles",
+      filename: "_accordion.scss",
+      source: accordionSource,
+      tokens: [
+        ["Header background", "--cj-accordion-header-background", "#CBDDF3"],
+        ["Title", "--cj-accordion-title-color", "#04408C"],
+        ["Border", "--cj-accordion-border-color", "#99BCE8"],
+        ["Content background", "--cj-accordion-background", "#FFFFFF"],
+        ["Content text", "--cj-accordion-color", "#000000"],
+      ],
+    };
   if (
     [
       "multi-select",

@@ -214,6 +214,21 @@ export const groups = [
     ],
   },
   {
+    id: "layouts",
+    href: sitePath("/docs/layouts/"),
+    label: "Layouts",
+    description: "Arrange application regions and collapsible content.",
+    kind: "layout",
+    icon: "layouts",
+    items: [
+      item(
+        "accordion-layout",
+        "Accordion",
+        "Switch between vertically stacked content sections.",
+      ),
+    ],
+  },
+  {
     id: "feedback-overlays",
     href: sitePath("/docs/feedback-overlays/"),
     label: "Feedback and Overlays",
