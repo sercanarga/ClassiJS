@@ -740,6 +740,11 @@ try {
   assert.equal(await mobileToggle.getAttribute("aria-expanded"), "false");
   assert.equal(await sidebarDisplay(), "none");
   await mobileToggle.click();
+  const buttonsGroup = mobileSidebar.locator('[data-cj-tree-id="buttons"]');
+  assert.equal(await buttonsGroup.getAttribute("data-cj-open"), null);
+  await buttonsGroup
+    .locator(":scope > [data-cj-tree-row] [data-cj-tree-expander]")
+    .click();
   await mobileSidebar.locator('a[href="/docs/basic-buttons/"]').click();
   await page.waitForURL("**/docs/basic-buttons/");
   await page.waitForFunction(
